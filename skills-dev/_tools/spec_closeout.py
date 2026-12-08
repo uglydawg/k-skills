@@ -8,7 +8,7 @@ SPEC = dict(
           "Opens with a start-up note (version, expected wait). Which alerts have proof comes from a bundled script, not from judgement. In this version it resolves alerts and adds ticket notes; closing the ticket itself waits for the Autotask team. Use this whenever the user asks which alerts can be closed, to clean up alerts whose problem has gone, which tickets can be closed together, or to close out alerts and tickets after an outage. For why one alert fired, use drmm-device-quick-look."),
     starting="reading open alerts for [scope], checking whether each condition is over and finding the tickets. Expect [a few | several] minutes. Nothing is resolved or written unless you approve the list.",
     params=[["`scope`", "required", "The account, a site or a list of sites. Ask if missing."], ["`batch_cap`", "20", "Items per approved batch. More proof-backed items wait for the next batch."], ["`alert_age_days`", "none", "Only consider alerts open longer than this."], ["`timezone`", "the user's", "UTC if unknown, and say so."], ["`html`", "off", "On when the message contains the word `html`."]],
-    tools=[["Open alerts", "`list_open_alerts` (max 100 per page)", "Monitor type, device, time. Resolved alerts are capped at 50 per device; coverage says so."], ["Device state", "`get_device`", "Online flag now."], ["Patches", "`list_patches`", "Whether the patch in a patch alert is installed."], ["Recovered metric", "`list_device_resolved_alerts`, `get_device_audit`", "Evidence a metric has recovered (for example free space back above the threshold)."], ["Tickets", "`search_tickets`, `get_ticket`", "The ticket raised from the alert, and whether it is open."], ["Write: alert", "`resolve_alert`", "Only after the list is approved."], ["Write: ticket note", "`create_ticket_note`", "Only after the list is approved. Never changes status."]],
+    tools=[["Open alerts", "`list_alerts` `status: \"open\"`, `account_wide: true` or `site_uid` (max 50 per page)", "Monitor type, device, time. Resolved alerts are capped at 50 per device; coverage says so."], ["Device state", "`get_device`", "Online flag now."], ["Patches", "`list_patches`", "Whether the patch in a patch alert is installed."], ["Recovered metric", "`list_alerts` `status: \"resolved\"`, `device_uid`; `get_device_audit`", "Evidence a metric has recovered (for example free space back above the threshold)."], ["Tickets", "`search_tickets`, `get_ticket`", "The ticket raised from the alert, and whether it is open."], ["Write: alert", "`resolve_alert`", "Only after the list is approved."], ["Write: ticket note", "`create_ticket_note`", "Only after the list is approved. Never changes status."]],
     gather=["**Resolve the scope** and read open alerts in pages. Record the cap.", "**For each alert gather the proof the script needs:** the device's online flag now; for a patch alert whether the patch is installed; for a metric alert whether the reading has recovered. Leave a value null when it was not read; the script then keeps the alert open.", "**Find the ticket** raised from each alert in Autotask (search by the alert's device and time, then confirm in the ticket text). If none is found, the item is alert-only.", "**Run the script:** `python3 scripts/close_out.py`. Its `batch` is the proposed list; its `keep` list stays open with the reason."],
     rules=["**Resolving an alert is a write the Troubleshooter never makes.** This Skill is the only one that does, and only through the approval below."],
     reasoning=["**Condition over, by alert type** (set by the script): an offline alert needs the device online now; a patch alert needs the patch installed; every other type needs the metric recovered. Without that evidence the alert stays open. Alert text alone is never proof.", "Items are grouped by monitor type and site so one cause is one block in the list. The list is ordered by site, then type, then device.", "A ticket that is already closed gets no note. A device with no ticket is alert-only.", "The proof line in each ticket note is the script's line, for example \"NWL-SRV02 is online as of 15:10 UTC\". Nothing else is added.", "Resolved alerts are capped per device in the public read, so evidence of recurrence is partial. Say so in Coverage."],
@@ -43,13 +43,18 @@ Reply "approve" (or use the card) to resolve the ticked alerts and add the notes
 [Table, or "Nothing written yet".]
 
 ---
-**Coverage:** Close-out Sweep v0.1.0 (alpha) · [n alerts read, cap] · resolved alerts capped at 50 per device · tickets found [n of n] · closing tickets waits for the Autotask team · [non-default parameters]
+**Coverage:** Close-out Sweep v0.1.1 (alpha) · [n alerts read, cap] · resolved alerts capped at 50 per device · tickets found [n of n] · closing tickets waits for the Autotask team · [non-default parameters]
 ```
 
 Rules: action rows start with a verb; no IP or MAC addresses. When `html` is on, deliver the same content as a styled page.""",
     handoffs=["Why one alert fired → `drmm-device-quick-look`.", "Alerts without a ticket → `alert-to-ticket-pipeline`.", "Alerts that keep firing → `drmm-alert-noise-review`.", "Drift between RMM, PSA and IT Glue → `weekly-system-alignment`."],
     quit="a connector cannot be reached; the scope cannot be resolved; a tool times out twice on the same call; the user says no or does not answer; or any write fails.",
     changelog="Proof-backed alert list, approval by checkbox list, resolve plus ticket note.",
+    version="0.1.1",
+    date="2026-12-02",
+    date_human="2 Dec 2026",
+    first_release=["0.1.0", "29 Oct 2026"],
+    changelog_newer=["0.1.1 (2 Dec 2026) — Tool names corrected to the drmm v0.4.0 connector: `list_open_alerts` and `list_device_resolved_alerts` are both `list_alerts` with `status`. Open-alert pages capped at 50."],
     does="Finds open alerts whose problem is already over, with proof, links each to its ticket, and after your approval resolves the alerts and adds a proof note to the tickets.",
     never=["Resolve an alert without proof the condition is over", "Close a ticket", "Write anything before you approve the exact list"],
     ask=["`trifecta-close-out-sweep \"Northwind Legal\"`", "`trifecta-close-out-sweep \"the whole account\" batch_cap 10`", "Add `html` for a styled page."],
@@ -73,5 +78,5 @@ Tip: say "trifecta-close-out-sweep readme" for the full guide and all parameters
 | ☑ | NWL-WS07 | Northwind Legal | Patch | The patch is installed on NWL-WS07 as of 17:08 UTC | none | Resolve alert |
 
 ---
-**Coverage:** Close-out Sweep v0.1.0 (alpha) · 14 alerts read (cap 100) · resolved alerts capped at 50 per device · tickets found 6 of 9 · closing tickets waits for the Autotask team""",
+**Coverage:** Close-out Sweep v0.1.1 (alpha) · 14 alerts read (cap 100) · resolved alerts capped at 50 per device · tickets found 6 of 9 · closing tickets waits for the Autotask team""",
 )

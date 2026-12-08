@@ -30,6 +30,7 @@ Finds contacts who keep raising the same issue, contacts with many tickets open 
 | `open_threshold` | 3 |
 | `dup_window_days` | 7 |
 | `similarity` | 0.5 |
+| `closed_statuses` | the built-in Complete status |
 | `max_tickets` | 500 |
 | `timezone` | the user's |
 | `html` | off |

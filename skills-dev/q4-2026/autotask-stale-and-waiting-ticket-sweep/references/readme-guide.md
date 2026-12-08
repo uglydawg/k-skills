@@ -27,8 +27,10 @@ Finds open tickets that have gone quiet, ranks them, and drafts a short nudge fo
 | `scope` | required |
 | `quiet_days` | 3 |
 | `waiting_days` | 2 |
+| `closed_statuses` | the built-in Complete status |
 | `max_tickets` | 300 |
 | `waiting_customer_words`, `waiting_vendor_words` | built-in lists |
+| `customer_replied_words` | built-in list |
 | `timezone` | the user's |
 | `html` | off |
 

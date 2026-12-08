@@ -168,7 +168,7 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
         parts.append(s["act"].rstrip() + "\n")
     parts.append("## Output\n\n" + s["output"].rstrip() + "\n")
     parts.append("## Handoffs\n\n" + "\n".join("- " + h for h in s["handoffs"]) + "\n")
-    parts.append("## Quit conditions\n\nStop and say what happened when: " + s["quit"] + "\n")
+    parts.append("## Quit conditions\n\n" + (s["quit_before"] + "\n\n" if s.get("quit_before") else "") + "Stop and say what happened when: " + s["quit"] + "\n")
     refs = ["`references/readme-guide.md`, `references/known-gaps.md`, `references/example-output.md`"]
     if s.get("rules_json"):
         names = ", ".join("`references/%s`" % f for f in (s["rules_json"] if all(k.endswith(".json") for k in s["rules_json"]) else ["rules.json"]))
@@ -178,7 +178,10 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
     elif acts and not s.get("no_path") and not s.get("ticket_writes"):
         refs.insert(0, "`references/quick-job-path.md` — the shared six-step path")
     parts.append("## References\n\n" + "\n".join("- " + r for r in refs) + "\n")
-    parts.append("## Changelog\n\n- %s (%s) — first version. %s Not yet run against a live tenant.\n" % (v, TODAY_HUMAN, s["changelog"]))
+    # changelog_newer: later entries, newest first; first_release: (version, date) when the first entry predates `version`
+    first_v, first_date = s.get("first_release", (v, TODAY_HUMAN))
+    first = "%s (%s) — first version. %s Not yet run against a live tenant." % (first_v, first_date, s["changelog"])
+    parts.append("## Changelog\n\n" + "\n".join("- " + c for c in s.get("changelog_newer", []) + [first]) + "\n")
     if s.get("rules_json") and "Python 3" not in parts[0]:
         pass
     return "\n".join(parts)

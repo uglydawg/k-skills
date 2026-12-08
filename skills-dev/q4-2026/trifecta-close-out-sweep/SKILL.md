@@ -3,7 +3,7 @@ name: "trifecta-close-out-sweep"
 description: "Finds the open Datto RMM alerts whose condition is already over - the device is back online, the patch is installed, the metric has recovered - links each to the Autotask ticket raised from it, groups them by cause, and, only after the user approves the exact list, resolves the alerts and adds a proof note to each open ticket. Opens with a start-up note (version, expected wait). Which alerts have proof comes from a bundled script, not from judgement. In this version it resolves alerts and adds ticket notes; closing the ticket itself waits for the Autotask team. Use this whenever the user asks which alerts can be closed, to clean up alerts whose problem has gone, which tickets can be closed together, or to close out alerts and tickets after an outage. For why one alert fired, use drmm-device-quick-look."
 metadata:
   version: "0.1.1"
-  last_updated: "2026-10-29"
+  last_updated: "2026-12-02"
   type: "Trifecta Skill"
   stage: "alpha"
   execution: "read and write — every write needs the user's explicit yes to the exact list"

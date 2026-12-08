@@ -20,4 +20,4 @@ Tip: say "trifecta-close-out-sweep readme" for the full guide and all parameters
 | ☑ | NWL-WS07 | Northwind Legal | Patch | The patch is installed on NWL-WS07 as of 17:08 UTC | none | Resolve alert |
 
 ---
-**Coverage:** Close-out Sweep v0.1.0 (alpha) · 14 alerts read (cap 100) · resolved alerts capped at 50 per device · tickets found 6 of 9 · closing tickets waits for the Autotask team
+**Coverage:** Close-out Sweep v0.1.1 (alpha) · 14 alerts read (cap 100) · resolved alerts capped at 50 per device · tickets found 6 of 9 · closing tickets waits for the Autotask team

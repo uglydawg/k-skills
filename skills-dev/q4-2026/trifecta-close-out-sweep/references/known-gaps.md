@@ -1,6 +1,6 @@
 # Close-out Sweep — known gaps
 
-Version 0.1.0
+Version 0.1.1
 
 - **Closing tickets is not a public tool.** The Skill adds a note; closing waits for the Autotask team.
 - **Resolved alerts are capped per device.** Evidence of recurrence is partial and Coverage says so.
