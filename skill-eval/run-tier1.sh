@@ -36,7 +36,6 @@ echo "validate exit=$VALIDATE_EC $(date -Is)" | tee -a "$RUNS/logs/tier1-validat
 echo "=== harness-check claude-code headless $(date -Is) ===" | tee "$RUNS/logs/harness-claude-headless.log"
 set +e
 skillevaluator harness-check "$COLL" \
-  --type skill \
   --harness claude-code \
   --headless \
   --context-tokens 200000 \
@@ -49,7 +48,6 @@ echo "harness claude-headless exit=$H1 $(date -Is)" | tee -a "$RUNS/logs/harness
 echo "=== harness-check all harnesses default $(date -Is) ===" | tee "$RUNS/logs/harness-all.log"
 set +e
 skillevaluator harness-check "$COLL" \
-  --type skill \
   --json "$RUNS/harness/all-harnesses.json" \
   >> "$RUNS/logs/harness-all.log" 2>&1
 H2=$?
@@ -67,7 +65,7 @@ for plugin in datto-rmm autotask itglue; do
   fi
   echo "=== harness-check plugin $plugin at $root $(date -Is) ===" | tee -a "$RUNS/logs/harness-plugins.log"
   set +e
-  skillevaluator harness-check "$root" --type plugin \
+  skillevaluator harness-check "$root" \
     --harness claude-code --headless --context-tokens 200000 \
     --json "$RUNS/harness/plugin-${plugin}-claude-headless.json" \
     >> "$RUNS/logs/harness-plugins.log" 2>&1
