@@ -1,0 +1,114 @@
+{
+  "skill": "itglue-documentation-coverage-league",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "list_organizations",
+    "list_documents",
+    "list_configurations_by_org"
+  ],
+  "tools_on_datto_connector": [],
+  "tools_not_on_datto_connector": [
+    "list_organizations",
+    "list_documents",
+    "list_configurations_by_org"
+  ],
+  "script_runs": [
+    {
+      "label": "sample orgs",
+      "script": "doc_league.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"orgs_read\": 3,\n    \"orgs_total\": 3,\n    \"orgs_partial\": 0,\n    \"with_none\": 1,\n    \"stale\": 1,\n    \"stale_months\": 12,\n    \"documents\": 21,\n    \"configurations\": 30\n  },\n  \"most\": [\n    {\n      \"org\": \"Contoso\",\n      \"documents\": 20,\n      \"configurations\": 20,\n      \"total\": 40,\n      \"newest_update_ms\": 1793491200000,\n      \"age_days\": 31,\n      \"none\": false,\n      \"stale\": false,\n      \"complete\": true,\n      \"rank\": 1\n    },\n    {\n      \"org\": \"Northwind\",\n      \"documents\": 1,\n      \"configurations\": 10,\n      \"total\": 11,\n      \"newest_update_ms\": 1704067200000,\n      \"age_days\": 1066,\n      \"none\": false,\n      \"stale\": true,\n      \"complete\": true,\n      \"rank\": 2\n    }\n  ],\n  \"none\": [\n    {\n      \"org\": \"EmptyCo\",\n      \"documents\": 0,\n      \"configurations\": 0,\n      \"total\": 0,\n      \"newest_update_ms\": null,\n      \"age_days\": null,\n      \"none\": true,\n      \"stale\": false,\n      \"complete\": true\n    }\n  ],\n  \"stale\": [\n    {\n      \"org\": \"Northwind\",\n      \"documents\": 1,\n      \"configurations\": 10,\n      \"total\": 11,\n      \"newest_update_ms\": 1704067200000,\n      \"age_days\": 1066,\n      \"none\": false,\n      \"stale\": true,\n      \"complete\": true,\n      \"rank\": 2\n    }\n  ],\n  \"partial\": []\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "orgs_read": 3,
+          "orgs_total": 3,
+          "orgs_partial": 0,
+          "with_none": 1,
+          "stale": 1,
+          "stale_months": 12,
+          "documents": 21,
+          "configurations": 30
+        },
+        "most": [
+          {
+            "org": "Contoso",
+            "documents": 20,
+            "configurations": 20,
+            "total": 40,
+            "newest_update_ms": 1793491200000,
+            "age_days": 31,
+            "none": false,
+            "stale": false,
+            "complete": true,
+            "rank": 1
+          },
+          {
+            "org": "Northwind",
+            "documents": 1,
+            "configurations": 10,
+            "total": 11,
+            "newest_update_ms": 1704067200000,
+            "age_days": 1066,
+            "none": false,
+            "stale": true,
+            "complete": true,
+            "rank": 2
+          }
+        ],
+        "none": [
+          {
+            "org": "EmptyCo",
+            "documents": 0,
+            "configurations": 0,
+            "total": 0,
+            "newest_update_ms": null,
+            "age_days": null,
+            "none": true,
+            "stale": false,
+            "complete": true
+          }
+        ],
+        "stale": [
+          {
+            "org": "Northwind",
+            "documents": 1,
+            "configurations": 10,
+            "total": 11,
+            "newest_update_ms": 1704067200000,
+            "age_days": 1066,
+            "none": false,
+            "stale": true,
+            "complete": true,
+            "rank": 2
+          }
+        ],
+        "partial": []
+      }
+    },
+    {
+      "label": "empty orgs",
+      "script": "doc_league.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"orgs_read\": 0,\n    \"orgs_total\": 0,\n    \"orgs_partial\": 0,\n    \"with_none\": 0,\n    \"stale\": 0,\n    \"stale_months\": 12,\n    \"documents\": 0,\n    \"configurations\": 0\n  },\n  \"most\": [],\n  \"none\": [],\n  \"stale\": [],\n  \"partial\": []\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "orgs_read": 0,
+          "orgs_total": 0,
+          "orgs_partial": 0,
+          "with_none": 0,
+          "stale": 0,
+          "stale_months": 12,
+          "documents": 0,
+          "configurations": 0
+        },
+        "most": [],
+        "none": [],
+        "stale": [],
+        "partial": []
+      }
+    }
+  ],
+  "retried": true
+}

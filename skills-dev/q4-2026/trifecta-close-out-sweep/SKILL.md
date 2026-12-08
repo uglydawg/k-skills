@@ -31,7 +31,7 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
 ## Rules
 
 1. **Reading is free, writing is gated.** Nothing is resolved or written until the user approves the exact list (see Approval).
-2. **The platform decides what has proof.** Which alerts have proof the condition is over, the groups and the counts come from the bundled script. Never judge an alert closed by reading its text.
+2. **The platform decides what has proof.** Which alerts have proof the condition is over, the groups and the counts come from the bundled script. An alert's text alone is not proof that it is closed.
 3. **Only these writes exist:** resolve the alert and add a note to its ticket. Never close a ticket, change a ticket's status, queue or priority, delete anything or create a ticket. Closing a ticket waits for the Autotask team.
 4. **Every item carries its proof.** The proof line comes from the script and goes into the ticket note. No proof means the item is kept open.
 5. **Approval binds to one exact list.** If any item, its note or the batch changes, ask again. A yes to an older list runs nothing.

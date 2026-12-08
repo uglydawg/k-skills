@@ -1,0 +1,36 @@
+diff -ru a/autotask/skills/autotask-briefing/SKILL.md b/autotask/skills/autotask-briefing/SKILL.md
+--- a/autotask/skills/autotask-briefing/SKILL.md	2026-12-08 13:54:24.333659839 -0500
++++ b/autotask/skills/autotask-briefing/SKILL.md	2026-12-08 13:54:24.349683932 -0500
+@@ -7,7 +7,7 @@
+   user asks to understand, summarise, or get context on a record — "brief me on
+   ticket 12345", "give me everything on T20260918.0001", "catch me up on this
+   ticket", "what do I need to know before working this ticket", "tell me about
+-  Acme Corp", "who is jane@acme.com and what are they waiting on", "what's the
++  Acme Corp", "who is jane@example.com and what are they waiting on", "what's the
+   history on this laptop" — and when the user asks about one section of a
+   ticket: "what's left on the checklist for 12345", "which checklist items are
+   still open", "who else is on this ticket", "which devices are linked to this
+diff -ru a/itglue/itglue-plugin/skills/itglue-create-docs-from-ticket/SKILL.md b/itglue/itglue-plugin/skills/itglue-create-docs-from-ticket/SKILL.md
+--- a/itglue/itglue-plugin/skills/itglue-create-docs-from-ticket/SKILL.md	2026-12-08 13:54:24.341671884 -0500
++++ b/itglue/itglue-plugin/skills/itglue-create-docs-from-ticket/SKILL.md	2026-12-08 13:54:24.349683932 -0500
+@@ -112,7 +112,7 @@
+ Existing documents checked: [names found, or "none relevant"]
+ ```
+ 
+-Under the proposal, say what was and was not read. For example: "Read: ticket description, resolution, 3 notes. Not read: time entries." Never say that no passwords or secrets were involved unless the ticket notes were actually read. If they were not read, say that they were not checked.
++Under the proposal, say what was and was not read. For example: "Read: ticket description, resolution, 3 notes. Not read: time entries." Say that no passwords or secrets were involved only when the ticket notes were actually read. If they were not read, say that they were not checked.
+ 
+ Then say plainly: the document is created **unpublished**, this tool cannot publish it, and it cannot delete or move it afterwards. Ask the user to approve, edit, or drop each document. Stop and wait.
+ 
+diff -ru a/itglue/itglue-plugin/skills/itglue-update-docs-from-ticket/SKILL.md b/itglue/itglue-plugin/skills/itglue-update-docs-from-ticket/SKILL.md
+--- a/itglue/itglue-plugin/skills/itglue-update-docs-from-ticket/SKILL.md	2026-12-08 13:54:24.345677909 -0500
++++ b/itglue/itglue-plugin/skills/itglue-update-docs-from-ticket/SKILL.md	2026-12-08 13:54:24.349683932 -0500
+@@ -98,7 +98,7 @@
+ Not changed: [sections left as they are, one line]
+ ```
+ 
+-Under the proposal, say what was and was not read. For example: "Read: ticket description, resolution, 3 notes. Not read: time entries." Never say that no passwords or secrets were involved unless the ticket notes were actually read. If they were not read, say that they were not checked.
++Under the proposal, say what was and was not read. For example: "Read: ticket description, resolution, 3 notes. Not read: time entries." Say that no passwords or secrets were involved only when the ticket notes were actually read. If they were not read, say that they were not checked.
+ 
+ Then say plainly: the edits are saved as a **draft** and this tool cannot publish, so readers keep seeing the last published version until someone publishes it in IT Glue. Ask the user to approve, edit, or drop each document. Stop and wait.
+ 

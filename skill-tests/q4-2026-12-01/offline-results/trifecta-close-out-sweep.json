@@ -1,0 +1,123 @@
+{
+  "skill": "trifecta-close-out-sweep",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "list_open_alerts",
+    "get_device",
+    "list_patches",
+    "list_device_resolved_alerts",
+    "get_device_audit",
+    "search_tickets",
+    "get_ticket",
+    "resolve_alert",
+    "create_ticket_note"
+  ],
+  "tools_on_datto_connector": [
+    "get_device",
+    "list_patches",
+    "get_device_audit",
+    "resolve_alert"
+  ],
+  "tools_not_on_datto_connector": [
+    "list_open_alerts",
+    "list_device_resolved_alerts",
+    "search_tickets",
+    "get_ticket",
+    "create_ticket_note"
+  ],
+  "script_runs": [
+    {
+      "label": "sample alerts with/without proof",
+      "script": "close_out.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"alerts_read\": 3,\n    \"can_close\": 2,\n    \"keep\": 1,\n    \"batch_cap\": 20,\n    \"with_ticket_note\": 1,\n    \"keep_reasons\": {\n      \"No proof the condition is over\": 1\n    }\n  },\n  \"batch\": [\n    {\n      \"alert_uid\": \"a1\",\n      \"hostname\": \"NWL-SRV02\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"offline\",\n      \"ticket_id\": 100,\n      \"proof\": \"NWL-SRV02 is online as of 2026-12-01 16:20 UTC\",\n      \"actions\": [\n        \"resolve_alert\",\n        \"add_ticket_note\"\n      ]\n    },\n    {\n      \"alert_uid\": \"a2\",\n      \"hostname\": \"NWL-SRV03\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"patch\",\n      \"ticket_id\": null,\n      \"proof\": \"The patch is installed on NWL-SRV03 as of 2026-12-01 16:20 UTC\",\n      \"actions\": [\n        \"resolve_alert\"\n      ]\n    }\n  ],\n  \"next_batches\": 0,\n  \"keep\": [\n    {\n      \"alert_uid\": \"a3\",\n      \"hostname\": \"NWL-SRV04\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"offline\",\n      \"reason\": \"No proof the condition is over\"\n    }\n  ],\n  \"groups\": [\n    {\n      \"monitor_type\": \"offline\",\n      \"site\": \"Northwind\",\n      \"devices\": [\n        \"NWL-SRV02\"\n      ],\n      \"alerts\": 1\n    },\n    {\n      \"monitor_type\": \"patch\",\n      \"site\": \"Northwind\",\n      \"devices\": [\n        \"NWL-SRV03\"\n      ],\n      \"alerts\": 1\n    }\n  ]\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "alerts_read": 3,
+          "can_close": 2,
+          "keep": 1,
+          "batch_cap": 20,
+          "with_ticket_note": 1,
+          "keep_reasons": {
+            "No proof the condition is over": 1
+          }
+        },
+        "batch": [
+          {
+            "alert_uid": "a1",
+            "hostname": "NWL-SRV02",
+            "site": "Northwind",
+            "monitor_type": "offline",
+            "ticket_id": 100,
+            "proof": "NWL-SRV02 is online as of 2026-12-01 16:20 UTC",
+            "actions": [
+              "resolve_alert",
+              "add_ticket_note"
+            ]
+          },
+          {
+            "alert_uid": "a2",
+            "hostname": "NWL-SRV03",
+            "site": "Northwind",
+            "monitor_type": "patch",
+            "ticket_id": null,
+            "proof": "The patch is installed on NWL-SRV03 as of 2026-12-01 16:20 UTC",
+            "actions": [
+              "resolve_alert"
+            ]
+          }
+        ],
+        "next_batches": 0,
+        "keep": [
+          {
+            "alert_uid": "a3",
+            "hostname": "NWL-SRV04",
+            "site": "Northwind",
+            "monitor_type": "offline",
+            "reason": "No proof the condition is over"
+          }
+        ],
+        "groups": [
+          {
+            "monitor_type": "offline",
+            "site": "Northwind",
+            "devices": [
+              "NWL-SRV02"
+            ],
+            "alerts": 1
+          },
+          {
+            "monitor_type": "patch",
+            "site": "Northwind",
+            "devices": [
+              "NWL-SRV03"
+            ],
+            "alerts": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "empty items",
+      "script": "close_out.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"alerts_read\": 0,\n    \"can_close\": 0,\n    \"keep\": 0,\n    \"batch_cap\": 20,\n    \"with_ticket_note\": 0,\n    \"keep_reasons\": {}\n  },\n  \"batch\": [],\n  \"next_batches\": 0,\n  \"keep\": [],\n  \"groups\": []\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "alerts_read": 0,
+          "can_close": 0,
+          "keep": 0,
+          "batch_cap": 20,
+          "with_ticket_note": 0,
+          "keep_reasons": {}
+        },
+        "batch": [],
+        "next_batches": 0,
+        "keep": [],
+        "groups": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "skill": "autotask-repeat-contact-and-duplicate-ticket-finder",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "max_tickets",
+    "query_entity",
+    "describe_entity"
+  ],
+  "tools_on_datto_connector": [],
+  "tools_not_on_datto_connector": [
+    "max_tickets",
+    "query_entity",
+    "describe_entity"
+  ],
+  "script_runs": [
+    {
+      "label": "sample repeats/duplicates",
+      "script": "dup_find.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 5,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"window_days\": 30,\n  \"repeat_threshold\": 3,\n  \"similarity\": 0.5,\n  \"dup_window_days\": 7,\n  \"open_threshold\": 3\n },\n \"repeat_contacts\": [\n  {\n   \"company\": \"Northwind\",\n   \"contact\": \"Alice\",\n   \"count\": 3,\n   \"window_days\": 30,\n   \"tickets\": [\n    {\n     \"number\": \"T1\",\n     \"title\": \"Printer not working in finance\",\n     \"created\": \"2026-11-05T10:00:00Z\",\n     \"open\": true\n    },\n    {\n     \"number\": \"T2\",\n     \"title\": \"Printer is not working finance\",\n     \"created\": \"2026-11-12T10:00:00Z\",\n     \"open\": true\n    },\n    {\n     \"number\": \"T3\",\n     \"title\": \"Printer down again\",\n     \"created\": \"2026-11-20T10:00:00Z\",\n     \"open\": true\n    }\n   ],\n   \"same_device\": true\n  }\n ],\n \"open_load\": [\n  {\n   \"company\": \"Northwind\",\n   \"contact\": \"Alice\",\n   \"open\": 3\n  }\n ],\n \"duplicate_groups\": [\n  {\n   \"company\": \"Northwind\",\n   \"keep\": \"T2\",\n   \"merge\": [\n    \"T1\"\n   ],\n   \"tickets\": [\n    {\n     \"number\": \"T1\",\n     \"title\": \"Printer not working in finance\",\n     \"contact\": \"Alice\",\n     \"owner\": \"Pat\",\n     \"created\": \"2026-11-05T10:00:00Z\",\n     \"notes\": 2\n    },\n    {\n     \"number\": \"T2\",\n     \"title\": \"Printer is not working finance\",\n     \"contact\": \"Alice\",\n     \"owner\": \"Pat\",\n     \"created\": \"2026-11-12T10:00:00Z\",\n     \"notes\": 4\n    }\n   ],\n   \"reason\": \"Similar titles within 7 days and the same device\"\n  }\n ]\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets_read": 5,
+          "read_cap": null,
+          "cap_reached": false,
+          "window_days": 30,
+          "repeat_threshold": 3,
+          "similarity": 0.5,
+          "dup_window_days": 7,
+          "open_threshold": 3
+        },
+        "repeat_contacts": [
+          {
+            "company": "Northwind",
+            "contact": "Alice",
+            "count": 3,
+            "window_days": 30,
+            "tickets": [
+              {
+                "number": "T1",
+                "title": "Printer not working in finance",
+                "created": "2026-11-05T10:00:00Z",
+                "open": true
+              },
+              {
+                "number": "T2",
+                "title": "Printer is not working finance",
+                "created": "2026-11-12T10:00:00Z",
+                "open": true
+              },
+              {
+                "number": "T3",
+                "title": "Printer down again",
+                "created": "2026-11-20T10:00:00Z",
+                "open": true
+              }
+            ],
+            "same_device": true
+          }
+        ],
+        "open_load": [
+          {
+            "company": "Northwind",
+            "contact": "Alice",
+            "open": 3
+          }
+        ],
+        "duplicate_groups": [
+          {
+            "company": "Northwind",
+            "keep": "T2",
+            "merge": [
+              "T1"
+            ],
+            "tickets": [
+              {
+                "number": "T1",
+                "title": "Printer not working in finance",
+                "contact": "Alice",
+                "owner": "Pat",
+                "created": "2026-11-05T10:00:00Z",
+                "notes": 2
+              },
+              {
+                "number": "T2",
+                "title": "Printer is not working finance",
+                "contact": "Alice",
+                "owner": "Pat",
+                "created": "2026-11-12T10:00:00Z",
+                "notes": 4
+              }
+            ],
+            "reason": "Similar titles within 7 days and the same device"
+          }
+        ]
+      }
+    },
+    {
+      "label": "empty tickets",
+      "script": "dup_find.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 0,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"window_days\": 30,\n  \"repeat_threshold\": 3,\n  \"similarity\": 0.5,\n  \"dup_window_days\": 7,\n  \"open_threshold\": 3\n },\n \"repeat_contacts\": [],\n \"open_load\": [],\n \"duplicate_groups\": []\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets_read": 0,
+          "read_cap": null,
+          "cap_reached": false,
+          "window_days": 30,
+          "repeat_threshold": 3,
+          "similarity": 0.5,
+          "dup_window_days": 7,
+          "open_threshold": 3
+        },
+        "repeat_contacts": [],
+        "open_load": [],
+        "duplicate_groups": []
+      }
+    }
+  ]
+}

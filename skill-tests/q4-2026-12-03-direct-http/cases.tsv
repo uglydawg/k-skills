@@ -1,0 +1,6 @@
+03-morning-pulse-empty-scope	drmm-morning-pulse	empty-scope	600
+07-stale-and-ghost-empty-scope	drmm-stale-and-ghost-devices	empty-scope	600
+11-alert-noise-empty-scope	drmm-alert-noise-review	empty-scope	600
+15-disk-space-empty-scope	drmm-disk-space-rescue-and-forecast	empty-scope	600
+19-patch-failure-empty-scope	drmm-patch-failure-recovery	empty-scope	600
+23-reboot-debt-empty-scope	drmm-reboot-debt-finder	empty-scope	600

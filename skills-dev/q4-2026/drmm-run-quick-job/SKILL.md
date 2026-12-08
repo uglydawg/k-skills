@@ -96,7 +96,7 @@ Run the Quick Job path's steps 1 to 3 as checks before any preview. The first th
 | 2 | `online` is true in `get_device` just now | "[hostname] is offline: last reported [date]. Nothing was run." Offer to look again later. |
 | 3 | OS tag in the Component name ([WIN], [MAC], [LNX]) matches the audit's OS | "[Component] is for [OS]; [hostname] runs [OS]." Offer a Component that does match, if the account has one. |
 
-A Component with a large impact (remove, reset or kill the RMM agent, isolate or wipe the device, change accounts or passwords, disable security tools, touch backup or BitLocker, force a restart) opens the preview with a **bold warning** that names the impact. A Component that writes a UDF: ask which UDF number is free, or skip it.
+A Component with a large impact (remove, reset or kill the RMM agent, isolate or wipe the device, change accounts or passwords, stop or remove antivirus or EDR, touch backup or BitLocker, force a restart) opens the preview with a **bold warning** that names the impact. A Component that writes a UDF: ask which UDF number is free, or skip it.
 
 ## Running the step (after the checks pass)
 
@@ -166,7 +166,7 @@ Stop and say what happened when: the connector cannot be reached; the device can
 
 ## References
 
-- `references/quick-job-path.md` — the shared six-step path (copy of `_shared/quick-job-path.md`, v0.1.0)
+- `references/quick-job-path.md` — the shared six-step path (v0.1.0)
 - `references/confirm-card.md` — the confirmation card (copy from the Device Troubleshooter)
 - `references/run-request.md` — the run request and result blocks other Skills use
 - `references/readme-guide.md`, `references/known-gaps.md`, `references/example-output.md`

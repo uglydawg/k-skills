@@ -54,7 +54,7 @@ When the host can show an inline card with buttons, use the card in the Device T
 
 **Servers.** For a disruptive step on a server the button is not enough. The user types the server's hostname in chat.
 
-**Large-impact Components** (remove, reset or kill the RMM agent, isolate or wipe the device, change accounts or passwords, disable security tools, touch backup or BitLocker, force a restart) open the preview with a bold warning that names the impact.
+**Large-impact Components** (remove, reset or kill the RMM agent, isolate or wipe the device, change accounts or passwords, stop or remove antivirus or EDR, touch backup or BitLocker, force a restart) open the preview with a bold warning that names the impact.
 
 **Expiry.** A preview that has not been used within 10 minutes is stale. Preview again.
 

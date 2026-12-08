@@ -1,0 +1,10 @@
+{
+  "name": "datto-rmm",
+  "displayName": "Datto RMM",
+  "version": "0.1.0",
+  "description": "Nine Datto RMM diagnostic skills. Device Timeline can optionally create and run a PowerShell event-log job on an endpoint after explicit approval and preview confirmation (a write operation). Requires the Datto RMM connector (extension).",
+  "author": {
+    "name": "Kaseya",
+    "url": "https://www.datto.com/rmm"
+  }
+}

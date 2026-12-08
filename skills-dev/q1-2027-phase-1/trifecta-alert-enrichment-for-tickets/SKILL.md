@@ -130,7 +130,7 @@ Stop and say what happened when: the connector cannot be reached; the scope cann
 
 ## References
 
-- `references/rules.json` — what the bundled `scripts/tally.py` flags, groups and ranks (shared counting script, `_shared/scripts/tally.py`)
+- `references/rules.json` — what the bundled `scripts/tally.py` flags, groups and ranks (shared counting script)
 - `references/readme-guide.md`, `references/known-gaps.md`, `references/example-output.md`
 
 ## Changelog

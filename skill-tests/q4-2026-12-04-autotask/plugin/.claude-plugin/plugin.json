@@ -1,0 +1,7 @@
+{
+  "name": "autotask-q4",
+  "displayName": "Autotask Q4 (read-only test copy)",
+  "version": "0.1.0",
+  "description": "Q4 2026 Autotask skills copied for read-only test runs. Write tools are disallowed in the harness.",
+  "author": { "name": "Kaseya", "url": "https://www.autotask.com" }
+}

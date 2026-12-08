@@ -1,0 +1,4 @@
+SETUP 2026-12-01T10:04:02-0500
+node=/home/ubuntu/.volta/tools/image/node/26.13.1/bin/node
+bundle=/home/ubuntu/.local/share/datto-rmm-mcp/dist/bundle.cjs
+skills-dev=dedb266 skillgen: quote all frontmatter fields; escape control chars in yq()

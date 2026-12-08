@@ -29,7 +29,7 @@ COMMON_ACT_RULES = [
 ]
 COMMON_API_RULES = [
     "**Reading is free, writing is gated.** Nothing is resolved or written until the user approves the exact list (see Approval).",
-    "**The platform decides what has proof.** Which alerts have proof the condition is over, the groups and the counts come from the bundled script. Never judge an alert closed by reading its text.",
+    "**The platform decides what has proof.** Which alerts have proof the condition is over, the groups and the counts come from the bundled script. An alert's text alone is not proof that it is closed.",
     "**Only these writes exist:** resolve the alert and add a note to its ticket. Never close a ticket, change a ticket's status, queue or priority, delete anything or create a ticket. Closing a ticket waits for the Autotask team.",
     "**Every item carries its proof.** The proof line comes from the script and goes into the ticket note. No proof means the item is kept open.",
     "**Approval binds to one exact list.** If any item, its note or the batch changes, ask again. A yes to an older list runs nothing.",
@@ -172,11 +172,11 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
     refs = ["`references/readme-guide.md`, `references/known-gaps.md`, `references/example-output.md`"]
     if s.get("rules_json"):
         names = ", ".join("`references/%s`" % f for f in (s["rules_json"] if all(k.endswith(".json") for k in s["rules_json"]) else ["rules.json"]))
-        refs.insert(0, names + " — what the bundled `scripts/tally.py` flags, groups and ranks (shared counting script, `_shared/scripts/tally.py`)")
+        refs.insert(0, names + " — what the bundled `scripts/tally.py` flags, groups and ranks (shared counting script)")
     if s.get("handoff_runs"):
         refs.insert(0, "`references/run-request.md` — the run request and result blocks shared with `drmm-run-quick-job`")
     elif acts and not s.get("no_path") and not s.get("ticket_writes"):
-        refs.insert(0, "`references/quick-job-path.md` — the shared six-step path (copy of `_shared/quick-job-path.md`)")
+        refs.insert(0, "`references/quick-job-path.md` — the shared six-step path")
     parts.append("## References\n\n" + "\n".join("- " + r for r in refs) + "\n")
     parts.append("## Changelog\n\n- %s (%s) — first version. %s Not yet run against a live tenant.\n" % (v, TODAY_HUMAN, s["changelog"]))
     if s.get("rules_json") and "Python 3" not in parts[0]:

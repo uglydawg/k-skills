@@ -1,0 +1,10 @@
+{
+  "name": "datto-rmm-q4",
+  "displayName": "Datto RMM Q4 (read-only test copy)",
+  "version": "0.1.0",
+  "description": "Q4 2026 Datto RMM skills copied for read-only test runs. Write tools are disallowed in the harness.",
+  "author": {
+    "name": "Kaseya",
+    "url": "https://www.datto.com/rmm"
+  }
+}

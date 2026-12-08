@@ -1,0 +1,170 @@
+{
+  "skill": "itglue-configuration-hygiene",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "list_organizations",
+    "list_configurations_by_org",
+    "list_configuration_statuses",
+    "list_configuration_types",
+    "list_devices",
+    "get_device_by_mac"
+  ],
+  "tools_on_datto_connector": [
+    "list_devices"
+  ],
+  "tools_not_on_datto_connector": [
+    "list_organizations",
+    "list_configurations_by_org",
+    "list_configuration_statuses",
+    "list_configuration_types",
+    "get_device_by_mac"
+  ],
+  "script_runs": [
+    {
+      "label": "sample configs",
+      "script": "config_hygiene.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"configurations\": 4,\n    \"rmm_devices_for_matching\": 1,\n    \"issues\": 7,\n    \"required_types\": [\n      \"laptop\",\n      \"desktop\",\n      \"workstation\",\n      \"server\",\n      \"computer\",\n      \"virtual machine\"\n    ],\n    \"bad_statuses\": [\n      \"archived\",\n      \"unknown\",\n      \"inactive\",\n      \"retired\"\n    ]\n  },\n  \"issues\": [\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"OldPC\",\n      \"id\": 3,\n      \"type\": \"Workstation\",\n      \"issue\": \"inactive_but_online\",\n      \"detail\": \"Status 'retired' but the matching Datto RMM device is online\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01\",\n      \"id\": 1,\n      \"type\": \"Server\",\n      \"issue\": \"duplicate\",\n      \"detail\": \"serial shared with 1 other configuration(s)\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"missing_identifier\",\n      \"detail\": \"No serial and no MAC\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01-dup\",\n      \"id\": 2,\n      \"type\": \"Server\",\n      \"issue\": \"no_location\",\n      \"detail\": \"No location\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"no_location\",\n      \"detail\": \"No location\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01-dup\",\n      \"id\": 2,\n      \"type\": \"Server\",\n      \"issue\": \"no_contact\",\n      \"detail\": \"No contact\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"no_contact\",\n      \"detail\": \"No contact\"\n    }\n  ],\n  \"by_issue\": [\n    {\n      \"issue\": \"inactive_but_online\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"duplicate\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"missing_identifier\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"no_location\",\n      \"count\": 2\n    },\n    {\n      \"issue\": \"no_contact\",\n      \"count\": 2\n    }\n  ],\n  \"by_org\": [\n    {\n      \"org\": \"Northwind\",\n      \"issues\": 7\n    }\n  ]\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "configurations": 4,
+          "rmm_devices_for_matching": 1,
+          "issues": 7,
+          "required_types": [
+            "laptop",
+            "desktop",
+            "workstation",
+            "server",
+            "computer",
+            "virtual machine"
+          ],
+          "bad_statuses": [
+            "archived",
+            "unknown",
+            "inactive",
+            "retired"
+          ]
+        },
+        "issues": [
+          {
+            "org": "Northwind",
+            "config": "OldPC",
+            "id": 3,
+            "type": "Workstation",
+            "issue": "inactive_but_online",
+            "detail": "Status 'retired' but the matching Datto RMM device is online"
+          },
+          {
+            "org": "Northwind",
+            "config": "NWL-SRV01",
+            "id": 1,
+            "type": "Server",
+            "issue": "duplicate",
+            "detail": "serial shared with 1 other configuration(s)"
+          },
+          {
+            "org": "Northwind",
+            "config": "NoId",
+            "id": 4,
+            "type": "Laptop",
+            "issue": "missing_identifier",
+            "detail": "No serial and no MAC"
+          },
+          {
+            "org": "Northwind",
+            "config": "NWL-SRV01-dup",
+            "id": 2,
+            "type": "Server",
+            "issue": "no_location",
+            "detail": "No location"
+          },
+          {
+            "org": "Northwind",
+            "config": "NoId",
+            "id": 4,
+            "type": "Laptop",
+            "issue": "no_location",
+            "detail": "No location"
+          },
+          {
+            "org": "Northwind",
+            "config": "NWL-SRV01-dup",
+            "id": 2,
+            "type": "Server",
+            "issue": "no_contact",
+            "detail": "No contact"
+          },
+          {
+            "org": "Northwind",
+            "config": "NoId",
+            "id": 4,
+            "type": "Laptop",
+            "issue": "no_contact",
+            "detail": "No contact"
+          }
+        ],
+        "by_issue": [
+          {
+            "issue": "inactive_but_online",
+            "count": 1
+          },
+          {
+            "issue": "duplicate",
+            "count": 1
+          },
+          {
+            "issue": "missing_identifier",
+            "count": 1
+          },
+          {
+            "issue": "no_location",
+            "count": 2
+          },
+          {
+            "issue": "no_contact",
+            "count": 2
+          }
+        ],
+        "by_org": [
+          {
+            "org": "Northwind",
+            "issues": 7
+          }
+        ]
+      }
+    },
+    {
+      "label": "empty configs",
+      "script": "config_hygiene.py",
+      "exit": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"configurations\": 0,\n    \"rmm_devices_for_matching\": 0,\n    \"issues\": 0,\n    \"required_types\": [\n      \"laptop\",\n      \"desktop\",\n      \"workstation\",\n      \"server\",\n      \"computer\",\n      \"virtual machine\"\n    ],\n    \"bad_statuses\": [\n      \"archived\",\n      \"unknown\",\n      \"inactive\",\n      \"retired\"\n    ]\n  },\n  \"issues\": [],\n  \"by_issue\": [],\n  \"by_org\": []\n}",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "configurations": 0,
+          "rmm_devices_for_matching": 0,
+          "issues": 0,
+          "required_types": [
+            "laptop",
+            "desktop",
+            "workstation",
+            "server",
+            "computer",
+            "virtual machine"
+          ],
+          "bad_statuses": [
+            "archived",
+            "unknown",
+            "inactive",
+            "retired"
+          ]
+        },
+        "issues": [],
+        "by_issue": [],
+        "by_org": []
+      }
+    }
+  ],
+  "retried": true
+}

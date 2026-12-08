@@ -1,0 +1,114 @@
+{
+  "skill": "autotask-ticket-triage-and-routing",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "ticket",
+    "max_tickets",
+    "search_tickets",
+    "get_ticket",
+    "describe_entity",
+    "query_entity",
+    "get_entity"
+  ],
+  "tools_on_datto_connector": [],
+  "tools_not_on_datto_connector": [
+    "ticket",
+    "max_tickets",
+    "search_tickets",
+    "get_ticket",
+    "describe_entity",
+    "query_entity",
+    "get_entity"
+  ],
+  "script_runs": [
+    {
+      "label": "history match",
+      "script": "triage_rank.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets\": 1,\n  \"history_rows\": 3,\n  \"min_similarity\": 0.34,\n  \"min_support\": 2,\n  \"escalate_at\": 2\n },\n \"proposals\": [\n  {\n   \"number\": \"T200\",\n   \"title\": \"Printer not working\",\n   \"company\": \"Northwind\",\n   \"current\": {\n    \"queue\": null,\n    \"issue_type\": null,\n    \"sub_issue_type\": null,\n    \"owner\": null,\n    \"priority\": null\n   },\n   \"similar_found\": 2,\n   \"similar_resolved\": 2,\n   \"proposed\": {\n    \"queue\": {\n     \"value\": \"Service Desk\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"issue_type\": {\n     \"value\": \"Hardware\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"sub_issue_type\": {\n     \"value\": \"Printer\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"owner\": {\n     \"value\": \"Pat\",\n     \"support\": 2,\n     \"of\": 2\n    }\n   },\n   \"proposed_priority\": null,\n   \"urgency_signals\": [\n    \"The linked device is offline in Datto RMM\"\n   ],\n   \"first_step_sources\": [\n    {\n     \"number\": \"T1\",\n     \"score\": 0.75,\n     \"resolution\": \"Replaced toner\"\n    },\n    {\n     \"number\": \"T2\",\n     \"score\": 0.4,\n     \"resolution\": \"Cleared jam\"\n    }\n   ],\n   \"confidence\": \"medium\"\n  }\n ]\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets": 1,
+          "history_rows": 3,
+          "min_similarity": 0.34,
+          "min_support": 2,
+          "escalate_at": 2
+        },
+        "proposals": [
+          {
+            "number": "T200",
+            "title": "Printer not working",
+            "company": "Northwind",
+            "current": {
+              "queue": null,
+              "issue_type": null,
+              "sub_issue_type": null,
+              "owner": null,
+              "priority": null
+            },
+            "similar_found": 2,
+            "similar_resolved": 2,
+            "proposed": {
+              "queue": {
+                "value": "Service Desk",
+                "support": 2,
+                "of": 2
+              },
+              "issue_type": {
+                "value": "Hardware",
+                "support": 2,
+                "of": 2
+              },
+              "sub_issue_type": {
+                "value": "Printer",
+                "support": 2,
+                "of": 2
+              },
+              "owner": {
+                "value": "Pat",
+                "support": 2,
+                "of": 2
+              }
+            },
+            "proposed_priority": null,
+            "urgency_signals": [
+              "The linked device is offline in Datto RMM"
+            ],
+            "first_step_sources": [
+              {
+                "number": "T1",
+                "score": 0.75,
+                "resolution": "Replaced toner"
+              },
+              {
+                "number": "T2",
+                "score": 0.4,
+                "resolution": "Cleared jam"
+              }
+            ],
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "label": "empty tickets",
+      "script": "triage_rank.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets\": 0,\n  \"history_rows\": 0,\n  \"min_similarity\": 0.34,\n  \"min_support\": 2,\n  \"escalate_at\": 2\n },\n \"proposals\": []\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets": 0,
+          "history_rows": 0,
+          "min_similarity": 0.34,
+          "min_support": 2,
+          "escalate_at": 2
+        },
+        "proposals": []
+      }
+    }
+  ],
+  "retried": true
+}

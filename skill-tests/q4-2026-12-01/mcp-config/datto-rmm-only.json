@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "datto-rmm": {
+      "type": "stdio",
+      "command": "/home/ubuntu/.volta/tools/image/node/26.13.1/bin/node",
+      "args": [
+        "/home/ubuntu/.local/share/datto-rmm-mcp/dist/bundle.cjs"
+      ],
+      "env": {}
+    }
+  }
+}

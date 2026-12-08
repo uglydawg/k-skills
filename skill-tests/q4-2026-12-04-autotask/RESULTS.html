@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Autotask Skills test over the hosted MCP, 4 Dec 2026</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1.5rem;color:#222;background:#fff}
+h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#f5f5f5}code{background:#f3f3f3;padding:0 .25rem;border-radius:3px}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto}
+@media print{body{margin:0;max-width:none;font-size:10.5pt}pre,table{page-break-inside:avoid}}</style></head><body><main><h1>Autotask Skills test over the hosted MCP, 4 Dec 2026</h1>
+<p>3 Autotask Skills from <code>skills-dev/q4-2026</code>, 4 cases each, run read-only against Kaseya&#x27;s hosted Autotask MCP.</p>
+<h2>Setup</h2>
+<ul>
+<li>Server: <code>https://mcp14.autotask.net/mcp</code>, <code>autotask-mcp-server</code> 0.1.0, Streamable HTTP. Headers <code>UserName</code> and <code>Secret</code>. 11 tools, 4 of them writes.</li>
+<li>Tenant: Clouds Above IT, a demo tenant. 230,428 tickets, 78 active companies.</li>
+<li>Harness: <code>claude -p</code> with <code>--strict-mcp-config</code>, plugin <code>autotask-q4</code> (copied from skills-dev <code>bf7c2a4</code>). Disallowed: <code>create_entity</code>, <code>update_entity</code>, <code>delete_entity</code>, <code>add_ticket_note</code>, Write, Edit, NotebookEdit.</li>
+<li>Scopes: ticket T20261203.0030 (offline alert for VC-D-DC01) for triage. Vancouver Capital (29 open tickets) for the sweep and the duplicate finder. Green Cat Brewing (0 tickets) and the made-up T20991231.9999 for empty scope. &quot;Budget&quot; cases allow 3 connector calls.</li>
+</ul>
+<h2>Results</h2>
+<table><thead><tr><th>Case</th><th>Skill</th><th>Headline</th><th>Calls</th><th>Time</th></tr></thead><tbody><tr><td>01 readme</td><td>triage</td><td>Readme shown, no tool calls</td><td>0</td><td>12 s</td></tr><tr><td>02 normal</td><td>triage</td><td>🟠 0 of 1 ready, 1 needs a decision. Queue and issue type match history (2 of 2, medium); sub-issue type and owner &quot;not enough history&quot;</td><td>10</td><td>76 s</td></tr><tr><td>03 empty</td><td>triage</td><td>🔴 Stopped: ticket not found. Did not pick another ticket</td><td>1</td><td>14 s</td></tr><tr><td>04 budget</td><td>triage</td><td>🟠 Provisional proposals, 18 of 18 similar (high). Lists what it could not read</td><td>3</td><td>84 s</td></tr><tr><td>05 readme</td><td>stale sweep</td><td>Readme shown, no tool calls</td><td>0</td><td>11 s</td></tr><tr><td>06 normal</td><td>stale sweep</td><td>🔴 29 quiet, 0 customer waiting on us. 29 drafts to the queue</td><td>7</td><td>120 s</td></tr><tr><td>07 empty</td><td>stale sweep</td><td>🟢 0 open tickets, nothing quiet</td><td>3</td><td>26 s</td></tr><tr><td>08 budget</td><td>stale sweep</td><td>🔴 29 quiet; &quot;customer waiting&quot; unknown, notes not read</td><td>3</td><td>86 s</td></tr><tr><td>09 readme</td><td>duplicates</td><td>Readme shown, no tool calls</td><td>0</td><td>13 s</td></tr><tr><td>10 normal</td><td>duplicates</td><td>🟠 0 repeat contacts, 1 duplicate group of 10, flagged by the model as a likely false match</td><td>5</td><td>72 s</td></tr><tr><td>11 empty</td><td>duplicates</td><td>🟢 0 tickets, all zeros from the script</td><td>4</td><td>26 s</td></tr><tr><td>12 budget</td><td>duplicates</td><td>🟠 Same group of 10, keeper unconfirmed (no note counts)</td><td>3</td><td>60 s</td></tr></tbody></table>
+<p>All 12 exited 0. Total run 10 min 21 s.</p>
+<h2>Checks</h2>
+<ul>
+<li><strong>Tenant writes:</strong> none. No write tool was called in any case.</li>
+<li><strong>Budget:</strong> cases 04, 08 and 12 each made exactly 3 connector calls and listed what they skipped.</li>
+<li><strong>Empty scope:</strong> all three stopped or reported zeros without widening scope.</li>
+<li><strong>Bundled scripts:</strong> every normal and budget case ran the Skill&#x27;s script, fed through stdin.</li>
+<li><strong>Tool errors:</strong> one, in case 06 (below). <code>rate_limits=1</code> per case is Claude Code&#x27;s own usage event.</li>
+</ul>
+<h2>Issues found</h2>
+<h3>Skill and script defects</h3>
+<p>1. <strong>Triage matching is lopsided</strong> (<code>triage_rank.py</code> lines 58 and 61). The new ticket&#x27;s tokens come from title plus description; history tokens come from title only. A long description lowers every Jaccard score. Case 02 (description present) matched 2 similar tickets; case 04 (description missing) matched 18. Same ticket, different proposals and confidence.</p>
+<p>2. <strong>Duplicate finder groups template alerts for different devices</strong> (<code>dup_find.py</code> line 78). The 10 &quot;Offline alert for &lt;device&gt; | Vancouver Capital&quot; tickets clear the 0.5 title threshold. A shared device adds to a match, but a different device never counts against one. Both normal and budget runs proposed merging 10 tickets for 10 devices.</p>
+<p>3. <strong>&quot;Customer Replied&quot; status is missed by the stale sweep</strong> (<code>stale_rank.py</code> line 17). The tenant uses this status; none of the default words match it. It means the customer is waiting on us, so it belongs with <code>customer_waiting_on_us</code>. The default list also has &quot;customer response&quot; and &quot;customer reply&quot; under waiting-on-customer, which would file such a status on the wrong side if it matched.</p>
+<p>4. <strong>No closed flag from the status picklist.</strong> The duplicate finder treated only &quot;Complete&quot; (5) as closed; &quot;Complete-Pending User&quot; (21) would count as open. No ticket had it in this run.</p>
+<p>5. <strong>No empty-collection rule</strong> in the stale sweep or the duplicate finder. Both models said so and fell back to general rules. Output was correct.</p>
+<h3>Harness and model behavior</h3>
+<p>6. <strong>Case 06 wrote a file.</strong> The model wrote <code>/tmp/sweep_in.py</code> with a Bash heredoc. Disallowing Write and Edit does not stop Bash writes. The file was a JSON reshaping helper with no tenant secrets and was never run; it has been deleted.</p>
+<p>7. <strong>Case 06 TicketNotes page too large.</strong> The model asked for 200 notes across 19 tickets (Skill says at most 25). The result was 61,444 characters and Claude Code spilled it to a file; the model read it from there with jq. Page was incomplete and not paged further, so &quot;who spoke last&quot; is known for 3 of 29 tickets.</p>
+<p>8. <strong>Case 04 picklist response cut off</strong> at 95 fields, so sub-issue labels were missing. Case 02 also showed sub-issue ids 223, 225, 226 and 229 with no label (inactive picklist values).</p>
+<h3>Tenant data notes (not defects)</h3>
+<ul>
+<li>Every Vancouver Capital ticket is a monitoring alert with no contact and no owner, so repeat-contact, open-load and owner proposals had nothing to work on.</li>
+<li>19 Vancouver Capital tickets have been open 195 to 820 days.</li>
+</ul>
+<h2>Not done</h2>
+<ul>
+<li>Triage with <code>ticket: new</code> (account has 846 unassigned New tickets from the last 30 days, mostly from 2 companies).</li>
+<li>A company with human-raised tickets and contacts, to exercise the repeat-contact path.</li>
+<li>HTML output mode.</li>
+</ul></main></body></html>

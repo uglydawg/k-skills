@@ -1,0 +1,1429 @@
+==== TOOLS + EMPTY/NOT FOUND + OUTPUT SECTIONS ====
+
+################ drmm-alert-noise-review ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+61:## Tools
+82:## Parameters
+112:## Scope boundary
+122:## Data gathering
+159:## Computation
+273:## Output
+283:## [🔴|🟠|🟢] Verdict: [NOISY|SOME NOISE|CLEAN]
+288:## Tune first
+297:## Noisy but real — fix the cause, do not tune
+302:## What else we found
+312:## By site
+318:## Coverage
+361:## Handoffs
+372:## Quit conditions
+379:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  61: ## Tools
+  72: ### Page sizes
+  82: ## Parameters
+  112: ## Scope boundary
+  122: ## Data gathering
+  143: ### Gotchas
+  159: ## Computation
+  161: ### Signatures
+  180: ### Behaviour per group
+  207: ### Noise score (0–100)
+  224: ### Protected — never recommend silencing
+  242: ### Recommendations
+  265: ### Verdict
+  273: ## Output
+  283: ## [🔴|🟠|🟢] Verdict: [NOISY|SOME NOISE|CLEAN]
+  288: ## Tune first
+  297: ## Noisy but real — fix the cause, do not tune
+  302: ## What else we found
+  312: ## By site
+  318: ## Coverage
+  361: ## Handoffs
+  372: ## Quit conditions
+  379: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Resolved alerts | `list_alerts` `status: "resolved"`, `account_wide: true` or `site_uid` | Newest first, **no date filter**. Max 50 per page (~35 KB). `count` is the page size here, not a total — follow `next_page`. |
+| Open alerts | `list_alerts` `status: "open"`, same scope | For muted and long-open alerts. |
+| Sites | `list_sites` | Names; per-site device totals for rates. |
+| Dead-gear check | `list_devices` with filter `Offline > 1 Week` | Resolve the filter by name with `list_device_filters`. Device set only. |
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Alert Noise Review: [account | sites]
+**[date time tz]** · window [start]–[end] ([n] days covered) · [n] alerts read
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `days` | 7 | Review window. 14 or 30 give better time-of-day evidence but cost more pages. |
+| `sites` | none | Restrict to named sites. |
+| `min_events` | 5 | Groups smaller than this are not scored. |
+| `triage_minutes` | 5 | Minutes a person spends per ticketed alert — used only for the hours estimate. |
+| `timezone` | the user's | The connector has no account timezone; ask or use UTC and say so. Time-of-day patterns depend on it. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-alert-noise-review html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `page_budget` | 60 | Resolved-alert pages (at 50 — 3,000 alerts) before stopping; the window actually covered is reported. |
+| `open_page_budget` | 4 | Open-alert pages. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| Alert behaviour patterns and tuning | Fixing the underlying problem → `drmm-device-quick-look` |
+| Tickets raised by noise | Alerts that should have a ticket and don't → `alert-to-ticket-pipeline` |
+| Alerts on long-offline gear | Removing that gear → `drmm-stale-and-ghost-devices` |
+
+---
+
+
+
+################ drmm-device-quick-look ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+56:## Scope
+88:## Tools
+116:## Parameters
+149:## Resolution — finding the device
+176:## Data gathering
+239:## Computation
+353:## Output
+363:## [🔴|🟠|🟢|⚫] Verdict: [RED|AMBER|GREEN|OFFLINE]
+368:## Look at first
+378:## Device health
+390:## Alerts and activity
+402:## Data you shouldn't trust
+407:## Coverage
+462:## Handoffs
+476:## Quit conditions
+484:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  56: ## Scope
+  68: ### Device class
+  88: ## Tools
+  106: ### Page sizes
+  116: ## Parameters
+  149: ## Resolution — finding the device
+  176: ## Data gathering
+  195: ### Activity log
+  211: ### Secrets in text
+  218: ### Gotchas
+  239: ## Computation
+  244: ### Freshness
+  252: ### Disks
+  267: ### Grouping alerts
+  286: ### Findings
+  343: ### Verdict
+  353: ## Output
+  363: ## [🔴|🟠|🟢|⚫] Verdict: [RED|AMBER|GREEN|OFFLINE]
+  368: ## Look at first
+  378: ## Device health
+  390: ## Alerts and activity
+  402: ## Data you shouldn't trust
+  407: ## Coverage
+  462: ## Handoffs
+  476: ## Quit conditions
+  484: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Resolve by UID | `get_device` `device_uid` | The first call doubles as the access check. |
+| Resolve by numeric ID | `list_devices` `device_id` | The number in a portal URL (`/device/479352`). |
+| Resolve by MAC | `list_devices` `mac_address` | 12 hex characters, **no separators**. May return more than one device. |
+| Resolve by name | `list_devices` `hostname` | **Partial match, account-wide, one call.** `count` is the true total. |
+| Resolve by site | `list_sites`, then `list_devices` `site_uid` | One selector per call — site and hostname cannot be combined. |
+| Hardware | `get_device_audit` | Inventory snapshot: disks, NICs, CPU, RAM, BIOS, logged-in user. |
+| Open alerts | `list_alerts` `device_uid`, `status: "open"` | Max 100. Can hold alerts months old. |
+| History | `list_alerts` `device_uid`, `status: "resolved"` | Newest first, **no date filter**. |
+| Patches | `list_patches` `device_uid` | Per-patch title, KB, `installStatus`. |
+| Installed software | `list_device_software` `device_uid` | Name and version only. |
+| Activity log | `list_activity_logs` `device_uid`, `time_from`, `time_to` | **Both times required.** Page with `search_after`. Never pass `filter_uid`. |
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Device Quick Look: [hostname]
+**[date time tz]** · [class] · [site] · found by [UID | ID | MAC | name (+ site)]
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `device` | required | Hostname (full or partial, optionally with a site), UID, numeric device ID or MAC address. If missing, ask for it before calling any tool. |
+| `history_days` | 7 | Window for resolved-alert history and the activity log. |
+| `disk_warn` | 10% | Free space below this on a fixed volume is a finding. |
+| `disk_critical` | 5% | Free space below this is the top finding on an online device. |
+| `disk_full_days` | 14 | A falling volume projected full within this many days is top tier. |
+| `stale_alert_days` | 30 | Open alerts older than this are reported as stale. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-device-quick-look html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `alert_page_budget` | 5 | Pages (at 100) of open alerts before marking them partial. |
+| `history_page_budget` | 6 | Pages (at 50) of resolved alerts before marking history partial. |
+| `activity_page_budget` | 3 | Activity-log pages. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope
+
+**Full view:** servers and workstations running the Datto RMM agent — devices whose
+`operatingSystem` is not null and whose class (below) is Server or Workstation.
+
+**Limited view:** every other device — ESXi hosts, printers, network devices, Datto
+networking and Datto Continuity appliances, which have little or no audit data here. Skip
+the software call, try the audit once, and report identity, online state, alerts and
+activity, with "No audit data for [type] through this connector" in Device health if the audit
+fails. Findings rules still apply. Datto networking devices can report offline with a
+current `lastSeen`: offline time unknown, flag it.
+
+### Device class
+
+`device_type` is the **hardware chassis type**, not the RMM category. Classify:
+
+1. **Server** — `operatingSystem` contains `Server`. For a non-Windows OS that might be a
+   server (Linux, FreeBSD), check the `All Server O/S` filter: resolve it with
+   `list_device_filters default`, and if its `count` is 500 or less, page `list_devices
+   filter_id` and look for the device's `device_uid`. Larger than that, label the class
+   "unconfirmed" rather than spend the calls.
+2. **ESXi host / Network / Printer / Datto** — by `device_type` (network: `Network Device`,
+   `Router`, `Firewall`, `Switch`, `Network Appliance`, `UPS`, `SAN`, `NAS`).
+3. **Workstation** — anything else with a non-null `operatingSystem`; laptop when
+   `device_type` is `Portable`, `Notebook`, `Laptop`, `MacBook` or `Sub Notebook`.
+
+Show the class, and the raw `device_type` in brackets when they differ.
+
+One device per run. If the user names several, ask which to start with.
+
+---
+
+
+
+################ drmm-device-timeline ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+59:## Tools
+83:## Parameters
+116:## Resolution — finding the device
+132:## Data gathering
+188:## Event-log check (suggestion only)
+234:## Computation
+272:## Output
+284:## [🟠|🟡|🟢|⚪] Answer: [RMM activity preceded it | RMM agent load preceded it | Local change preceded it | Nothing preceded it | Cannot tell]
+289:## Before the problem
+296:## Timeline
+305:## By category
+310:## Data you shouldn't trust
+315:## Coverage
+362:## Handoffs
+374:## Quit conditions
+382:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  59: ## Tools
+  73: ### Page sizes
+  83: ## Parameters
+  116: ## Resolution — finding the device
+  132: ## Data gathering
+  152: ### Categorising entries
+  188: ## Event-log check (suggestion only)
+  217: ### Gotchas
+  234: ## Computation
+  236: ### Merge and order
+  246: ### Marking what preceded the problem
+  255: ### Was it us?
+  272: ## Output
+  284: ## [🟠|🟡|🟢|⚪] Answer: [RMM activity preceded it | RMM agent load preceded it | Local change preceded it | Nothing preceded it | Cannot tell]
+  289: ## Before the problem
+  296: ## Timeline
+  305: ## By category
+  310: ## Data you shouldn't trust
+  315: ## Coverage
+  362: ## Handoffs
+  374: ## Quit conditions
+  382: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Resolve by name | `list_devices` with `hostname` | Partial match, account-wide. `count` is the true total. |
+| Resolve by MAC | `list_devices` with `mac_address` | 12 hex, no separators. |
+| Resolve in a site | `list_sites`, then `list_devices site_uid` | One selector per call; site and hostname cannot be combined. |
+| Device record | `get_device` | Trimmed record: online, lastSeen, OS, patch counts, AV. |
+| **Activity log** | `list_activity_logs` with `device_uid`, `time_from`, `time_to` | **Both times are required** — without them, device scope returns zero rows. Page with `search_after` from the previous response. Never pass `filter_uid` (broken: it matches the wrong field). |
+| Alerts | `list_alerts` with `device_uid`, `status: "open"` and `"resolved"` | Newest first, no date filter — page until older than the window. |
+| Patches | `list_patches` with `device_uid` | Approval and install state; used only to name a patch mentioned in an activity entry. |
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+> ⚠️ **Activity log unavailable** — [why]. "Was it us?" rests on alerts only.  ← only when it failed
+
+# Device Timeline: [hostname]
+**[date time tz]** · [type] · [site] · window [start]–[end] · anchor [time, what]
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `device` | required | Hostname (full or partial), UID, numeric device ID or MAC address. If missing, ask for it before calling any tool. |
+| `hours` | 72 | Timeline window, ending now (or at `anchor` + 2 h). |
+| `anchor` | first alert of the problem, if the user names one | The moment "before the problem" is measured from. |
+| `lead_window` | 24 h | Events this long before the anchor are marked as preceding it. |
+| `max_rows` | 40 | Timeline rows printed; the rest are counted by category. |
+| `event_log` | suggest | `suggest` adds the event-log check (in words) for a Windows device; `never` leaves it out. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-device-timeline html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `activity_page_size` | 100 | `size` for `list_activity_logs`. |
+| `activity_page_budget` | 5 | Activity pages before marking the log partial. |
+| `alert_page_budget` | 3 | Pages per alert status. |
+
+---
+
+
+
+################ drmm-morning-pulse ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+62:## Tools
+93:## Parameters
+128:## Scope boundary
+140:## Data gathering
+231:## Computation
+384:## Output
+394:## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+399:## The first [n] hours
+410:## What else happened
+420:## Not in today's plan
+425:## Data you shouldn't trust
+430:## Coverage
+471:## Handoffs
+485:## Quit conditions
+494:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  62: ## Tools
+  83: ### Page sizes
+  93: ## Parameters
+  128: ## Scope boundary
+  140: ## Data gathering
+  149: ### Order of operations
+  182: ### Device class
+  205: ### Budget and failure rules
+  211: ### Gotchas
+  231: ## Computation
+  236: ### Definitions
+  249: ### Offline tiers
+  264: ### Monitoring gaps
+  275: ### Alerts on dormant devices
+  281: ### Reading `diagnostics`
+  295: ### Tier 2 — alert-type rules
+  316: ### Other tier 3 sources
+  333: ### Cross-site correlation
+  339: ### The plan
+  371: ### Also worth knowing (what is left out of the plan)
+  384: ## Output
+  394: ## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+  399: ## The first [n] hours
+  410: ## What else happened
+  420: ## Not in today's plan
+  425: ## Data you shouldn't trust
+  430: ## Coverage
+  471: ## Handoffs
+  485: ## Quit conditions
+  494: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing
+else; never call a write tool (`resolve_alert`, `update_device_udfs`, `create_job`).
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Access check, sites, counts | `list_sites` | First call is the access check. `devices{total, online, offline}` per site; `count` is the true total. |
+| Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `All Devices`, `All Server O/S`, `Reboot > 30 days` **by name**. |
+| Device inventory | `list_devices` `filter_id: <All Devices>` | The only account-wide list. `count` is the true total. |
+| Server set | `list_devices` `filter_id: <All Server O/S>` | See "Device class". |
+| Open alerts, account-wide | `list_alerts` `status: "open"`, `account_wide: true` | Newest first. Can be flooded — see step 6. |
+| Open alerts per device | `list_alerts` `device_uid`, `status: "open"` | Complete for one device. Used for every online infrastructure device. |
+| What flapped overnight | `list_alerts` `status: "resolved"`, `account_wide: true` | Newest first, **no date filter**. |
+| Per-device history | `list_alerts` `device_uid`, `status: "resolved"` | Repeat counts. |
+| Overnight activity | `list_activity_logs` `account_wide: true`, `time_from`, `time_to` | **Both times required.** Page with `search_after`. |
+| Disk confirmation | `get_device_audit` | Only for tier 2 disk candidates whose alert gives no numbers. |
+
+If a tool fails, say so and degrade: the skill runs without resolved alerts or the activity
+log, but not without sites, devices and open alerts.
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Morning Pulse: [account or sites]
+**[date time tz]** · [n] sites · [n] devices · [n] online ([n] online infrastructure)
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `hours` | 3 | Size of the work plan window. |
+| `technicians` | 1 | Plan capacity is `hours × technicians`. |
+| `sites` | none | Restrict the run to named sites (then page `list_devices site_uid` per site instead of `All Devices`). |
+| `overnight_from` | 18:00 previous working day | Start of the overnight window. A Monday run covers the weekend. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `dormant_after` | 7 days | Offline longer than this is long-term state, not news. |
+| `escalation_age` | 2 hours | Age at which an open critical alert is flagged unowned. Suppressed when the window exceeds 24 hours. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-morning-pulse html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `page_budget` | 50 | Device pages (at 100) before the skill stops and asks. |
+| `alert_page_budget` | 10 | Account-wide open-alert pages (at 100) before the pull stops and is marked partial. |
+| `infra_alert_budget` | 50 | Online infrastructure devices whose open alerts are read one by one. |
+| `resolved_page_budget` | 30 | Resolved-alert pages (at 50). |
+| `activity_page_budget` | 5 | Activity-log pages. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| New infrastructure drops, ranked | Long-dead devices and names behind a count → `drmm-stale-and-ghost-devices` |
+| Servers about to fail, by alert type | Per-device deep diagnosis → `drmm-device-quick-look` |
+| Overnight patch and job failures | Patch state across the estate → `drmm-patch-posture` |
+| Ranking sites by customer impact | Alert threshold tuning → `drmm-alert-noise-review` |
+| | A question about one named device → `drmm-device-quick-look` |
+
+---
+
+
+
+################ drmm-os-lifecycle ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+62:## Tools
+88:## Parameters
+117:## Scope boundary
+127:## Data gathering
+164:## Computation
+198:## Output
+208:## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+213:## What to do
+222:## Out of support
+226:## Ending within [n] months
+230:## By site
+236:## What else we found
+245:## Data you shouldn't trust
+250:## Coverage
+288:## Handoffs
+299:## Quit conditions
+307:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  62: ## Tools
+  80: ### Page sizes
+  88: ## Parameters
+  117: ## Scope boundary
+  127: ## Data gathering
+  146: ### Gotchas
+  164: ## Computation
+  166: ### Classify each device
+  176: ### Ranking (the action table)
+  190: ### Verdict
+  198: ## Output
+  208: ## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+  213: ## What to do
+  222: ## Out of support
+  226: ## Ending within [n] months
+  230: ## By site
+  236: ## What else we found
+  245: ## Data you shouldn't trust
+  250: ## Coverage
+  288: ## Handoffs
+  299: ## Quit conditions
+  307: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All Datto RMM calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and
+nothing else — with one exception: **web fetch or web search, read-only, for end-of-life data**
+from endoflife.date as `references/os-lifecycle.md` describes. Never send device, site or
+customer data in a web request.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `All Devices`, `All Server O/S`, `Online Devices` by name. |
+| Device list with OS | `list_devices` `filter_id: <All Devices>` | `operatingSystem` holds edition and build. `count` is the true total. |
+| Server set | `list_devices` `filter_id: <All Server O/S>` | `device_type` is the chassis, not the class. |
+| One site | `list_devices` `site_uid` | With `sites`. Exactly one selector per call. |
+| Sites | `list_sites` | Only to resolve named sites. |
+| End-of-life dates | web fetch / web search | `https://endoflife.date/api/<slug>.json`, one request per OS family found. Without a web tool, use the file's offline tables. |
+
+No per-device calls are needed: the device list carries everything this skill reads.
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Never request more than 100 devices
+per call. If the same page fails twice with HTTP 500, one record in that range is
+unreadable: retry the range in smaller pages to read around it, and report the range.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician or account manager deciding what to upgrade: lead with the answer, keep lines
+short, and put how the data was read at the end.
+
+```markdown
+# OS Lifecycle: [account or sites]
+**[date time tz]** · [n] devices with an OS · [n] current · [n] last known
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look 6 months ahead").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `sites` | none | Restrict to named sites (per-site gathering). |
+| `horizon_months` | 12 | Devices whose support ends within this many months are "ending soon". |
+| `last_known_after` | 30 days | Devices offline longer than this are last known: counted apart, never in the verdict. |
+| `include_offline` | true | When false, only devices seen within `last_known_after` are reported at all. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-os-lifecycle html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `page_budget` | 50 | Device pages (at 100) before stopping and asking to narrow to sites. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| OS support status, ESU eligibility, upcoming end dates | Patch status of supported devices → `drmm-patch-posture` |
+| Upgrade, replace or retire priorities | Removing dead records → `drmm-stale-and-ghost-devices` |
+| Application end of life | → `drmm-software-finder` (it has its own lifecycle list) |
+
+---
+
+
+
+################ drmm-patch-posture ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+59:## Scope
+89:## Tools
+118:## Parameters
+150:## Data gathering
+220:## Computation
+273:## Output
+283:## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+288:## Fix first
+297:## Sites
+303:## Patch failures
+309:## What else we found
+318:## Data you shouldn't trust
+323:## Coverage
+389:## Handoffs
+401:## Quit conditions
+410:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  59: ## Scope
+  89: ## Tools
+  108: ### Page sizes
+  118: ## Parameters
+  150: ## Data gathering
+  192: ### Offline devices
+  197: ### Gotchas
+  220: ## Computation
+  222: ### Per device (online only)
+  233: ### Ranking
+  252: ### Result codes
+  263: ### Verdict
+  273: ## Output
+  283: ## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+  288: ## Fix first
+  297: ## Sites
+  303: ## Patch failures
+  309: ## What else we found
+  318: ## Data you shouldn't trust
+  323: ## Coverage
+  389: ## Handoffs
+  401: ## Quit conditions
+  410: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Sites, and the access check | `list_sites` | The first call; a failure means stop. `devices{total, online, offline}` per site; `count` is the true total. Max 100. |
+| Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `All Server O/S`, `All Desktop O/S`, `All Laptops`, `Reboot > 30 days` **by name**. |
+| Devices at a site | `list_devices` `site_uid` | **Includes patch fields** (`patch.status`, counts) and `rebootRequired`. Max 100. |
+| Devices account-wide | `list_devices` `filter_id` | Same row shape; `count` is the true total. |
+| Named patches | `list_patches` `site_uid` **or** `device_uid` | Never both. Site scope aggregates per patch with `devices_affected`. |
+| Open alerts | `list_alerts` `status: "open"` with `site_uid` (site mode) or `account_wide: true` | Max 100, all alert types mixed, **no type filter**. `count` is the page size — follow `next_page`. |
+| Recent failures | `list_alerts` `status: "resolved"`, same scope | Newest first, **no date filter**. Patch alerts auto-resolve, so failures from the window can live only here. |
+
+`get_device` is not needed: it returns the same fields as the list rows.
+
+Timezone: the connector exposes no account timezone. Use the user's; otherwise UTC, and say
+so in coverage.
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Patch Posture: [sites | account]
+**[date time tz]** · [n] devices in scope · [n] online · [n] offline
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `sites` | none | Site names (case-insensitive substring match) or UIDs. None → account mode, after saying so. |
+| `include_workstations` | true | When false, only servers are in scope (useful before a server review): in account mode skip the `All Desktop O/S` and `All Laptops` pages. Say so in coverage. |
+| `window_days` | 7 | Window for patch failures from alerts. |
+| `dormant_after` | 30 days | Offline longer than this is noted as likely retired. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-patch-posture html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `device_budget` | 2,000 | In-scope devices per run before asking the user to narrow. |
+| `patch_list_budget` | 25 | `list_patches` calls (sites + devices). |
+| `alert_page_budget` | 5 | Open-alert pages (at 100) per site, or 15 account-wide. |
+| `history_page_budget` | 10 | Resolved-alert pages (at 50) per site, or 30 account-wide. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope
+
+**Devices:** Windows servers, desktops and laptops — devices whose `operatingSystem`
+contains `Windows`. Datto RMM patch management reports status only for Windows: in the live
+check, 409 macOS, iOS, ESXi and Linux devices all carried `patch.status: null`. Count those
+once in coverage as "not a Windows patch target" and leave them out of every rank and figure
+— never rank them as "not under patch management". ESXi, network devices, printers and Datto
+appliances are excluded too.
+
+`device_type` in v0.4.0 is the **hardware chassis type**, not the RMM category (a Windows
+Server shows as `Main System Chassis`, laptops as `Portable` or `Notebook`). Class:
+**Server** if the device is in the `All Server O/S` filter set or `operatingSystem`
+contains `Server`; otherwise **Workstation** (laptop when `device_type` is `Portable`,
+`Notebook`, `Laptop`, `MacBook` or `Sub Notebook`).
+
+**Two modes:**
+
+- **Site mode** — the user names one or more sites or customers. Complete for those sites.
+- **Account mode** — the user asks for the whole account. v0.4.0 returns patch status on
+  every row of a device list, so this is now practical: devices come from the account's
+  OS filters in a few pages. Patch lists (to name failing updates) are read only for the
+  top-ranked devices and the worst sites, within budget; say so in coverage.
+
+If the in-scope device count exceeds `device_budget`, state the total and ask the user to
+narrow to sites or raise the budget before starting.
+
+For a single named device, stop and hand off to `drmm-device-quick-look`.
+
+---
+
+
+
+################ drmm-security-coverage-gaps ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+70:## Tools
+121:## Parameters
+152:## Scope boundary
+163:## Data gathering
+205:## Computation
+310:## Output
+320:## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+325:## Fix first
+334:## Protection by site
+342:## What else we found
+357:## Data you shouldn't trust
+362:## Coverage
+414:## Handoffs
+425:## Quit conditions
+433:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  70: ## Tools
+  82: ### Filters this skill uses
+  104: ### Vendor catalogue
+  111: ### Page sizes
+  121: ## Parameters
+  152: ## Scope boundary
+  163: ## Data gathering
+  189: ### Gotchas
+  205: ## Computation
+  207: ### In scope
+  222: ### AV state per device
+  248: ### EDR state per device
+  257: ### Conflicts
+  268: ### Not on standard (only with `standard_products`)
+  275: ### Ranking the fix list
+  290: ### Site coverage
+  298: ### Verdict
+  310: ## Output
+  320: ## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+  325: ## Fix first
+  334: ## Protection by site
+  342: ## What else we found
+  357: ## Data you shouldn't trust
+  362: ## Coverage
+  414: ## Handoffs
+  425: ## Quit conditions
+  433: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` | `filter_type: "default"`, then `"custom"`. Resolve by **name**. |
+| Population | `list_devices` with `filter_id` | `count` is the true total for filters. Max 100 per page. |
+| One site | `list_devices` with `site_uid` | Exactly one selector per call. |
+| Sites | `list_sites` | Names, `devices.total`, `autotaskCompanyId`. |
+| Spot-check software | `list_device_software` | For current devices with no AV data, servers with no EDR evidence, and conflicts — within `software_budget`. Fails with 400 on network-discovered devices. macOS lists run past 250 rows — read every page before concluding a product is absent (live: the AV product was on page 2). |
+
+### Filters this skill uses
+
+Resolve each by name at run time; skip any the account does not have and say so.
+
+| Role | Default filter names |
+|---|---|
+| Population | `All Server O/S`, `All Desktop O/S`, `All Laptops`, `MacOS` |
+| Platform AV gap list (any vendor) | `Antivirus Disabled` |
+| Vendor-named filters (all equal) | `AVG`, `Avira`, `Datto EDR`, `ESET`, `Kaspersky`, `McAfee`, `Panda`, `RocketCyber`, `Sophos`, `Symantec`, `Trend Micro`, `Webroot` |
+
+These twelve are the vendor-named default filters Datto RMM happens to ship (verified live).
+They are a convenience, not a preference: each one only proves "this vendor's software is
+installed", and its role (AV, EDR or both) comes from the vendor catalogue, the same as for
+any other vendor. Vendors without a default filter are found just as completely through the
+**vendor catalogue** below, in three places: custom filter names, the `antivirus.product`
+text, and software spot-check names.
+
+Then read **custom** filters and add any whose name contains (case-insensitive) `EDR`,
+`MDR`, `XDR`, `EPP`, `antivirus`, `AV `, or any vendor or product name from the catalogue.
+Give each the role its catalogue row says (AV, EDR or both). List the custom filters used in
+coverage — the skill trusts the MSP's naming and says so.
+
+### Vendor catalogue
+
+About 40 vendors, each with the product and software names to match and whether a match
+counts as AV, EDR or both, plus the EDR process names and the products that never count as
+protection, are in `references/vendor-catalogue.md`. **Read it before classifying any
+product.** Match case-insensitively on substrings. Every vendor counts the same.
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Security Coverage Gaps: [account or sites]
+**[date time tz]** · [n] endpoints in scope · [n] current · [n] last known
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `sites` | none | Restrict to named sites (per-site gathering). |
+| `include_workstations` | true | Servers are always in scope. |
+| `offline_after` | 7 days | Offline longer than this goes to "last known", not to the gap lists. |
+| `edr_required` | true | When false, missing EDR is reported as a count only, not a gap. |
+| `standard_products` | none | The customer's own standard AV and/or EDR products, in the customer's words. When given, also count current devices that run none of them (see "Not on standard"). Every vendor is still judged the same way; this only reflects the customer's choice. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-security-coverage-gaps html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `page_budget` | 100 | Total `list_devices` pages (at 100) before stopping and asking. |
+| `software_budget` | 30 | `list_device_software` spot-checks. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| AV presence, running state, definitions | Security alerts and incidents → `alert-to-ticket-pipeline` |
+| EDR/MDR presence by filter | Patch exposure → `drmm-patch-posture` |
+| Conflicting security products | One device's full picture → `drmm-device-quick-look` |
+| Per-site coverage figures | Firewall, BitLocker, MFA — not in the connector (see gaps) |
+
+---
+
+
+
+################ drmm-software-finder ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+59:## Tools
+99:## Parameters
+132:## Scope boundary
+142:## Search strategy
+220:## Computation
+305:## Output
+315:## [🔴|🟠|🔵] Verdict: [ACTION|REVIEW|INFO]
+320:## What to do  ← only for ACTION or REVIEW
+327:## Found
+330:## Versions
+334:## Devices that matter
+338:## By site
+342:## By product  ← category and shadow-IT mode
+346:## Currency  ← currency mode
+350:## Possibly also [category] — not counted
+353:## Names matched
+358:## Coverage
+399:## Handoffs
+410:## Quit conditions
+418:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  59: ## Tools
+  75: ### Default filters that are software searches
+  89: ### Page sizes
+  99: ## Parameters
+  132: ## Scope boundary
+  142: ## Search strategy
+  179: ### Matching
+  203: ### Gotchas
+  220: ## Computation
+  222: ### Version spread
+  233: ### Devices that matter
+  241: ### Category mode
+  265: ### Currency mode
+  293: ### Verdict
+  305: ## Output
+  315: ## [🔴|🟠|🔵] Verdict: [ACTION|REVIEW|INFO]
+  320: ## What to do  ← only for ACTION or REVIEW
+  327: ## Found
+  330: ## Versions
+  334: ## Devices that matter
+  338: ## By site
+  342: ## By product  ← category and shadow-IT mode
+  346: ## Currency  ← currency mode
+  350: ## Possibly also [category] — not counted
+  353: ## Names matched
+  358: ## Coverage
+  399: ## Handoffs
+  410: ## Quit conditions
+  418: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All Datto RMM calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and
+nothing else — with one exception: **web search or web fetch, read-only, for version and
+end-of-life lookups** on the vendor sites and endoflife.date named in
+`references/app-version-sources.md`. Never send device, site or customer data in a web request.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Software-based filters | `list_device_filters` | `filter_type: "default"` then `"custom"`. |
+| Devices in a filter | `list_devices` with `filter_id` | `count` is the true total. Max 100 per page. |
+| Devices in a site | `list_devices` with `site_uid` | Exactly one selector per call. |
+| Sites | `list_sites` | `devices.total` per site drives the budget. |
+| Current version and end of life | web fetch / web search | Only in currency mode or for an end-of-life mark; sources and rules in `references/app-version-sources.md` and `references/software-lifecycle.md`. Without a web tool, compare with the fleet only. |
+| Software on a device | `list_device_software` | `name`, `version` only — **no install date, no publisher**. Max 250 per page; Windows devices fit in one page (~20–60 rows); macOS lists run past 250 rows of system components, so a Mac costs 2+ pages. 400 on network-discovered devices — skip those. |
+
+### Default filters that are software searches
+
+Resolve by name at run time. Use one only when it plainly matches the requested product.
+
+`Google Chrome`, `Mozilla Firefox`, `Java`, `Adobe Flash`, `Microsoft Office`,
+`No MS Office`, `Dropbox`, `Box.net`, `Acronis TrueImage`, `Veeam `, `Backup Exec`,
+`StorageCraft`, `Ahsay`, `Datto Endpoint Backup`, `Datto File Protection`, `Datto EDR`,
+`RocketCyber`, `SQL Server`, `SQL Express`, `No Splashtop Streamer`, and the AV vendor
+filters (`Sophos`, `ESET`, `Webroot`, `Trend Micro`, `Symantec`, `McAfee`, `Kaspersky`,
+`Panda`, `AVG`, `Avira`).
+
+Custom filters whose name contains the product name are candidates too — confirm with the
+user if the match is loose ("Adobe" vs "Adobe Reader").
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Software Finder: "[software]" · [account | sites]
+**[date time tz]** · path [A, filter "name" | B, sites | C, sample] · read [n] of [N] devices
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `software` | required in `find` mode | Product name or pattern. `*` allowed as a wildcard. In `currency` mode, limits the check to that product. |
+| `version` | none | Exact, prefix (`8.`) or comparison (`< 122`). |
+| `sites` | none | Restrict to named sites. |
+| `include_offline` | true | Offline devices are included, labelled last-known. |
+| `mode` | `find` | `find` (one product), `category` (a group of products, see Category mode), `shadow-it` (shortcut for the shadow-IT categories) or `currency` (are apps up to date, see Currency mode). Plain words map too: "up to date", "outdated apps", "behind on updates" → `currency`. |
+| `category` | none | `browsers`, `ai-tools`, `remote-access`, `other-rmm`, `personal-vpn`, `p2p-sync`, `tunnels-admin`, `crypto`, or `shadow-it`. Plain words map to these ("web browsers" → `browsers`, "AI apps" → `ai-tools`). Setting it implies `mode category`. |
+| `extra_watch_list` | none | Extra product names counted in category and shadow-IT mode, for example the customer's own banned tools or a browser not on the list. Reported as "Customer list". |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-software-finder html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `device_budget` | 150 | Software-list **pages** read in one run (a Mac can take 2–3). |
+| `lookup_budget` | 15 | Products looked up on the web in one run, most devices first. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| Who has a product, which versions | Whether third-party apps are compliant with policy → `drmm-patch-posture` |
+| Version spread, oldest versions | AV/EDR coverage → `drmm-security-coverage-gaps` |
+| Unsanctioned tools (shadow-IT mode) | One device's full software list → `drmm-device-quick-look` |
+
+---
+
+
+
+################ drmm-stale-and-ghost-devices ################
+--- headings ---
+16:## Run banner and readme
+40:## Goal
+59:## Tools
+100:## Parameters
+133:## Scope boundary
+144:## Data gathering
+219:## Computation
+316:## Output
+326:## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+331:## What to do
+340:## Remove ([n])
+346:## Investigate ([n])
+351:## Ghosts
+356:## Dead sites
+365:## Data you shouldn't trust
+370:## Coverage
+422:## Handoffs
+433:## Quit conditions
+441:## Known gaps
+--- Tools section ---
+HEADS:
+  16: ## Run banner and readme
+  40: ## Goal
+  59: ## Tools
+  90: ### Page sizes
+  100: ## Parameters
+  133: ## Scope boundary
+  144: ## Data gathering
+  150: ### Account mode (default)
+  163: ### Site mode (`sites` given, or `stale_days` < 30)
+  167: ### Candidate checks
+  202: ### Gotchas
+  219: ## Computation
+  221: ### Classes
+  235: ### Days offline
+  241: ### Ghost patterns
+  267: ### Buckets
+  293: ### Dead sites
+  302: ### Seat estimate
+  308: ### Verdict
+  316: ## Output
+  326: ## [🔴|🟠|🟢] Verdict: [RED|AMBER|GREEN]
+  331: ## What to do
+  340: ## Remove ([n])
+  346: ## Investigate ([n])
+  351: ## Ghosts
+  356: ## Dead sites
+  365: ## Data you shouldn't trust
+  370: ## Coverage
+  422: ## Handoffs
+  433: ## Quit conditions
+  441: ## Known gaps
+
+===== SECTION matching Tool =====
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). The same tools appear as
+`datto-mcp` (remote) or `Datto RMM` (desktop extension). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` | `filter_type: "default"` and `"custom"`. Resolve every filter **by name**; IDs can differ by platform. |
+| Account-wide slices | `list_devices` with `filter_id` | `count` is the **true total** for filter queries. Max 100 per page. |
+| One site | `list_devices` with `site_uid` | `list_devices` takes **exactly one** selector. There is no unfiltered account-wide list. |
+| Online set | `list_devices` with `filter_id: <Online Devices>` | Every online device account-wide — usually small (13 in the live check). The source of online twins. |
+| Duplicate check by name | `list_devices` with `hostname` | Partial match, account-wide. Only for the few cases in "Candidate checks". |
+| Duplicate check by hardware | `list_devices` with `mac_address` | 12 hex characters, **no separators**. |
+| Sites | `list_sites` | Carries `devices.total / online / offline` per site and `autotaskCompanyId`. `count` is the true total. |
+| Hardware identity | `get_device_audit` | `nics[].macAddress` (with colons), `bios.serialNumber`. Only for candidates — see budget. Fails with 400 on some network-discovered devices. Audits of VMware guests run to about 8 KB each (dozens of empty memory slots). |
+| Signs of life | `list_alerts` `status: "open"` with `device_uid` | Only for stale infrastructure — see "Signs of life". |
+
+**Filters this skill uses** (default names, resolve to IDs at run time):
+
+| Filter name | Why |
+|---|---|
+| `Last Seen > 30 days` | The main stale population. |
+| `Offline > 1 Week` | The early-warning population (offline 7–30 days). |
+| `Suspended Devices` | Agents already suspended but still on record. |
+| `Offline Server O/S` | Servers, which never go to "remove" without investigation. |
+| `All Devices` | Denominator for the stale percentage (use `count` only; do not page it). |
+| `Online Devices` | The online set, for twin detection. |
+
+If a filter name is missing on the account, say so in coverage and fall back to paging
+sites for that slice.
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+
+
+===== SECTION matching Output =====
+## Output
+
+The start-up note is already written; write the report below it. The reader is a
+technician deciding what to do next: lead with the answer, keep lines short, and put
+how the data was read at the end.
+
+```markdown
+# Stale & Ghost Devices: [account or sites]
+**[date time tz]** · [n] devices · stale after [n] days
+
+
+
+===== SECTION matching Parameter =====
+## Parameters
+
+Apply the default when not given, and state any non-default value in the coverage
+footer. Users set these in plain words ("only Northwind Legal", "look back 14 days").
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `stale_days` | 30 | Offline longer than this is stale. Values under 30 fall back to site paging (no default filter matches). |
+| `remove_days` | 90 | Offline workstation older than this with no counter-evidence goes to **remove**. |
+| `server_remove_days` | 180 | Same for servers and infrastructure — a higher bar. |
+| `sites` | none | Restrict to named sites. Switches gathering to per-site mode. |
+| `seat_price` | none | If given, the seat estimate is also shown as a monthly amount. |
+| `currency` | none | Currency for `seat_price` (for example EUR, USD, SEK). If a price is given without one, ask. Never assume a currency. |
+| `timezone` | the user's | The connector has no account timezone. UTC if unknown — say so. |
+| `html` | off | On when the user's message contains the word `html` ("drmm-stale-and-ghost-devices html", "as HTML"). Same run, delivered as a styled HTML page: read `references/html-report.md` before writing the report. |
+
+**Reading parameters.** Text in quotes is one value, taken exactly (`"Google Chrome"`,
+`sites "- Datto Devices"`). Without quotes, a value runs until the next parameter word
+(`version`, `sites`, `days`, `html`, `readme` …, or "for"/"at" before a site). Multi-word
+names match as a whole phrase, case-insensitively, never word by word. If a word could
+belong to two values, ask once before reading data. Coverage echoes what was understood
+(Searched for "Google Chrome" · sites: Northwind Legal).
+
+**Advanced — budgets.** Change these only when a run stops early on a large account.
+
+| Budget | Default | Effect |
+|---|---|---|
+| `page_budget` | 50 | Pages (at 100) of any one filter before stopping and asking. |
+| `audit_budget` | 40 | `get_device_audit` calls for hardware-identity checks. |
+| `alert_budget` | 40 | Stale infrastructure devices checked for signs of life. |
+
+---
+
+
+
+===== SECTION matching Scope =====
+## Scope boundary
+
+| In scope | Out of scope |
+|---|---|
+| Records offline beyond `stale_days` | Devices that dropped overnight → `drmm-morning-pulse` |
+| Duplicate and re-imaged enrolments | Why one device is offline → `drmm-device-quick-look` |
+| Suspended agents still on record | Whether PSA/IT Glue still list the device → `weekly-system-alignment` |
+| Sites holding only dead records | Patch state of live devices → `drmm-patch-posture` |
+
+---
+
+
+
+==== settings.json permissions (structure only) ====
+permission keys: ['allow', 'deny', 'defaultMode']
+{
+  "allow": [
+    "Read(~/.bashrc)",
+    "Bash(composer:*)",
+    "Bash(./vendor/bin/sail:*)",
+    "Bash(find:*)",
+    "Bash(./vendor/bin/sail artisan --version)",
+    "Bash(./vendor/bin/sail help)",
+    "Bash(git remote:*)",
+    "Bash(git commit:*)",
+    "Bash(git push:*)",
+    "Bash(mkdir:*)",
+    "Bash(ls:*)",
+    "Bash(grep:*)",
+    "Bash(rg:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(sed:*)",
+    "Bash(awk:*)",
+    "Bash(cat:*)",
+    "Bash(wc:*)",
+    "Bash(sort:*)",
+    "Bash(uniq:*)",
+    "Bash(cut:*)",
+    "Bash(tr:*)",
+    "Bash(echo:*)",
+    "Bash(pwd)",
+    "Bash(which:*)",
+    "Bash(file:*)",
+    "Edit(.claude/settings.json)",
+    "Edit(./.claude/settings.json)",
+    "Edit(**/.claude/settings.json)",
+    "Bash(git rm:*)",
+    "Bash(git add:*)",
+    "Bash(gh:*)",
+    "Bash(GH_TOKEN=[REDACTED]"
+  ],
+  "deny": [
+    "Bash(git push --force)",
+    "Bash(git push -f)",
+    "Bash(git reset --hard)",
+    "Bash(rm -rf *)",
+    "Bash(rm -rf)",
+    "Bash(sudo *)",
+    "Bash(./vendor/bin/sail artisan migrate:fresh)",
+    "Bash(./vendor/bin/sail artisan db:wipe)",
+    "Bash(npm *)"
+  ],
+  "defaultMode": "auto"
+}
+
+==== permission-mode help snippet ====
+--permission-mode <mode>              Permission mode to use for the session
+                                        (choices: "acceptEdits", "auto",
+                                        "bypassPermissions", "manual",
+                                        "dontAsk", "plan")
+  --permission-prompts <target>         Who answers permission prompts with
+                                        --print: "host" (the SDK host or
+                                        --permission-prompt-tool) or "none"
+                                        (nobody: anything that would prompt is
+                                        denied automatically; the permission
+                                        mode still decides everything else)
+                                        (choices: "host", "none

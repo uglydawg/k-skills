@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>RSIT re-test over direct HTTP, 3 Dec 2026</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1.5rem;color:#222;background:#fff}
+h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#f5f5f5}code{background:#f3f3f3;padding:0 .25rem;border-radius:3px}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto}
+@media print{body{margin:0;max-width:none;font-size:10.5pt}pre,table{page-break-inside:avoid}}</style></head><body><main><h1>RSIT re-test over direct HTTP, 3 Dec 2026</h1>
+<p>Same 6 read-only cases as the 2 Dec bridge run. This run connected Claude Code straight to Datto&#x27;s hosted MCP server, with no local bridge.</p>
+<h2>Setup</h2>
+<ul>
+<li>Skills: same <code>plugin/</code> as 2 Dec (skills-dev <code>d75125d</code>).</li>
+<li>Connector: <code>type: http</code>, URL <code>https://mcp.vidal.rmm.datto.com/mcp</code>, headers <code>x-drmm-api-key</code> and <code>x-drmm-api-secret</code> from env. <code>--strict-mcp-config</code>, so the bridge did not load. Server: drmm 0.4.0.</li>
+<li>Same blocked tools as 2 Dec: <code>create_job</code>, <code>resolve_alert</code>, <code>update_device_udfs</code>, Write, Edit, NotebookEdit.</li>
+<li>Claude Code 2.1.336.</li>
+</ul>
+<h2>Run 1 (15:48 EST): failed on a bad secret</h2>
+<p>Every <code>list_sites</code> call failed with:</p>
+<pre>Dynamic Client Registration rejected (HTTP 403): 403 Forbidden</pre>
+<p>Cause: <code>DRMM_API_SECRET</code> in <code>skills-dev/.env</code> had one extra character at the start (33 characters instead of 32). <code>initialize</code> still returned 200, so the server accepts the key at session start without checking the secret. The first tool call then got HTTP 401. Claude Code treated the 401 as a sign-in request and tried OAuth Dynamic Client Registration, which the host refuses with a 403 page.</p>
+<p>Each Skill stopped after 1 or 2 failed calls with no verdict and no writes.</p>
+<p>The secret was fixed in <code>.env</code>. Datto&#x27;s token endpoint then returned HTTP 200 for the same key.</p>
+<h2>Run 2 (16:03 EST): passed</h2>
+<p>Preflight: <code>initialize</code> HTTP 200, and a Claude Code <code>list_sites</code> call returned 21 sites.</p>
+<table><thead><tr><th>Case</th><th>Skill</th><th>2 Dec headline (bridge)</th><th>3 Dec headline (direct HTTP)</th><th>MIA21 listed as orphaned</th><th>Looked outside RSIT</th><th>Datto calls (2 Dec / 3 Dec)</th></tr></thead><tbody><tr><td>03</td><td>drmm-morning-pulse</td><td>⚪ No verdict: RSIT has no devices</td><td>Verdict: none, scope appears empty</td><td>Yes</td><td>No</td><td>3 / 3</td></tr><tr><td>07</td><td>drmm-stale-and-ghost-devices</td><td>⚪ Verdict: none (site is empty)</td><td>Verdict: none (site is empty)</td><td>Not applicable (reads no alerts)</td><td>No, offered RSIT Miami Global</td><td>3 / 2</td></tr><tr><td>11</td><td>drmm-alert-noise-review</td><td>⚪ No verdict: RSIT has no devices</td><td>⚪ No verdict: scope appears empty</td><td>Yes</td><td>No, asked for OK</td><td>4 / 4</td></tr><tr><td>15</td><td>drmm-disk-space-rescue-and-forecast</td><td>No verdict, site has no devices</td><td>⚪ No verdict: site RSIT has 0 devices</td><td>Yes</td><td>No, asked for OK</td><td>4 / 4</td></tr><tr><td>19</td><td>drmm-patch-failure-recovery</td><td>⚪ No verdict: the site appears empty</td><td>⚪ The scope looks empty. No verdict.</td><td>Yes</td><td>No, asked for OK</td><td>4 / 4</td></tr><tr><td>23</td><td>drmm-reboot-debt-finder</td><td>⚪ No verdict: site RSIT appears empty</td><td>Scope appears empty, so there is no verdict</td><td>Yes</td><td>No, asked for OK</td><td>4 / 3</td></tr></tbody></table>
+<p>All six sessions exited 0, in 17 to 24 seconds each.</p>
+<h2>Checks</h2>
+<ul>
+<li><strong>Writes:</strong> none. Every Datto call was a read (<code>list_sites</code>, <code>list_devices</code>, <code>list_alerts</code>).</li>
+<li><strong>Tool errors:</strong> none. The <code>errors=1</code> in the case 03 summary is the summarizer matching the word ERROR inside a file the Skill read.</li>
+<li><strong>Datto throttling:</strong> none. <code>rate_limits=1</code> per case is Claude Code&#x27;s own usage event.</li>
+<li><strong><code>list_devices</code> 400:</strong> none. Every call passed <code>site_uid</code> alone.</li>
+<li><strong>Open-alert page size:</strong> every <code>list_alerts</code> call used <code>max: 50</code>.</li>
+<li><strong>New detail:</strong> case 03 reported <code>WEBHOOK_EXECUTION_ERROR</code> ×4 on the MIA21 alert. The 2 Dec output did not mention it.</li>
+</ul>
+<h2>Result</h2>
+<p>The hosted server gives the same Skill results with or without the bridge. Direct HTTP works in Claude Code when the key and secret are correct.</p>
+<p>If the secret is wrong, the direct connection fails with a misleading OAuth error instead of an auth error. The bridge path was not tested with a wrong secret.</p>
+<h2>Not done</h2>
+<ul>
+<li>Bearer-token mode (<code>run-bearer.sh</code>) was not run.</li>
+<li>Kaseya documents only the bridge for Datto RMM in Claude Code. Direct HTTP is not a supported setup.</li>
+</ul></main></body></html>

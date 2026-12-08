@@ -6,8 +6,8 @@ unset NVIDIA_API_KEY OPENAI_API_KEY ANTHROPIC_API_KEY SKILL_EVAL_LLM_API_KEY SKI
 source /home/ubuntu/dev/kaseya/skill-eval/.venv/bin/activate
 
 ROOT="$HOME/dev/kaseya/skill-eval"
-COLL="$ROOT/inputs/collection"
-RUNS="$ROOT/runs/2026-11-30"
+COLL="${COLL:-$ROOT/inputs/collection}"
+RUNS="${RUNS:-$ROOT/runs/2026-11-30}"
 mkdir -p "$RUNS/tier1" "$RUNS/harness" "$RUNS/logs"
 
 # Snapshot source trees so we can prove we did not write into them

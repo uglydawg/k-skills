@@ -1,3 +1,15 @@
 .env
 __pycache__/
 .venv/
+
+# SkillEvaluator: copied inputs and generated output; keep run summaries
+skill-eval/inputs/
+skill-eval/inputs-*/
+skill-eval/pre-fix-snapshot-*/
+skill-eval/runs/*
+!skill-eval/runs/*/
+skill-eval/runs/*/*
+!skill-eval/runs/*/SUMMARY.md
+
+# Live-tenant transcripts (customer data)
+skill-tests/**/transcripts/

@@ -1,0 +1,971 @@
+==== PLUGIN TREE ====
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/.claude-plugin
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/.claude-plugin/plugin.json
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-alert-noise-review/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-quick-look/references/security-and-backup-agents.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-device-timeline/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/overnight-and-data-quality.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-morning-pulse/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references/os-lifecycle.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-os-lifecycle/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-patch-posture/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-security-coverage-gaps/references/vendor-catalogue.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/app-version-sources.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/categories.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/readme-guide.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-software-finder/references/software-lifecycle.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/SKILL.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/assets
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/assets/report-template.html
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references/connector-notes.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references/example-output.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references/html-report.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references/known-gaps.md
+/home/ubuntu/kaseya/skill-tests/released-2026-11-30/plugin/skills/drmm-stale-and-ghost-devices/references/readme-guide.md
+
+==== plugin.json ====
+{
+  "name": "datto-rmm",
+  "displayName": "Datto RMM",
+  "version": "0.1.0",
+  "description": "Nine Datto RMM diagnostic skills. Device Timeline can optionally create and run a PowerShell event-log job on an endpoint after explicit approval and preview confirmation (a write operation). Requires the Datto RMM connector (extension).",
+  "author": {
+    "name": "Kaseya",
+    "url": "https://www.datto.com/rmm"
+  }
+}
+
+==== CLAUDE RELEVANT FLAGS ====
+3:Claude Code - starts an interactive session by default, use -p/--print for
+10:  --add-dir <directories...>            More directories Claude can access
+11:  --agent <agent>                       Agent for the current session. Overrides
+14:                                        with --print the path to a file that
+18:  --allow-dangerously-skip-permissions  Enable bypassing all permission checks
+22:  --allowedTools, --allowed-tools <tools...>
+25:  --append-system-prompt <prompt>       Add text to the end of the default
+32:  --bg, --background                    Start the session in the background and
+33:                                        return immediately. Prints the id that
+36:                                        --resume <session-id>, continues that
+37:                                        session in the background under the same
+39:                                        the session is already running
+40:  --bare                                Minimal mode: skip hooks (those defined
+41:                                        in settings and by installed plugins;
+44:                                        plugins are unaffected), LSP, plugin
+49:                                        strictly ANTHROPIC_API_KEY or
+53:                                        their own credentials. Skills still
+54:                                        resolve via /skill-name. Explicitly
+56:                                        --system-prompt[-file],
+57:                                        --append-system-prompt[-file], --add-dir
+58:                                        (CLAUDE.md dirs), --mcp-config,
+59:                                        --settings, --agents, --plugin-dir.
+65:  --cloud [description|session_id|url]  Create a cloud session with the given
+67:                                        one by session ID or claude.ai/code URL
+70:  --dangerously-skip-permissions        Bypass all permission checks.
+74:                                        filtering (e.g., --debug=hooks,mcp or
+75:                                        --debug='!hooks,!mcp')
+80:                                        --resume <id> to pick the session)
+81:  --disable-slash-commands              Disable all skills and commands
+82:  --disallowedTools, --disallowed-tools <tools...>
+85:  --effort <level>                      Effort level for the current session
+87:  --environment <environment_id>        Create a new cloud session that runs on
+90:  --exclude-dynamic-system-prompt-sections
+94:      with --system-prompt). (default: false)
+103:  --fork-session                        When resuming, create a new session ID
+105:                                        with --resume or --continue)
+109:                                        --print and --output-format=stream-json)
+110:  --from-pr [value]                     Resume a session linked to a PR by
+118:                                        --output-format=stream-json)
+120:                                        arrive (only works with --print and
+121:                                        --output-format=stream-json)
+122:  --input-format <format>               Input format (only works with --print):
+127:                                        validation (only works with --print).
+131:                                        calls (only works with --print)
+132:  --mcp-config <configs...>             Load MCP servers from JSON files or
+134:  --model <model>                       Model for the current session. Use an
+138:  -n, --name <name>                     Set a display name for this session
+139:                                        (shown in the prompt box, /resume
+141:                                        a new cloud session.
+143:  --no-session-persistence              Don't save sessions to disk; they can't
+144:                                        be resumed (only works with --print)
+145:  --output-format <format>              Output format (only works with --print):
+150:  --permission-mode <mode>              Permission mode to use for the session
+152:                                        "bypassPermissions", "manual",
+154:  --permission-prompts <target>         Who answers permission prompts with
+155:                                        --print: "host" (the SDK host or
+156:                                        --permission-prompt-tool) or "none"
+158:                                        denied automatically; the permission
+162:  --plugin-dir <path>                   Load a plugin from a directory or .zip
+163:                                        for this session only; a folder of
+164:                                        plugins loads each child (repeatable:
+165:                                        --plugin-dir A --plugin-dir B.zip)
+167:  --plugin-url <url>                    Fetch a plugin .zip from a URL for this
+168:                                        session only (repeatable: --plugin-url A
+169:                                        --plugin-url B) (default: [])
+170:  -p, --print                           Print response and exit (useful for
+180:  --prompt-suggestions [value]          Turn on prompt suggestions. In print/SDK
+186:  --remote-control [name]               Start an interactive session with Remote
+188:  --remote-control-session-name-prefix <prefix>
+189:      Prefix for auto-generated Remote Control session names (default: hostname)
+193:                                        --output-format=stream-json)
+194:  --restricted                          Restricted mode: removes the built-in
+195:                                        tools that run commands or code (Bash,
+197:                                        tools) and WebFetch unless --tools names
+201:                                        --strict-mcp-config to skip MCP servers
+202:                                        too). Also starts no plugin language
+203:                                        servers, confines the file tools to the
+204:                                        working directories (--add-dir
+205:                                        included), refuses bypassPermissions,
+207:                                        permission handler approve writes to
+210:  -r, --resume [value]                  Resume a conversation by session ID or
+214:                                        (CLAUDE.md, skills, installed plugins,
+215:                                        hooks, MCP servers, custom commands and
+221:                                        plugins still apply. Auth, model
+222:                                        selection, built-in tools and plugins,
+223:                                        and permissions work normally. Sets
+225:  --session-id <uuid>                   Use a specific session ID for the
+231:  --strict-mcp-config                   Only use MCP servers from --mcp-config,
+232:                                        ignoring all other MCP configurations
+233:  --system-prompt <prompt>              System prompt to use for the session
+234:  --system-prompt-snapshot <on|off>     Record the system prompt once per
+236:                                        every request and resume. on (the
+237:                                        default, except under --bare outside
+238:                                        cloud and background sessions): the
+240:                                        first request — a --system-prompt or
+241:                                        --append-system-prompt included — sent,
+243:                                        resume sends the record as-is, even when
+250:  --teleport [session]                  Resume a teleport session, optionally
+251:                                        specify session ID
+252:  --tmux                                Create a tmux session for the worktree
+256:  --tools <tools...>                    Built-in tools to make available: "" for
+261:  -w, --worktree [name]                 Create a git worktree for this session
+266:  attach <id|name>                      Open a background session in this
+268:                                        `claude --bg` prints and `claude agents`
+269:                                        lists. Part of the session name works
+277:                                        fix issues, run /doctor in a session.
+285:  logs <id|name>                        Print a background session's recent
+287:  mcp                                   Configure and manage MCP servers
+288:  plugin|plugins                        Manage Claude Code plugins
+293:  respawn [options] [id]                Restart a background session, or all of
+297:                                        session from the list and delete its
+299:                                        `claude --resume` lists it. Works on
+300:                                        sessions that have already exited
+303:  stop|kill <id>                        Stop a background session. Its
+305:                                        <id>` opens it again, `claude --resume`
+309:                                        number / base branch) and print the
+
+==== SKILL FRONTMATTER ====
+-------- drmm-alert-noise-review --------
+---
+name: "drmm-alert-noise-review"
+description: Read-only alert fatigue review for a Datto RMM account or chosen sites. Opens with a start-up note (version, expected wait). Reads recent resolved and open alerts, groups them into signatures by monitor type, device and detail, and measures how each group behaves — volume, self-resolve rate and speed, flapping, whether it fires at the same time every day, whether it opens tickets nobody needed, whether it fires on dead devices. Gives every group a transparent noise score and a specific tuning recommendation (raise the threshold, add a duration, move a schedule, stop ticket creation, take the policy off retired gear) — while protecting alerts that are noisy but real, such as a disk that keeps filling. Use this whenever the user asks about alert noise, alert fatigue, too many alerts, false positives, flapping or recurring alerts, which monitors to tune, why the alert queue is so long, or how to make the real alerts stand out. For why one device keeps alerting, use drmm-device-quick-look instead.
+metadata:
+  version: "0.1.13"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Alert Noise Review
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Alert Noise Review v0.1.13 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading open and resolved alerts. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-alert-noise-review readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question for whoever owns the monitoring policies:
+
+> **Which alerts cost us attention without telling us anything, and what exactly should we
+> change so the real ones stand out?**
+
+The output is a short, ranked tuning list — each item a change someone can make in a
+monitoring policy this week, with the volume it would remove. It is not a histogram of
+alert types.
+
+The failure this skill most needs to avoid is **recommending that a real problem be
+silenced.** A disk-space alert that fires every night because the disk really is filling
+is not noise; it is an unfixed problem, and it goes in its own section. Every
+recommendation is checked against the protected list below before it is made.
+
+Alert Noise Review is diagnostic only. It never mutes, resolves or edits anything, and
+cannot change a monitoring policy — the connector has no policy tools.
+
+---
+
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Resolved alerts | `list_alerts` `status: "resolved"`, `account_wide: true` or `site_uid` | Newest first, **no date filter**. Max 50 per page (~35 KB). `count` is the page size here, not a total — follow `next_page`. |
+| Open alerts | `list_alerts` `status: "open"`, same scope | For muted and long-open alerts. |
+| Sites | `list_sites` | Names; per-site device totals for rates. |
+| Dead-gear check | `list_devices` with filter `Offline > 1 Week` | Resolve the filter by name with `list_device_filters`. Device set only. |
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+---
+
+-------- drmm-device-quick-look --------
+---
+name: "drmm-device-quick-look"
+description: Read-only triage of one Datto RMM server or workstation. Opens with a start-up note (version, expected wait). Finds the device from a hostname, partial name, site, UID, numeric ID or MAC address, then answers what is wrong with it right now and what the technician should look at first. Reads the device record, hardware audit, open alerts, seven days of resolved alerts, the device's activity-log entries, its patch list and installed software; trends disk free space across alerts and audit, groups duplicate and recurring alerts, and labels everything on an offline device as last-known. Use this whenever the user names one device and asks what is going on with it, why it alerted, whether it is healthy, what to check first, or for a quick look, deep dive, status or details on a single server, desktop or laptop (other device types get a limited view) — even if they only give part of the name or a MAC address. Prefer it over ad-hoc device lookups for one-machine questions.
+metadata:
+  version: "0.2.14"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Device Quick Look
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Device Quick Look v0.2.14 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: finding the device, then reading its record, hardware, alerts, patches and software. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-device-quick-look readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question for a technician, usually right after an alert fired:
+
+> **What is wrong with this device right now, and what should I look at first?**
+
+Everything below serves that question. The output leads with a single "look at first"
+item backed by evidence, not with an inventory sheet. A device where nothing is wrong
+gets a short answer saying so. Filling the page with specs to look thorough is the
+failure this skill most needs to avoid.
+
+Device Quick Look is diagnostic only. It never calls a write tool (`resolve_alert`,
+`update_device_udfs`, `create_job`). What happens next is the technician's decision.
+
+---
+
+## Scope
+
+**Full view:** servers and workstations running the Datto RMM agent — devices whose
+`operatingSystem` is not null and whose class (below) is Server or Workstation.
+
+**Limited view:** every other device — ESXi hosts, printers, network devices, Datto
+networking and Datto Continuity appliances, which have little or no audit data here. Skip
+the software call, try the audit once, and report identity, online state, alerts and
+activity, with "No audit data for [type] through this connector" in Device health if the audit
+fails. Findings rules still apply. Datto networking devices can report offline with a
+current `lastSeen`: offline time unknown, flag it.
+
+### Device class
+
+`device_type` is the **hardware chassis type**, not the RMM category. Classify:
+
+1. **Server** — `operatingSystem` contains `Server`. For a non-Windows OS that might be a
+   server (Linux, FreeBSD), check the `All Server O/S` filter: resolve it with
+   `list_device_filters default`, and if its `count` is 500 or less, page `list_devices
+   filter_id` and look for the device's `device_uid`. Larger than that, label the class
+   "unconfirmed" rather than spend the calls.
+2. **ESXi host / Network / Printer / Datto** — by `device_type` (network: `Network Device`,
+   `Router`, `Firewall`, `Switch`, `Network Appliance`, `UPS`, `SAN`, `NAS`).
+3. **Workstation** — anything else with a non-null `operatingSystem`; laptop when
+   `device_type` is `Portable`, `Notebook`, `Laptop`, `MacBook` or `Sub Notebook`.
+
+-------- drmm-device-timeline --------
+---
+name: "drmm-device-timeline"
+description: Read-only change timeline for one Datto RMM device. Opens with a start-up note (version, expected wait). Builds a single chronological view of what Datto RMM and the people using it did to the device — jobs and components run, remote sessions, policy and patch actions, device changes, user actions from the activity log — interleaved with the alerts that were raised and resolved, then marks what happened just before the problem the user is asking about. For what Windows itself recorded (reboots, crashes, local installs) it says which event-log entries a technician should check; it runs nothing on the device. Use this whenever the user asks what changed on a device, what happened before it broke, what ran on it, who touched it, whether "we" or the customer caused an issue, for a device history, audit trail or root-cause timeline — for one server, desktop or laptop over hours or days. For the device's current health rather than its history, use drmm-device-quick-look.
+metadata:
+  version: "0.1.12"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Device Timeline
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Device Timeline v0.1.12 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading the device's activity log and alerts. This can take a few minutes on a large account; permission prompts before the report are for read-only tools; nothing runs on the device.
+Tip: say "drmm-device-timeline readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question, usually asked after something broke:
+
+> **What happened to this device, in order, before the problem — and was it us?**
+
+"Us" means Datto RMM and the MSP's own people: jobs, components, patch runs, remote
+sessions, policy changes. The Activity Log is the authority for that, and it is the spine
+of the timeline. Alerts supply the symptoms. What Windows itself recorded (reboots, crashes, local
+installs) is suggested as an event-log check for a technician — the skill runs nothing.
+
+The skill states **timing, never cause.** "A patch job finished 14 minutes before the first
+unexpected-shutdown alert" is a fact the technician can act on; "the patch caused the
+crash" is a guess the skill must not make. A timeline where nothing preceded the problem is
+a valid answer and is said plainly: it points away from RMM activity and toward the
+customer, hardware or an outside change.
+
+---
+
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Resolve by name | `list_devices` with `hostname` | Partial match, account-wide. `count` is the true total. |
+| Resolve by MAC | `list_devices` with `mac_address` | 12 hex, no separators. |
+| Resolve in a site | `list_sites`, then `list_devices site_uid` | One selector per call; site and hostname cannot be combined. |
+| Device record | `get_device` | Trimmed record: online, lastSeen, OS, patch counts, AV. |
+| **Activity log** | `list_activity_logs` with `device_uid`, `time_from`, `time_to` | **Both times are required** — without them, device scope returns zero rows. Page with `search_after` from the previous response. Never pass `filter_uid` (broken: it matches the wrong field). |
+| Alerts | `list_alerts` with `device_uid`, `status: "open"` and `"resolved"` | Newest first, no date filter — page until older than the window. |
+| Patches | `list_patches` with `device_uid` | Approval and install state; used only to name a patch mentioned in an activity entry. |
+
+### Page sizes
+
+Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
+devices 100, open alerts 100, resolved alerts 50, sites 100, device software 250 (a Mac
+needs two or more pages), patches 100, components 50. If the same page fails twice with
+HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
+around it, and report the range. Measured sizes: `references/connector-notes.md`.
+
+
+-------- drmm-morning-pulse --------
+---
+name: "drmm-morning-pulse"
+description: Daily read-only operations briefing for a Datto RMM account. Opens with a short start-up note naming its version and that the run takes a few minutes. Reads devices and open alerts, counts offline servers and network devices per site, separates new overnight drops from long-dead gear, finds servers about to fail from alert types rather than alert priority, and reads resolved alerts and the overnight activity log to recover what flapped, ran or failed overnight. Produces a ranked plan for the team's first hours of the day, ordered by customer impact rather than alert count. Use this whenever the user asks what broke overnight, wants a morning or daily operations briefing, asks where the team should start today or what to work on first, asks which customers are worst affected, asks what ran or failed overnight, or opens the day with any general "how are we doing" question about the RMM estate. Prefer it over ad-hoc alert listing for whole-account questions.
+metadata:
+  version: "0.2.15"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Morning Pulse
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 of "Order of operations"), and then the report. The start-up note is these four lines:
+
+```
+Morning Pulse v0.2.15 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading your sites, devices and alerts. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-morning-pulse readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Give an MSP operations team, in under two minutes of reading, an ordered answer to one
+question:
+
+> **What should we spend our first hours on today to make the most impact for our
+> customers?**
+
+That question, not "what is broken," governs every decision in this document. A finding
+that is true but would not change how the morning is spent does not belong near the top of
+the output, and several true findings do not belong in the output at all.
+
+The most common true finding on a real account is **"nothing new broke."** Most offline
+servers on most accounts have been offline for weeks. Saying so plainly is a valid and
+valuable briefing. Promoting old dead gear into the plan to fill it is the failure this
+skill most needs to avoid.
+
+Morning Pulse is diagnostic only. It never remediates, never creates tickets, never mutes
+or resolves an alert. It produces a ranked work plan that a human decides to act on.
+
+---
+
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing
+else; never call a write tool (`resolve_alert`, `update_device_udfs`, `create_job`).
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Access check, sites, counts | `list_sites` | First call is the access check. `devices{total, online, offline}` per site; `count` is the true total. |
+| Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `All Devices`, `All Server O/S`, `Reboot > 30 days` **by name**. |
+| Device inventory | `list_devices` `filter_id: <All Devices>` | The only account-wide list. `count` is the true total. |
+| Server set | `list_devices` `filter_id: <All Server O/S>` | See "Device class". |
+| Open alerts, account-wide | `list_alerts` `status: "open"`, `account_wide: true` | Newest first. Can be flooded — see step 6. |
+| Open alerts per device | `list_alerts` `device_uid`, `status: "open"` | Complete for one device. Used for every online infrastructure device. |
+| What flapped overnight | `list_alerts` `status: "resolved"`, `account_wide: true` | Newest first, **no date filter**. |
+| Per-device history | `list_alerts` `device_uid`, `status: "resolved"` | Repeat counts. |
+| Overnight activity | `list_activity_logs` `account_wide: true`, `time_from`, `time_to` | **Both times required.** Page with `search_after`. |
+| Disk confirmation | `get_device_audit` | Only for tier 2 disk candidates whose alert gives no numbers. |
+
+If a tool fails, say so and degrade: the skill runs without resolved alerts or the activity
+
+-------- drmm-os-lifecycle --------
+---
+name: "drmm-os-lifecycle"
+description: Read-only operating-system lifecycle review for a Datto RMM account or chosen sites. Opens with a start-up note (version, expected wait). Reads every device's operating system and build from the device list and checks it against end-of-life data looked up live on endoflife.date to find devices whose OS is out of vendor support, out of support but still eligible for paid extended updates, or ending within the next months — Windows by release and edition, Windows Server, macOS, common Linux releases and ESXi. Ranks what to upgrade, replace or retire, servers first, and keeps long-offline devices apart as last known. Use this whenever the user asks about unsupported, end-of-life, out-of-support or outdated operating systems, Windows 10 end of support, old Windows Server or macOS versions, which devices need an OS upgrade, OS lifecycle planning, or upgrade budgets for a customer — for the whole account or a site. For patch status of supported devices, use drmm-patch-posture instead.
+metadata:
+  version: "0.1.3"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# OS Lifecycle
+
+## Run banner and readme
+
+A full run takes a few minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+OS Lifecycle v0.1.3 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading your device list and operating systems. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-os-lifecycle readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question:
+
+> **Which managed devices run an operating system that is out of vendor support, or will
+> be soon — and what do we upgrade, replace or retire first?**
+
+Datto RMM records each device's OS and build, but not whether that OS still receives
+security updates. This skill adds that judgement from **endoflife.date, looked up live** at
+run time (`references/os-lifecycle.md` says how, and holds a dated snapshot as the offline
+fallback). That data decides; the agent never supplies an end date from memory. An OS string the list cannot place is reported as
+"not on the lifecycle list", never guessed.
+
+A device out of support is not proof that it is unpatched: Windows 10, Server 2012/R2 and
+Server 2016 can receive paid Extended Security Updates (ESU), and the connector cannot see
+whether the customer bought them. The report says "ESU status not visible" instead of
+calling such a device unprotected.
+
+The skill is diagnostic only. It never upgrades, schedules or changes anything.
+
+---
+
+## Tools
+
+All Datto RMM calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and
+nothing else — with one exception: **web fetch or web search, read-only, for end-of-life data**
+from endoflife.date as `references/os-lifecycle.md` describes. Never send device, site or
+customer data in a web request.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `All Devices`, `All Server O/S`, `Online Devices` by name. |
+| Device list with OS | `list_devices` `filter_id: <All Devices>` | `operatingSystem` holds edition and build. `count` is the true total. |
+| Server set | `list_devices` `filter_id: <All Server O/S>` | `device_type` is the chassis, not the class. |
+| One site | `list_devices` `site_uid` | With `sites`. Exactly one selector per call. |
+| Sites | `list_sites` | Only to resolve named sites. |
+| End-of-life dates | web fetch / web search | `https://endoflife.date/api/<slug>.json`, one request per OS family found. Without a web tool, use the file's offline tables. |
+
+No per-device calls are needed: the device list carries everything this skill reads.
+
+### Page sizes
+
+-------- drmm-patch-posture --------
+---
+name: "drmm-patch-posture"
+description: Read-only patch exposure report for Datto RMM sites or the whole account. Opens with a short start-up note naming its version and that the run takes a few minutes. Reads the OS patch status of every server, desktop and laptop in scope, reads the patch lists of sites and failing devices to name the updates that are failing or pending, finds patch failures and the conditions that will break the next patch cycle (servicing-store corruption, disk-full patch codes), and ranks the devices to fix first — servers before workstations, offline devices kept apart as last-known. Use this whenever the user asks about patch status, patch compliance, patch exposure, missing or failed patches, which devices are unpatched, pending reboots after patching, or whether a customer is patched — for a site, a customer, a list of them, or the whole account. For one named device, use drmm-device-quick-look instead.
+metadata:
+  version: "0.2.17"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Patch Posture
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 of Data gathering), and then the report. The start-up note is these four lines:
+
+```
+Patch Posture v0.2.17 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading device patch status, patch lists and alerts. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-patch-posture readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question for an MSP team:
+
+> **Where are we exposed on patching, and which devices should we fix first?**
+
+This is an operational report for the people who will do the fixing. It is not evidence
+for a customer, an auditor or an insurer, and must never be presented as such: the
+connector has no patch history, so everything here is a point-in-time reading.
+
+The most common true answer on a well-run site is short: a handful of devices, one or two
+real failures. Padding the report with every fully patched device is the failure to avoid.
+
+Patch Posture is diagnostic only. It never approves, installs, defers or retries a patch,
+never reboots a device, never resolves an alert. The connector exposes write tools
+(`create_job`, `resolve_alert`, `update_device_udfs`); this skill does not call any of them.
+
+---
+
+## Scope
+
+**Devices:** Windows servers, desktops and laptops — devices whose `operatingSystem`
+contains `Windows`. Datto RMM patch management reports status only for Windows: in the live
+check, 409 macOS, iOS, ESXi and Linux devices all carried `patch.status: null`. Count those
+once in coverage as "not a Windows patch target" and leave them out of every rank and figure
+— never rank them as "not under patch management". ESXi, network devices, printers and Datto
+appliances are excluded too.
+
+`device_type` in v0.4.0 is the **hardware chassis type**, not the RMM category (a Windows
+Server shows as `Main System Chassis`, laptops as `Portable` or `Notebook`). Class:
+**Server** if the device is in the `All Server O/S` filter set or `operatingSystem`
+contains `Server`; otherwise **Workstation** (laptop when `device_type` is `Portable`,
+`Notebook`, `Laptop`, `MacBook` or `Sub Notebook`).
+
+**Two modes:**
+
+- **Site mode** — the user names one or more sites or customers. Complete for those sites.
+- **Account mode** — the user asks for the whole account. v0.4.0 returns patch status on
+  every row of a device list, so this is now practical: devices come from the account's
+  OS filters in a few pages. Patch lists (to name failing updates) are read only for the
+  top-ranked devices and the worst sites, within budget; say so in coverage.
+
+-------- drmm-security-coverage-gaps --------
+---
+name: "drmm-security-coverage-gaps"
+description: Read-only, vendor-agnostic antivirus and EDR coverage audit for a Datto RMM account or chosen sites. Opens with a start-up note (version, expected wait). Reads the antivirus product and status Datto RMM records on every server, desktop and laptop, uses the account's software-based device filters to find which endpoints carry an EDR or MDR agent, and reports endpoints with no protection, protection that is stopped or out of date, no EDR, or conflicting security products — servers first, offline devices kept apart as last-known. Produces per-site coverage figures a technician can act on and an MSP can hand to a customer, auditor or cyber-insurance questionnaire. Use this whenever the user asks about antivirus or EDR coverage, unprotected endpoints, disabled or outdated AV, which devices lack EDR, security gaps, Defender status, insurance or compliance questions about endpoint protection, or whether a customer is protected. For one named device, use drmm-device-quick-look instead.
+metadata:
+  version: "0.1.15"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Security Coverage Gaps
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Security Coverage Gaps v0.1.15 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading devices, antivirus records and security software filters. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-security-coverage-gaps readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question:
+
+> **Which managed endpoints are not protected right now, and which do we fix first?**
+
+"Protected" has two layers, and the output keeps them separate:
+
+1. **Antivirus** — a product is installed, running and up to date (what Datto RMM records
+   on every agent device).
+2. **EDR / MDR** — an endpoint detection agent is present (found through the account's
+   software-based device filters).
+
+A single blended "security score" hides which layer is missing and is not used. Neither is
+the insurance-premium arithmetic from earlier drafts: the skill reports facts an insurer or
+auditor can check, and leaves the pricing to them.
+
+**Vendor-agnostic.** The review judges capability, not brand: is there an antivirus engine,
+is it running and current, is there an EDR agent. Every vendor counts the same — a Datto,
+Microsoft, CrowdStrike, Sophos or any other product scores identically for the same state.
+The skill never favours, recommends or suggests replacing a product, never treats one
+vendor's filter as more authoritative than another, and words every fix as "deploy / start /
+update the MSP's standard AV or EDR" rather than naming a vendor. Where the MSP runs several
+products, it reports what is present and leaves the choice to them.
+
+Security Coverage Gaps is diagnostic only. It never installs, starts or reconfigures an
+agent, and never runs a job. The connector's write tools are not called.
+
+---
+
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` | `filter_type: "default"`, then `"custom"`. Resolve by **name**. |
+| Population | `list_devices` with `filter_id` | `count` is the true total for filters. Max 100 per page. |
+| One site | `list_devices` with `site_uid` | Exactly one selector per call. |
+| Sites | `list_sites` | Names, `devices.total`, `autotaskCompanyId`. |
+| Spot-check software | `list_device_software` | For current devices with no AV data, servers with no EDR evidence, and conflicts — within `software_budget`. Fails with 400 on network-discovered devices. macOS lists run past 250 rows — read every page before concluding a product is absent (live: the AV product was on page 2). |
+
+-------- drmm-software-finder --------
+---
+name: "drmm-software-finder"
+description: Read-only software search across a Datto RMM account or chosen sites. Opens with a start-up note (version, expected wait). Answers "who has X installed, and which version?" — finds every managed device carrying an application, groups them by version and site, rates versions current, behind or end of life against the vendors' releases, looked up live, and flags tools that often signal shadow IT (personal VPNs, remote-control tools, P2P, other RMMs). Uses matching device filters, otherwise reads device software lists within a budget, asking for sites before reading thousands of devices. Use this whenever the user asks who or which devices have some software, where an app is installed, how many copies or versions exist, which machines run an old or outdated version, whether apps are up to date, whether anyone has TeamViewer, AnyDesk or a VPN, or for software inventory, licence counts, shadow-IT checks or a category such as browsers or AI tools. For one device's full list, use drmm-device-quick-look.
+metadata:
+  version: "0.1.17"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Software Finder
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Software Finder v0.1.17 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading device filters and software lists. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-software-finder readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question:
+
+> **Who has this software installed, which versions, and is any of it a problem?**
+
+The answer leads with the count and the version spread, then names the devices that
+matter — oldest versions, servers, anything unexpected. A full device dump is available on
+request, never the default.
+
+The connector has **no account-wide software search.** Every answer is built either from
+a device filter the account already has, or from per-device software lists. The skill is
+honest about which it used and how much of the estate it actually read. An answer from 3 of
+40 sites is labelled as such; it is never scaled up into a guess for the whole account.
+
+Software Finder is diagnostic only. It never uninstalls, updates or blocks software.
+
+---
+
+## Tools
+
+All Datto RMM calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and
+nothing else — with one exception: **web search or web fetch, read-only, for version and
+end-of-life lookups** on the vendor sites and endoflife.date named in
+`references/app-version-sources.md`. Never send device, site or customer data in a web request.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Software-based filters | `list_device_filters` | `filter_type: "default"` then `"custom"`. |
+| Devices in a filter | `list_devices` with `filter_id` | `count` is the true total. Max 100 per page. |
+| Devices in a site | `list_devices` with `site_uid` | Exactly one selector per call. |
+| Sites | `list_sites` | `devices.total` per site drives the budget. |
+| Current version and end of life | web fetch / web search | Only in currency mode or for an end-of-life mark; sources and rules in `references/app-version-sources.md` and `references/software-lifecycle.md`. Without a web tool, compare with the fleet only. |
+| Software on a device | `list_device_software` | `name`, `version` only — **no install date, no publisher**. Max 250 per page; Windows devices fit in one page (~20–60 rows); macOS lists run past 250 rows of system components, so a Mac costs 2+ pages. 400 on network-discovered devices — skip those. |
+
+### Default filters that are software searches
+
+Resolve by name at run time. Use one only when it plainly matches the requested product.
+
+`Google Chrome`, `Mozilla Firefox`, `Java`, `Adobe Flash`, `Microsoft Office`,
+`No MS Office`, `Dropbox`, `Box.net`, `Acronis TrueImage`, `Veeam `, `Backup Exec`,
+
+-------- drmm-stale-and-ghost-devices --------
+---
+name: "drmm-stale-and-ghost-devices"
+description: Read-only inventory audit of a Datto RMM account. Opens with a start-up note (version, expected wait). Finds devices that are gone (offline for weeks or months), ghosts (re-imaged or renamed machines whose old agent record was never removed, duplicate enrolments of the same hardware), suspended agents, and sites that hold nothing but dead records. Uses the account's own device filters to count account-wide in a few calls, then reasons over hostnames, MAC addresses and last-seen dates to decide which records are safe to remove, which to investigate and which to leave alone. Produces a clean action list with an estimate of the billable agent seats involved. Use this whenever the user asks about stale, dead, inactive, ghost, orphaned, duplicate or old devices, devices that have not checked in, inventory cleanup, licence or seat reconciliation, what to delete from RMM, or why the device count looks too high — for the whole account or for one site. For one named device, use drmm-device-quick-look instead.
+metadata:
+  version: "0.1.13"
+  last_updated: "2026-10-05"
+  type: "Datto RMM Skill"
+  stage: "alpha"
+  execution: "read-only"
+  author: "Kaseya Automation Content Team"
+compatibility: Requires the Datto RMM connector (drmm v0.4.0 tool set — the "Datto RMM" desktop extension or the datto-mcp remote server). See "Tools" below.
+---
+
+# Stale & Ghost Devices
+
+## Run banner and readme
+
+A full run takes several minutes, and in Claude Desktop the user sees only a collapsed
+progress box while tools run. So the skill's output has two parts: a short start-up note,
+written as a chat message once you have read this file and before the first Datto RMM
+call (step 0 below), and then the report. The start-up note is these four lines:
+
+```
+Stale & Ghost Devices v0.1.13 · last updated 5 Oct 2026 · read-only · Datto RMM
+Developer note: alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
+Starting: reading device filters, sites and old device records. This can take a few minutes on a large account; any permission prompts are for read-only Datto RMM tools.
+Tip: say "drmm-stale-and-ghost-devices readme" for the full guide and all parameters.
+```
+
+Then gather the data and write the report. Its Coverage line carries the version and the
+alpha mark too, so the reader still sees them if the note scrolls away.
+
+**Readme mode.** When the message contains the word `readme` (with or without a slash) or
+asks you to explain this skill: `readme` is a mode word, not a file — do not search for a
+README file. Open `references/readme-guide.md` in this skill's folder and follow it.
+Gather no data and call no Datto RMM tools.
+
+---
+
+## Goal
+
+Answer one question for the person who owns the RMM inventory:
+
+> **Which device records no longer stand for a real, managed machine, and what should we
+> do with each of them?**
+
+The output is an action list, not a list of offline devices. Every record lands in exactly
+one bucket — **remove**, **investigate**, or **leave** — with the evidence for that call.
+Dumping 1,500 offline rows is the failure this skill most needs to avoid; so is telling
+someone to delete a server that is simply switched off for the weekend.
+
+Stale & Ghost Devices is diagnostic only. It never deletes, moves, suspends or edits a
+device, and never writes a UDF. The connector exposes write tools (`update_device_udfs`,
+`resolve_alert`, `create_job`); this skill calls none of them. Removing a device is done by
+a person in the Datto RMM web portal — the public API offers no delete.
+
+---
+
+## Tools
+
+All calls go through the **Datto RMM connector** (drmm v0.4.0). The same tools appear as
+`datto-mcp` (remote) or `Datto RMM` (desktop extension). Use these and nothing else.
+
+| Purpose | Tool | Notes |
+|---|---|---|
+| Filter IDs | `list_device_filters` | `filter_type: "default"` and `"custom"`. Resolve every filter **by name**; IDs can differ by platform. |
+| Account-wide slices | `list_devices` with `filter_id` | `count` is the **true total** for filter queries. Max 100 per page. |
+| One site | `list_devices` with `site_uid` | `list_devices` takes **exactly one** selector. There is no unfiltered account-wide list. |
+| Online set | `list_devices` with `filter_id: <Online Devices>` | Every online device account-wide — usually small (13 in the live check). The source of online twins. |
+| Duplicate check by name | `list_devices` with `hostname` | Partial match, account-wide. Only for the few cases in "Candidate checks". |
+| Duplicate check by hardware | `list_devices` with `mac_address` | 12 hex characters, **no separators**. |
+| Sites | `list_sites` | Carries `devices.total / online / offline` per site and `autotaskCompanyId`. `count` is the true total. |
+| Hardware identity | `get_device_audit` | `nics[].macAddress` (with colons), `bios.serialNumber`. Only for candidates — see budget. Fails with 400 on some network-discovered devices. Audits of VMware guests run to about 8 KB each (dozens of empty memory slots). |
+| Signs of life | `list_alerts` `status: "open"` with `device_uid` | Only for stale infrastructure — see "Signs of life". |
+
+**Filters this skill uses** (default names, resolve to IDs at run time):
+
+| Filter name | Why |
+|---|---|
+| `Last Seen > 30 days` | The main stale population. |
+

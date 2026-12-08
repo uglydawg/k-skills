@@ -88,7 +88,7 @@ output overrides them.
 7. **No invented facts.** A hypothesis needs at least one piece of evidence; with none, say "no
    evidence yet". Every number comes from a field that was read; never from memory.
 8. **Large-impact Components** (remove, reset or kill the RMM agent, isolate or wipe the device,
-   change accounts or passwords, disable security tools, touch backup or BitLocker, force a
+   change accounts or passwords, stop or remove antivirus or EDR, touch backup or BitLocker, force a
    restart) are not proposed for a performance problem. When the user picks one, the request is
    marked large-impact so the preview opens with the bold warning. The skill never resolves
    alerts. When a Component writes a UDF, ask which UDF number is free, or skip the step.

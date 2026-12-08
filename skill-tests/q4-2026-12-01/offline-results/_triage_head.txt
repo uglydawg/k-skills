@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Propose queue, issue type, owner and priority for new Autotask tickets. Matching and counting are done here.
+
+Input (stdin or a path): JSON {"params": {...}, "now": ISO time, "priorities": [labels, highest first], "tickets": [...], "history": [...]}
+  params   escalate_at (urgency signals needed to propose one step up; default 2), urgent_words (list), min_similarity (default 0.34),
+           min_support (similar tickets needed before anything is proposed; default 2)
+  ticket   number, title, description, company, status, priority, queue, issue_type, sub_issue_type, owner, ci (str|null),
+           device_online (bool|null), due (ISO|null)
+  history  number, company, title, queue, issue_type, sub_issue_type, owner, is_open (bool), resolution (str|null), ci (str|null)
+Output: JSON {"coverage", "proposals"}
+Proposals only; nothing here writes. Values come from the account's own history, never from a fixed list.
+"""
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+
+STOP = set("the and for with from that this have has not are was were but you your our can cant cannot please need help issue problem ticket".split())
+URGENT = ["down", "outage", "ransomware", "encrypted", "breach", "hacked", "phishing", "all users", "everyone", "cannot log in", "can't log in", "no internet"]
+
+
+def tokens(s):
+    return {w for w in re.findall(r"[a-z0-9']{3,}", (s or "").lower()) if w not in STOP}
+
+
+def sim(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def when(s):
+    if not s:
+        return None
+    d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def majority(values, support_needed):
+    vals = [v for v in values if v]
+    if not vals:
+        return None
+    (top, n), = Counter(vals).most_common(1)
+    return {"value": top, "support": n, "of": len(vals)} if n >= support_needed else None
+
+
+def main():
+    raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
+    p = raw.get("params", {})
+    now = when(raw["now"])
+    esc = p.get("escalate_at", 2)
+    words = [w.lower() for w in p.get("urgent_words", URGENT)]
+    min_sim = p.get("min_similarity", 0.34)
+    min_sup = p.get("min_support", 2)
+    prios = raw.get("priorities", [])
+    hist = raw.get("history", [])
+    hist_tok = [(h, tokens(h["title"])) for h in hist]
+    proposals = []
+    for t in raw["tickets"]:
+        tt = tokens(t["title"] + " " + (t.get("description") or ""))
+        similar = []
+        for h, ht in hist_tok:
+            if h["company"] != t["company"] or h["number"] == t["number"]:
+                continue
+            s = sim(tt, ht)
+            if t.get("ci") and h.get("ci") == t["ci"]:
+                s = max(s, min_sim)
+            if s >= min_sim:
+                similar.append((s, h))
+        similar.sort(key=lambda x: -x[0])
+        hs = [h for _, h in similar]
+        resolved = [h for h in hs if not h.get("is_open")]
+        text = (t["title"] + " " + (t.get("description") or "")).lower()
+        signals = []
+        hit = [w for w in words if w in text]
+        if hit:
+            signals.append("Words that point to an outage or security event: " + ", ".join(hit[:3]))
+        if t.get("device_online") is False:
+            signals.append("The linked device is offline in Datto RMM")

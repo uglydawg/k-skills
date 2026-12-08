@@ -13,8 +13,8 @@ export SKILL_EVAL_EMBEDDING_API_KEY=local-no-key
 source /home/ubuntu/dev/kaseya/skill-eval/.venv/bin/activate
 
 ROOT="$HOME/dev/kaseya/skill-eval"
-COLL="$ROOT/inputs/collection"
-RUNS="$ROOT/runs/2026-11-30"
+COLL="${COLL:-$ROOT/inputs/collection}"
+RUNS="${RUNS:-$ROOT/runs/2026-11-30}"
 mkdir -p "$RUNS/tier2" "$RUNS/logs"
 
 echo "=== ollama health ===" | tee "$RUNS/logs/tier2-similarity.log"

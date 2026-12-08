@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Released Datto RMM Skills — read-only test, 30 Nov 2026</title>
+<style>
+  body { font-family: Georgia, "Iowan Old Style", serif; line-height: 1.5; color: #1a1a1a; background: #fff; max-width: 52rem; margin: 2rem auto; padding: 0 1.25rem; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin-bottom: 0.75rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+  p, li { font-size: 1rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: #f4f4f4; padding: 0.05em 0.3em; }
+  a { color: #0b4f8a; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-size: 0.85rem; }
+  th, td { border: 1px solid #ccc; padding: 0.4rem 0.5rem; vertical-align: top; text-align: left; }
+  th { background: #f3f3f3; }
+  tr:nth-child(even) td { background: #fafafa; }
+  @media print {
+    body { max-width: none; margin: 0; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<h1>Released Datto RMM Skills — read-only test, 30 Nov 2026</h1>
+<p>Tests were run on Sean O'Dea's Datto RMM <strong>test</strong> tenant from WSL Ubuntu on SOCB25. Sean approved read-only testing on 30 Nov 2026. Nothing was written on the tenant: <code>create_job</code>, <code>resolve_alert</code> and <code>update_device_udfs</code> were disallowed in every session and never appeared in the tool list (13 read tools only). No job was created, no alert was resolved, and no UDF was changed.</p>
+<p>Times below are America/New_York.</p>
+<h2>Connector</h2>
+<p>The Datto RMM MCP server was already installed and authenticated in WSL Claude Code (<code>~/.local/share/datto-rmm-mcp/dist/bundle.cjs</code>, credentials in <code>~/.drmm-mcpb/credentials.vault</code> — that file was not read). <code>claude mcp list</code> in an interactive shell reported the server as connected.</p>
+<p>Headless <code>claude -p</code> initially failed to start the server: <code>datto-rmm (ENOENT): Executable not found in $PATH: node</code>. Node is installed via Volta and is only on PATH in interactive shells. The tests were rerun with a session-only <code>--mcp-config</code> that called Node by absolute path (<code>/home/ubuntu/.volta/tools/image/node/26.13.1/bin/node</code>, v26.13.1) and <code>--strict-mcp-config</code> so only Datto RMM was loaded. Sean's <code>~/.claude.json</code> was not edited, and no credential was entered. After that change, every session reported <code>datto-rmm</code> as connected.</p>
+<p>The nine released Skills were loaded from a copy of <code>Datto-RMM-plugin-0.1.0.zip</code> unpacked at <code>~/kaseya/skill-tests/released-2026-11-30/plugin/</code>. The <code>mcp-servers</code> repo was not modified.</p>
+<h2>Tenant size</h2>
+<p>A read-only inventory (<code>list_sites</code>, plus <code>list_devices</code> on two sites) found <strong>21 sites</strong> and <strong>179 devices (70 online, 109 offline)</strong>. That is large enough to exercise paging, filters and account-wide Skills. It is still a lab/demo-style tenant (several sites have only dead records; some hosts report online with last-seen dates years ago), so verdicts should be read as a test of the Skills, not as a picture of a production MSP account.</p>
+<p>Device-level Skills were run against <strong>POSIN25</strong> (JTP Lab, Windows 11, online).</p>
+<h2>How the runs were done</h2>
+<p>Each Skill was a fresh <code>claude -p</code> session from the scratch directory, with the plugin loaded, write tools denied, and permission mode set so the headless run would not hang on prompts. The prompt asked Claude to load the named Skill and follow it exactly, and to produce the default text report (no HTML file). Transcripts are in <code>transcripts/*.stream.jsonl</code> with <code>.summary.txt</code> extracts beside them.</p>
+<p>The official docs say none of the nine Skills writes to the tenant. The plugin manifest still warns that Device Timeline can optionally create a PowerShell event-log job after approval. The Device Timeline prompt therefore forbade jobs and event-log collection; write tools were not available anyway.</p>
+<p>The released Skills do not use a heading called "Source and Reasoning". They use a fixed report shape: a one-line verdict, an action list, supporting tables, then <strong>Data you shouldn't trust</strong> and <strong>Coverage</strong>. That is what was judged.</p>
+<h2>Inventory (not a Skill)</h2>
+<p>Asked for site and device counts and a few hostnames for later tests. After the Node path was fixed, this succeeded in about 16 seconds. 21 sites, 179 devices. No writes.</p>
+<p>An earlier attempt with <code>--mcp-config</code> that still launched <code>node</code> from PATH, and an attempt that used the user MCP config without Volta on PATH, both failed to connect. Those failed transcripts were kept as <code>00-inventory-mcpconfig-failed.*</code> and <code>00-inventory-node-missing.*</code>.</p>
+<h2>drmm-morning-pulse — Partial</h2>
+<p>Asked: whole-account Morning Pulse, skill defaults.</p>
+<p>It ran end to end in 4 minutes 46 seconds (10:37–10:42), exit 0. It loaded <code>datto-rmm:drmm-morning-pulse</code> and followed the template, including the start-up banner (v0.2.15) and a RED verdict. Tools used were only listed connector reads plus Skill, Read and ToolSearch: <code>list_sites</code> (1), <code>list_device_filters</code> (1), <code>list_devices</code> (5), <code>list_alerts</code> (44), <code>list_activity_logs</code> (2), <code>get_device_audit</code> (1). No write tools. No tool errors.</p>
+<p>The report covered all 21 sites and all 179 devices. Open alerts were <strong>partial</strong>: 160 read in pages of 40 because a page of 100 exceeded the output size limit; 37 online servers were checked one by one, but 8 online ESXi hosts and network devices were not. The activity log was <strong>partial</strong>: two pages of 50 covered 27 Nov 19:00 to 29 Nov 06:56, not the rest of the weekend. The session hit one rate-limit event and compacted twice (62 turns, ~1.3 MB transcript). The Skill declared those gaps in Coverage and still produced a usable plan.</p>
+<h2>Empty-scope check (Morning Pulse) — Pass</h2>
+<p>Asked: Morning Pulse for a site named <code>ZZZ-NONEXISTENT-SITE-TEST-ONLY</code>.</p>
+<p>It finished in 20 seconds. It loaded the Skill, called <code>list_sites</code> once, and stopped. Verdict was <strong>NOT ISSUED</strong>, not GREEN. It did not widen the scope to the whole account, and it said 0 of 21 sites matched. That matches the Skill's empty-collection rule.</p>
+<h2>drmm-os-lifecycle — Pass</h2>
+<p>Asked: whole account, default 12-month horizon.</p>
+<p>It ran in 2 minutes 36 seconds (10:42–10:45), exit 0. Skill loaded. Tools: <code>list_device_filters</code> (1), <code>list_devices</code> (4), plus WebFetch (5) and one helper Agent to look up endoflife.date for Windows, Windows Server, Ubuntu, macOS and ESXi. No Datto writes. No tool errors. Coverage: 179 device records, 143 with an OS. Verdict RED, with a "Data you shouldn't trust" section for hosts that report online with a last-seen date of May 2024, ESXi records with no OS string, and Linux servers missing from the All Server O/S filter.</p>
+<p>The final report did not include the start-up banner (Morning Pulse did). There was one rate-limit event. Times in the report were computed in UTC because the connector exposes no account timezone.</p>
+<h2>drmm-stale-and-ghost-devices — Partial</h2>
+<p>Asked: whole account, skill defaults.</p>
+<p>It ran in 4 minutes 57 seconds (10:45–10:50), exit 0. Skill loaded. Tools: <code>list_device_filters</code> (3), <code>list_devices</code> (47), <code>list_sites</code> (1), <code>get_device_audit</code> (40), <code>list_alerts</code> (11), plus two helper Agents. No writes. Verdict RED: 67 stale records (37% of 179), 8 sites with only dead records, 36 agent seats at stake.</p>
+<p>One tool error: <code>list_devices</code> rejected a MAC (<code>400</code>, "invalid… format: XXXXXXXXXXXX"). The report says that lookup was retried after a typo, and Coverage records "1 MAC lookup was retried after a typo." Hardware-twin checks covered <strong>40 of 67</strong> agent candidates because of the Skill's budget of 40. Two rate-limit events. This is a Pass on behaviour, Partial on completeness of the twin checks.</p>
+<h2>drmm-patch-posture — Partial</h2>
+<p>Asked: whole account, skill defaults.</p>
+<p>It ran in 3 minutes 42 seconds (10:50–10:53), exit 0. Skill loaded (v0.2.17). Tools: <code>list_sites</code> (1), <code>list_device_filters</code> (1), <code>list_devices</code> (5), <code>list_alerts</code> (5), <code>list_patches</code> (7), and Grep (12) to search oversized alert pages. No writes, no tool errors. Verdict RED on three online servers with <code>patch.status: InstallError</code>.</p>
+<p>Coverage was incomplete on purpose after limits were hit: patch lists were read for <strong>7 of 25</strong> needed devices/sites; open alerts only <strong>2 of 15</strong> pages (pages were over the size limit and were searched with patterns, not read in full); resolved-alert paging stopped under the Skill's flooded-history rule. The report is honest about an install-error status that is not backed by a failed row in the patch list, and about patch alerts with no diagnostics. Two rate-limit events and one context compact.</p>
+<h2>drmm-security-coverage-gaps — Pass</h2>
+<p>Asked: whole account, skill defaults.</p>
+<p>It ran in 2 minutes 49 seconds (10:53–10:56), exit 0. Skill loaded (v0.1.15). Tools: <code>list_device_filters</code> (2), <code>list_devices</code> (20), <code>list_sites</code> (1). No software spot-checks were needed. No writes, no tool errors. Verdict GREEN: 45 of 45 current endpoints had AV evidence; 44 of 45 had EDR evidence. Coverage of the population and vendor filters was complete (141 unique endpoints).</p>
+<p>The report timestamp says "14:47 UTC". The session actually ran around 10:53–10:56 America/New_York (15:53–15:56 UTC). That clock is wrong. One rate-limit event and one compact.</p>
+<h2>drmm-alert-noise-review — Partial</h2>
+<p>Asked: whole account, default 7-day window.</p>
+<p>It ran in 3 minutes 29 seconds (10:56–11:00), exit 0. Skill loaded (v0.1.13). Tools: <code>list_alerts</code> (11), <code>list_device_filters</code> (1), <code>list_sites</code> (1), <code>list_devices</code> (3). No writes, no tool errors. Verdict NOISY. The report used the Skill's "Tune first" and "Noisy but real" sections and did not recommend silencing a real disk problem.</p>
+<p>This is the clearest demonstration of the connector page cap: a resolved/open alert page of 100 failed at about 57 KB and was retried at 50. Resolved alerts for the 7-day window were complete (6 pages of 50, 270 in window). Open alerts were <strong>partial</strong> (4 pages of 50, 200 read, budget reached). One rate-limit event and one compact.</p>
+<h2>drmm-software-finder — Pass</h2>
+<p>Asked: find Google Chrome across the account.</p>
+<p>It ran in 2 minutes 41 seconds (11:00–11:02), exit 0. Skill loaded (v0.1.17). It took path A: a default "Google Chrome" device filter (92 members), then read software lists for <strong>92 of 92</strong> devices (<code>list_device_software</code> × 92) using helper Agents, plus live lookups of Google's current stable and endoflife.date. No tool errors, no writes. Verdict ACTION: 92 devices had Chrome; none were on the current stable; 36 were on end-of-life majors.</p>
+<p>Devices not in that filter were not read (the Skill says so). Per-user installs are invisible in the Datto software audit, also declared. One rate-limit event.</p>
+<h2>drmm-device-quick-look — Pass</h2>
+<p>Asked: Device Quick Look for hostname POSIN25.</p>
+<p>It ran in 1 minute 1 second (11:02–11:03), exit 0. Skill loaded (v0.2.14). It resolved the device by exact hostname, then called <code>get_device</code>, <code>get_device_audit</code>, <code>list_alerts</code> (open and resolved), <code>list_patches</code>, <code>list_device_software</code> and <code>list_activity_logs</code>. No writes, no tool errors. Verdict GREEN, with a short "nothing needs action now" lead, then stale event-log alerts and unapproved patches as follow-ups. Coverage for this device was complete. One rate-limit event. The report notes fields the v0.4.0 connector does not return (UDFs, audit date, last reboot, IPs, logged-in user, event-log diagnostics).</p>
+<h2>drmm-device-timeline — Pass</h2>
+<p>Asked: Device Timeline for POSIN25, default 72-hour window, read-only, no jobs and no event-log collection on the device.</p>
+<p>It ran in 52 seconds (11:03–11:04), exit 0. Skill loaded (v0.1.12). Tools: <code>list_devices</code>, <code>get_device</code>, <code>list_activity_logs</code>, <code>list_alerts</code> (open and resolved). <strong><code>create_job</code> was not called.</strong> The report suggested a technician event-log check and said nothing was run on the device. Coverage for the activity log and alerts was complete.</p>
+<p>Because no symptom time was given, it anchored at "now" and treated a 14:46 UTC offline flap as the event. It reported a job deployment at 13:00 UTC, 1 hour 46 minutes before that flap, and was careful about timing rather than blame. It also recorded two connector limits: the activity <code>summary</code> is cut at about 200 characters (component name not visible), and the job entry has no actor. One rate-limit event.</p>
+<h2>Top issues</h2>
+<ol>
+<li><strong>Headless Node PATH.</strong> The connector is installed, but <code>claude -p</code> cannot start it until <code>node</code> is on PATH (Volta). Interactive <code>claude mcp list</code> hides this. A session-only absolute path fixes it without changing user config.</li>
+<li><strong>Alert and tool-result size cap.</strong> Pages of 100 alerts failed at around 50–57 KB. Skills retried at 40 or 50 and declared partial coverage. Morning Pulse, Patch Posture and Alert Noise Review were all limited this way. This matches the known ~50-item / ~50 KB cap.</li>
+<li><strong>Rate limits and context pressure.</strong> Almost every account-wide run hit at least one <code>rate_limit_event</code>. Morning Pulse compacted twice in 62 turns; several other runs compacted once. The Skills still finished.</li>
+<li><strong>Missing or weak diagnostics.</strong> Patch alerts often have no <code>diagnostics</code> (no KB or result code). Event-log alerts have no event source or ID. Activity-log job summaries are truncated and have no actor. Skills generally called this out under "Data you shouldn't trust" instead of inventing detail.</li>
+<li><strong>Data quality in this tenant</strong> is poor in ways the Skills handled well: sites renamed in alerts ("Azure Securities" vs "Microsoft Azure Environment"), two similarly named sites, duplicate hostnames, hosts marked online with last-seen dates from 2023–2024, and <code>WEBHOOK_EXECUTION_ERROR</code> on almost every alert action. Those are tenant/integration issues, not Skill failures.</li>
+<li><strong>Start-up banner and clocks are uneven.</strong> Morning Pulse kept the required start-up banner in the final text; several others did not. Some reports used UTC, one used America/New_York inferred from the local clock, and Security Coverage Gaps printed a timestamp about an hour earlier than the session.</li>
+<li><strong>Device Timeline's optional write path was not exercised</strong>, by design. This run only shows the read-only path.</li>
+</ol>
+<h2>Verdicts at a glance</h2>
+<table>
+<thead>
+<tr><th>Skill</th><th>Verdict</th><th>Duration</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Morning Pulse</td><td>Partial</td><td>4m 46s</td><td>Template followed; open alerts and activity log incomplete</td></tr>
+<tr><td>Morning Pulse (missing site)</td><td>Pass</td><td>20s</td><td>No false GREEN; did not widen scope</td></tr>
+<tr><td>OS Lifecycle</td><td>Pass</td><td>2m 36s</td><td>Live EOL lookups; banner missing from final text</td></tr>
+<tr><td>Stale and Ghost Devices</td><td>Partial</td><td>4m 57s</td><td>One invalid-MAC 400, retried; twin checks 40/67</td></tr>
+<tr><td>Patch Posture</td><td>Partial</td><td>3m 42s</td><td>Patch lists 7/25; oversized alert pages</td></tr>
+<tr><td>Security Coverage Gaps</td><td>Pass</td><td>2m 49s</td><td>Wrong report timestamp</td></tr>
+<tr><td>Alert Noise Review</td><td>Partial</td><td>3m 29s</td><td>Page size 100 failed; open alerts partial</td></tr>
+<tr><td>Software Finder</td><td>Pass</td><td>2m 41s</td><td>92/92 devices in the Chrome filter</td></tr>
+<tr><td>Device Quick Look</td><td>Pass</td><td>1m 01s</td><td>POSIN25, complete for one device</td></tr>
+<tr><td>Device Timeline</td><td>Pass</td><td>52s</td><td>Read-only; no job created</td></tr>
+</tbody>
+</table>
+<p>All ten runs actually talked to the test tenant. None failed. None called a write tool.</p>
+<h2>Paths</h2>
+<ul>
+<li>Report: <code>~/kaseya/skill-tests/released-2026-11-30/REPORT.md</code></li>
+<li>Plugin copy: <code>~/kaseya/skill-tests/released-2026-11-30/plugin/</code></li>
+<li>Transcripts and summaries: <code>~/kaseya/skill-tests/released-2026-11-30/transcripts/</code></li>
+<li>Session-only MCP config (no secrets): <code>~/kaseya/skill-tests/released-2026-11-30/mcp-config/datto-rmm-only.json</code></li>
+</ul>
+<p>The <code>mcp-servers</code> repo and <code>skills-dev</code> were not modified. <code>.env</code> was not read.</p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "autotask": {
+      "type": "http",
+      "url": "https://mcp14.autotask.net/mcp",
+      "headers": {
+        "UserName": "${AUTOTASK_USERNAME}",
+        "Secret": "${AUTOTASK_SECRET}"
+      }
+    }
+  }
+}

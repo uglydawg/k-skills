@@ -1,0 +1,118 @@
+{
+  "skill": "autotask-stale-and-waiting-ticket-sweep",
+  "live": "not run: connector not set up",
+  "tools_mentioned": [
+    "max_tickets",
+    "search_tickets",
+    "query_entity",
+    "describe_entity",
+    "get_ticket"
+  ],
+  "tools_on_datto_connector": [],
+  "tools_not_on_datto_connector": [
+    "max_tickets",
+    "search_tickets",
+    "query_entity",
+    "describe_entity",
+    "get_ticket"
+  ],
+  "script_runs": [
+    {
+      "label": "sample stale/waiting",
+      "script": "stale_rank.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 3,\n  \"open_checked\": 3,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"quiet_days\": 3,\n  \"waiting_days\": 2,\n  \"quiet_items\": 3\n },\n \"items\": [\n  {\n   \"number\": \"T12\",\n   \"title\": \"Unassigned laptop\",\n   \"company\": \"Contoso\",\n   \"status\": \"New\",\n   \"priority\": \"Critical\",\n   \"owner\": null,\n   \"days_quiet\": 3.3,\n   \"overdue\": false,\n   \"kind\": \"unassigned\",\n   \"nudge_to\": \"the queue\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  },\n  {\n   \"number\": \"T10\",\n   \"title\": \"Server down\",\n   \"company\": \"Northwind\",\n   \"status\": \"In Progress\",\n   \"priority\": \"High\",\n   \"owner\": \"Pat\",\n   \"days_quiet\": 11.3,\n   \"overdue\": true,\n   \"kind\": \"overdue\",\n   \"nudge_to\": \"Pat\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  },\n  {\n   \"number\": \"T11\",\n   \"title\": \"Waiting on quote\",\n   \"company\": \"Northwind\",\n   \"status\": \"Waiting on Customer\",\n   \"priority\": \"Medium\",\n   \"owner\": \"Pat\",\n   \"days_quiet\": 16.3,\n   \"overdue\": false,\n   \"kind\": \"waiting_customer\",\n   \"nudge_to\": \"the customer contact\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  }\n ],\n \"by_kind\": {\n  \"unassigned\": 1,\n  \"overdue\": 1,\n  \"waiting_customer\": 1\n },\n \"by_owner\": {\n  \"Pat\": 2,\n  \"Unassigned\": 1\n },\n \"by_company\": {\n  \"Northwind\": 2,\n  \"Contoso\": 1\n }\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets_read": 3,
+          "open_checked": 3,
+          "read_cap": null,
+          "cap_reached": false,
+          "quiet_days": 3,
+          "waiting_days": 2,
+          "quiet_items": 3
+        },
+        "items": [
+          {
+            "number": "T12",
+            "title": "Unassigned laptop",
+            "company": "Contoso",
+            "status": "New",
+            "priority": "Critical",
+            "owner": null,
+            "days_quiet": 3.3,
+            "overdue": false,
+            "kind": "unassigned",
+            "nudge_to": "the queue",
+            "last_note_by": null,
+            "last_note_excerpt": ""
+          },
+          {
+            "number": "T10",
+            "title": "Server down",
+            "company": "Northwind",
+            "status": "In Progress",
+            "priority": "High",
+            "owner": "Pat",
+            "days_quiet": 11.3,
+            "overdue": true,
+            "kind": "overdue",
+            "nudge_to": "Pat",
+            "last_note_by": null,
+            "last_note_excerpt": ""
+          },
+          {
+            "number": "T11",
+            "title": "Waiting on quote",
+            "company": "Northwind",
+            "status": "Waiting on Customer",
+            "priority": "Medium",
+            "owner": "Pat",
+            "days_quiet": 16.3,
+            "overdue": false,
+            "kind": "waiting_customer",
+            "nudge_to": "the customer contact",
+            "last_note_by": null,
+            "last_note_excerpt": ""
+          }
+        ],
+        "by_kind": {
+          "unassigned": 1,
+          "overdue": 1,
+          "waiting_customer": 1
+        },
+        "by_owner": {
+          "Pat": 2,
+          "Unassigned": 1
+        },
+        "by_company": {
+          "Northwind": 2,
+          "Contoso": 1
+        }
+      }
+    },
+    {
+      "label": "empty tickets",
+      "script": "stale_rank.py",
+      "exit": 0,
+      "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 0,\n  \"open_checked\": 0,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"quiet_days\": 3,\n  \"waiting_days\": 2,\n  \"quiet_items\": 0\n },\n \"items\": [],\n \"by_kind\": {},\n \"by_owner\": {},\n \"by_company\": {}\n}\n",
+      "stderr": "",
+      "json": {
+        "coverage": {
+          "tickets_read": 0,
+          "open_checked": 0,
+          "read_cap": null,
+          "cap_reached": false,
+          "quiet_days": 3,
+          "waiting_days": 2,
+          "quiet_items": 0
+        },
+        "items": [],
+        "by_kind": {},
+        "by_owner": {},
+        "by_company": {}
+      }
+    }
+  ]
+}

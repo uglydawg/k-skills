@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "datto-rmm": {
+      "type": "http",
+      "url": "https://mcp.${DRMM_MCP_PLATFORM}.rmm.datto.com/mcp",
+      "headers": {
+        "x-drmm-api-key": "${DRMM_API_KEY}",
+        "x-drmm-api-secret": "${DRMM_API_SECRET}"
+      }
+    }
+  }
+}

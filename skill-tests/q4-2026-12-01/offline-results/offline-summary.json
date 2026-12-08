@@ -1,0 +1,768 @@
+{
+  "started": "2026-12-01T11:21:08.348802-05:00",
+  "skills": [
+    {
+      "skill": "autotask-repeat-contact-and-duplicate-ticket-finder",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "max_tickets",
+        "query_entity",
+        "describe_entity"
+      ],
+      "tools_on_datto_connector": [],
+      "tools_not_on_datto_connector": [
+        "max_tickets",
+        "query_entity",
+        "describe_entity"
+      ],
+      "script_runs": [
+        {
+          "label": "sample repeats/duplicates",
+          "script": "dup_find.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 5,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"window_days\": 30,\n  \"repeat_threshold\": 3,\n  \"similarity\": 0.5,\n  \"dup_window_days\": 7,\n  \"open_threshold\": 3\n },\n \"repeat_contacts\": [\n  {\n   \"company\": \"Northwind\",\n   \"contact\": \"Alice\",\n   \"count\": 3,\n   \"window_days\": 30,\n   \"tickets\": [\n    {\n     \"number\": \"T1\",\n     \"title\": \"Printer not working in finance\",\n     \"created\": \"2026-11-05T10:00:00Z\",\n     \"open\": true\n    },\n    {\n     \"number\": \"T2\",\n     \"title\": \"Printer is not working finance\",\n     \"created\": \"2026-11-12T10:00:00Z\",\n     \"open\": true\n    },\n    {\n     \"number\": \"T3\",\n     \"title\": \"Printer down again\",\n     \"created\": \"2026-11-20T10:00:00Z\",\n     \"open\": true\n    }\n   ],\n   \"same_device\": true\n  }\n ],\n \"open_load\": [\n  {\n   \"company\": \"Northwind\",\n   \"contact\": \"Alice\",\n   \"open\": 3\n  }\n ],\n \"duplicate_groups\": [\n  {\n   \"company\": \"Northwind\",\n   \"keep\": \"T2\",\n   \"merge\": [\n    \"T1\"\n   ],\n   \"tickets\": [\n    {\n     \"number\": \"T1\",\n     \"title\": \"Printer not working in finance\",\n     \"contact\": \"Alice\",\n     \"owner\": \"Pat\",\n     \"created\": \"2026-11-05T10:00:00Z\",\n     \"notes\": 2\n    },\n    {\n     \"number\": \"T2\",\n     \"title\": \"Printer is not working finance\",\n     \"contact\": \"Alice\",\n     \"owner\": \"Pat\",\n     \"created\": \"2026-11-12T10:00:00Z\",\n     \"notes\": 4\n    }\n   ],\n   \"reason\": \"Similar titles within 7 days and the same device\"\n  }\n ]\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets_read": 5,
+              "read_cap": null,
+              "cap_reached": false,
+              "window_days": 30,
+              "repeat_threshold": 3,
+              "similarity": 0.5,
+              "dup_window_days": 7,
+              "open_threshold": 3
+            },
+            "repeat_contacts": [
+              {
+                "company": "Northwind",
+                "contact": "Alice",
+                "count": 3,
+                "window_days": 30,
+                "tickets": [
+                  {
+                    "number": "T1",
+                    "title": "Printer not working in finance",
+                    "created": "2026-11-05T10:00:00Z",
+                    "open": true
+                  },
+                  {
+                    "number": "T2",
+                    "title": "Printer is not working finance",
+                    "created": "2026-11-12T10:00:00Z",
+                    "open": true
+                  },
+                  {
+                    "number": "T3",
+                    "title": "Printer down again",
+                    "created": "2026-11-20T10:00:00Z",
+                    "open": true
+                  }
+                ],
+                "same_device": true
+              }
+            ],
+            "open_load": [
+              {
+                "company": "Northwind",
+                "contact": "Alice",
+                "open": 3
+              }
+            ],
+            "duplicate_groups": [
+              {
+                "company": "Northwind",
+                "keep": "T2",
+                "merge": [
+                  "T1"
+                ],
+                "tickets": [
+                  {
+                    "number": "T1",
+                    "title": "Printer not working in finance",
+                    "contact": "Alice",
+                    "owner": "Pat",
+                    "created": "2026-11-05T10:00:00Z",
+                    "notes": 2
+                  },
+                  {
+                    "number": "T2",
+                    "title": "Printer is not working finance",
+                    "contact": "Alice",
+                    "owner": "Pat",
+                    "created": "2026-11-12T10:00:00Z",
+                    "notes": 4
+                  }
+                ],
+                "reason": "Similar titles within 7 days and the same device"
+              }
+            ]
+          }
+        },
+        {
+          "label": "empty tickets",
+          "script": "dup_find.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 0,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"window_days\": 30,\n  \"repeat_threshold\": 3,\n  \"similarity\": 0.5,\n  \"dup_window_days\": 7,\n  \"open_threshold\": 3\n },\n \"repeat_contacts\": [],\n \"open_load\": [],\n \"duplicate_groups\": []\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets_read": 0,
+              "read_cap": null,
+              "cap_reached": false,
+              "window_days": 30,
+              "repeat_threshold": 3,
+              "similarity": 0.5,
+              "dup_window_days": 7,
+              "open_threshold": 3
+            },
+            "repeat_contacts": [],
+            "open_load": [],
+            "duplicate_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "skill": "autotask-stale-and-waiting-ticket-sweep",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "max_tickets",
+        "search_tickets",
+        "query_entity",
+        "describe_entity",
+        "get_ticket"
+      ],
+      "tools_on_datto_connector": [],
+      "tools_not_on_datto_connector": [
+        "max_tickets",
+        "search_tickets",
+        "query_entity",
+        "describe_entity",
+        "get_ticket"
+      ],
+      "script_runs": [
+        {
+          "label": "sample stale/waiting",
+          "script": "stale_rank.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 3,\n  \"open_checked\": 3,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"quiet_days\": 3,\n  \"waiting_days\": 2,\n  \"quiet_items\": 3\n },\n \"items\": [\n  {\n   \"number\": \"T12\",\n   \"title\": \"Unassigned laptop\",\n   \"company\": \"Contoso\",\n   \"status\": \"New\",\n   \"priority\": \"Critical\",\n   \"owner\": null,\n   \"days_quiet\": 3.3,\n   \"overdue\": false,\n   \"kind\": \"unassigned\",\n   \"nudge_to\": \"the queue\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  },\n  {\n   \"number\": \"T10\",\n   \"title\": \"Server down\",\n   \"company\": \"Northwind\",\n   \"status\": \"In Progress\",\n   \"priority\": \"High\",\n   \"owner\": \"Pat\",\n   \"days_quiet\": 11.3,\n   \"overdue\": true,\n   \"kind\": \"overdue\",\n   \"nudge_to\": \"Pat\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  },\n  {\n   \"number\": \"T11\",\n   \"title\": \"Waiting on quote\",\n   \"company\": \"Northwind\",\n   \"status\": \"Waiting on Customer\",\n   \"priority\": \"Medium\",\n   \"owner\": \"Pat\",\n   \"days_quiet\": 16.3,\n   \"overdue\": false,\n   \"kind\": \"waiting_customer\",\n   \"nudge_to\": \"the customer contact\",\n   \"last_note_by\": null,\n   \"last_note_excerpt\": \"\"\n  }\n ],\n \"by_kind\": {\n  \"unassigned\": 1,\n  \"overdue\": 1,\n  \"waiting_customer\": 1\n },\n \"by_owner\": {\n  \"Pat\": 2,\n  \"Unassigned\": 1\n },\n \"by_company\": {\n  \"Northwind\": 2,\n  \"Contoso\": 1\n }\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets_read": 3,
+              "open_checked": 3,
+              "read_cap": null,
+              "cap_reached": false,
+              "quiet_days": 3,
+              "waiting_days": 2,
+              "quiet_items": 3
+            },
+            "items": [
+              {
+                "number": "T12",
+                "title": "Unassigned laptop",
+                "company": "Contoso",
+                "status": "New",
+                "priority": "Critical",
+                "owner": null,
+                "days_quiet": 3.3,
+                "overdue": false,
+                "kind": "unassigned",
+                "nudge_to": "the queue",
+                "last_note_by": null,
+                "last_note_excerpt": ""
+              },
+              {
+                "number": "T10",
+                "title": "Server down",
+                "company": "Northwind",
+                "status": "In Progress",
+                "priority": "High",
+                "owner": "Pat",
+                "days_quiet": 11.3,
+                "overdue": true,
+                "kind": "overdue",
+                "nudge_to": "Pat",
+                "last_note_by": null,
+                "last_note_excerpt": ""
+              },
+              {
+                "number": "T11",
+                "title": "Waiting on quote",
+                "company": "Northwind",
+                "status": "Waiting on Customer",
+                "priority": "Medium",
+                "owner": "Pat",
+                "days_quiet": 16.3,
+                "overdue": false,
+                "kind": "waiting_customer",
+                "nudge_to": "the customer contact",
+                "last_note_by": null,
+                "last_note_excerpt": ""
+              }
+            ],
+            "by_kind": {
+              "unassigned": 1,
+              "overdue": 1,
+              "waiting_customer": 1
+            },
+            "by_owner": {
+              "Pat": 2,
+              "Unassigned": 1
+            },
+            "by_company": {
+              "Northwind": 2,
+              "Contoso": 1
+            }
+          }
+        },
+        {
+          "label": "empty tickets",
+          "script": "stale_rank.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets_read\": 0,\n  \"open_checked\": 0,\n  \"read_cap\": null,\n  \"cap_reached\": false,\n  \"quiet_days\": 3,\n  \"waiting_days\": 2,\n  \"quiet_items\": 0\n },\n \"items\": [],\n \"by_kind\": {},\n \"by_owner\": {},\n \"by_company\": {}\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets_read": 0,
+              "open_checked": 0,
+              "read_cap": null,
+              "cap_reached": false,
+              "quiet_days": 3,
+              "waiting_days": 2,
+              "quiet_items": 0
+            },
+            "items": [],
+            "by_kind": {},
+            "by_owner": {},
+            "by_company": {}
+          }
+        }
+      ]
+    },
+    {
+      "skill": "autotask-ticket-triage-and-routing",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "ticket",
+        "max_tickets",
+        "search_tickets",
+        "get_ticket",
+        "describe_entity",
+        "query_entity",
+        "get_entity"
+      ],
+      "tools_on_datto_connector": [],
+      "tools_not_on_datto_connector": [
+        "ticket",
+        "max_tickets",
+        "search_tickets",
+        "get_ticket",
+        "describe_entity",
+        "query_entity",
+        "get_entity"
+      ],
+      "script_runs": [
+        {
+          "label": "history match",
+          "script": "triage_rank.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets\": 1,\n  \"history_rows\": 3,\n  \"min_similarity\": 0.34,\n  \"min_support\": 2,\n  \"escalate_at\": 2\n },\n \"proposals\": [\n  {\n   \"number\": \"T200\",\n   \"title\": \"Printer not working\",\n   \"company\": \"Northwind\",\n   \"current\": {\n    \"queue\": null,\n    \"issue_type\": null,\n    \"sub_issue_type\": null,\n    \"owner\": null,\n    \"priority\": null\n   },\n   \"similar_found\": 2,\n   \"similar_resolved\": 2,\n   \"proposed\": {\n    \"queue\": {\n     \"value\": \"Service Desk\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"issue_type\": {\n     \"value\": \"Hardware\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"sub_issue_type\": {\n     \"value\": \"Printer\",\n     \"support\": 2,\n     \"of\": 2\n    },\n    \"owner\": {\n     \"value\": \"Pat\",\n     \"support\": 2,\n     \"of\": 2\n    }\n   },\n   \"proposed_priority\": null,\n   \"urgency_signals\": [\n    \"The linked device is offline in Datto RMM\"\n   ],\n   \"first_step_sources\": [\n    {\n     \"number\": \"T1\",\n     \"score\": 0.75,\n     \"resolution\": \"Replaced toner\"\n    },\n    {\n     \"number\": \"T2\",\n     \"score\": 0.4,\n     \"resolution\": \"Cleared jam\"\n    }\n   ],\n   \"confidence\": \"medium\"\n  }\n ]\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets": 1,
+              "history_rows": 3,
+              "min_similarity": 0.34,
+              "min_support": 2,
+              "escalate_at": 2
+            },
+            "proposals": [
+              {
+                "number": "T200",
+                "title": "Printer not working",
+                "company": "Northwind",
+                "current": {
+                  "queue": null,
+                  "issue_type": null,
+                  "sub_issue_type": null,
+                  "owner": null,
+                  "priority": null
+                },
+                "similar_found": 2,
+                "similar_resolved": 2,
+                "proposed": {
+                  "queue": {
+                    "value": "Service Desk",
+                    "support": 2,
+                    "of": 2
+                  },
+                  "issue_type": {
+                    "value": "Hardware",
+                    "support": 2,
+                    "of": 2
+                  },
+                  "sub_issue_type": {
+                    "value": "Printer",
+                    "support": 2,
+                    "of": 2
+                  },
+                  "owner": {
+                    "value": "Pat",
+                    "support": 2,
+                    "of": 2
+                  }
+                },
+                "proposed_priority": null,
+                "urgency_signals": [
+                  "The linked device is offline in Datto RMM"
+                ],
+                "first_step_sources": [
+                  {
+                    "number": "T1",
+                    "score": 0.75,
+                    "resolution": "Replaced toner"
+                  },
+                  {
+                    "number": "T2",
+                    "score": 0.4,
+                    "resolution": "Cleared jam"
+                  }
+                ],
+                "confidence": "medium"
+              }
+            ]
+          }
+        },
+        {
+          "label": "empty tickets",
+          "script": "triage_rank.py",
+          "exit": 0,
+          "stdout": "{\n \"coverage\": {\n  \"tickets\": 0,\n  \"history_rows\": 0,\n  \"min_similarity\": 0.34,\n  \"min_support\": 2,\n  \"escalate_at\": 2\n },\n \"proposals\": []\n}\n",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "tickets": 0,
+              "history_rows": 0,
+              "min_similarity": 0.34,
+              "min_support": 2,
+              "escalate_at": 2
+            },
+            "proposals": []
+          }
+        }
+      ],
+      "retried": true
+    },
+    {
+      "skill": "itglue-configuration-hygiene",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "list_organizations",
+        "list_configurations_by_org",
+        "list_configuration_statuses",
+        "list_configuration_types",
+        "list_devices",
+        "get_device_by_mac"
+      ],
+      "tools_on_datto_connector": [
+        "list_devices"
+      ],
+      "tools_not_on_datto_connector": [
+        "list_organizations",
+        "list_configurations_by_org",
+        "list_configuration_statuses",
+        "list_configuration_types",
+        "get_device_by_mac"
+      ],
+      "script_runs": [
+        {
+          "label": "sample configs",
+          "script": "config_hygiene.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"configurations\": 4,\n    \"rmm_devices_for_matching\": 1,\n    \"issues\": 7,\n    \"required_types\": [\n      \"laptop\",\n      \"desktop\",\n      \"workstation\",\n      \"server\",\n      \"computer\",\n      \"virtual machine\"\n    ],\n    \"bad_statuses\": [\n      \"archived\",\n      \"unknown\",\n      \"inactive\",\n      \"retired\"\n    ]\n  },\n  \"issues\": [\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"OldPC\",\n      \"id\": 3,\n      \"type\": \"Workstation\",\n      \"issue\": \"inactive_but_online\",\n      \"detail\": \"Status 'retired' but the matching Datto RMM device is online\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01\",\n      \"id\": 1,\n      \"type\": \"Server\",\n      \"issue\": \"duplicate\",\n      \"detail\": \"serial shared with 1 other configuration(s)\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"missing_identifier\",\n      \"detail\": \"No serial and no MAC\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01-dup\",\n      \"id\": 2,\n      \"type\": \"Server\",\n      \"issue\": \"no_location\",\n      \"detail\": \"No location\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"no_location\",\n      \"detail\": \"No location\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NWL-SRV01-dup\",\n      \"id\": 2,\n      \"type\": \"Server\",\n      \"issue\": \"no_contact\",\n      \"detail\": \"No contact\"\n    },\n    {\n      \"org\": \"Northwind\",\n      \"config\": \"NoId\",\n      \"id\": 4,\n      \"type\": \"Laptop\",\n      \"issue\": \"no_contact\",\n      \"detail\": \"No contact\"\n    }\n  ],\n  \"by_issue\": [\n    {\n      \"issue\": \"inactive_but_online\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"duplicate\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"missing_identifier\",\n      \"count\": 1\n    },\n    {\n      \"issue\": \"no_location\",\n      \"count\": 2\n    },\n    {\n      \"issue\": \"no_contact\",\n      \"count\": 2\n    }\n  ],\n  \"by_org\": [\n    {\n      \"org\": \"Northwind\",\n      \"issues\": 7\n    }\n  ]\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "configurations": 4,
+              "rmm_devices_for_matching": 1,
+              "issues": 7,
+              "required_types": [
+                "laptop",
+                "desktop",
+                "workstation",
+                "server",
+                "computer",
+                "virtual machine"
+              ],
+              "bad_statuses": [
+                "archived",
+                "unknown",
+                "inactive",
+                "retired"
+              ]
+            },
+            "issues": [
+              {
+                "org": "Northwind",
+                "config": "OldPC",
+                "id": 3,
+                "type": "Workstation",
+                "issue": "inactive_but_online",
+                "detail": "Status 'retired' but the matching Datto RMM device is online"
+              },
+              {
+                "org": "Northwind",
+                "config": "NWL-SRV01",
+                "id": 1,
+                "type": "Server",
+                "issue": "duplicate",
+                "detail": "serial shared with 1 other configuration(s)"
+              },
+              {
+                "org": "Northwind",
+                "config": "NoId",
+                "id": 4,
+                "type": "Laptop",
+                "issue": "missing_identifier",
+                "detail": "No serial and no MAC"
+              },
+              {
+                "org": "Northwind",
+                "config": "NWL-SRV01-dup",
+                "id": 2,
+                "type": "Server",
+                "issue": "no_location",
+                "detail": "No location"
+              },
+              {
+                "org": "Northwind",
+                "config": "NoId",
+                "id": 4,
+                "type": "Laptop",
+                "issue": "no_location",
+                "detail": "No location"
+              },
+              {
+                "org": "Northwind",
+                "config": "NWL-SRV01-dup",
+                "id": 2,
+                "type": "Server",
+                "issue": "no_contact",
+                "detail": "No contact"
+              },
+              {
+                "org": "Northwind",
+                "config": "NoId",
+                "id": 4,
+                "type": "Laptop",
+                "issue": "no_contact",
+                "detail": "No contact"
+              }
+            ],
+            "by_issue": [
+              {
+                "issue": "inactive_but_online",
+                "count": 1
+              },
+              {
+                "issue": "duplicate",
+                "count": 1
+              },
+              {
+                "issue": "missing_identifier",
+                "count": 1
+              },
+              {
+                "issue": "no_location",
+                "count": 2
+              },
+              {
+                "issue": "no_contact",
+                "count": 2
+              }
+            ],
+            "by_org": [
+              {
+                "org": "Northwind",
+                "issues": 7
+              }
+            ]
+          }
+        },
+        {
+          "label": "empty configs",
+          "script": "config_hygiene.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"configurations\": 0,\n    \"rmm_devices_for_matching\": 0,\n    \"issues\": 0,\n    \"required_types\": [\n      \"laptop\",\n      \"desktop\",\n      \"workstation\",\n      \"server\",\n      \"computer\",\n      \"virtual machine\"\n    ],\n    \"bad_statuses\": [\n      \"archived\",\n      \"unknown\",\n      \"inactive\",\n      \"retired\"\n    ]\n  },\n  \"issues\": [],\n  \"by_issue\": [],\n  \"by_org\": []\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "configurations": 0,
+              "rmm_devices_for_matching": 0,
+              "issues": 0,
+              "required_types": [
+                "laptop",
+                "desktop",
+                "workstation",
+                "server",
+                "computer",
+                "virtual machine"
+              ],
+              "bad_statuses": [
+                "archived",
+                "unknown",
+                "inactive",
+                "retired"
+              ]
+            },
+            "issues": [],
+            "by_issue": [],
+            "by_org": []
+          }
+        }
+      ],
+      "retried": true
+    },
+    {
+      "skill": "itglue-documentation-coverage-league",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "list_organizations",
+        "list_documents",
+        "list_configurations_by_org"
+      ],
+      "tools_on_datto_connector": [],
+      "tools_not_on_datto_connector": [
+        "list_organizations",
+        "list_documents",
+        "list_configurations_by_org"
+      ],
+      "script_runs": [
+        {
+          "label": "sample orgs",
+          "script": "doc_league.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"orgs_read\": 3,\n    \"orgs_total\": 3,\n    \"orgs_partial\": 0,\n    \"with_none\": 1,\n    \"stale\": 1,\n    \"stale_months\": 12,\n    \"documents\": 21,\n    \"configurations\": 30\n  },\n  \"most\": [\n    {\n      \"org\": \"Contoso\",\n      \"documents\": 20,\n      \"configurations\": 20,\n      \"total\": 40,\n      \"newest_update_ms\": 1793491200000,\n      \"age_days\": 31,\n      \"none\": false,\n      \"stale\": false,\n      \"complete\": true,\n      \"rank\": 1\n    },\n    {\n      \"org\": \"Northwind\",\n      \"documents\": 1,\n      \"configurations\": 10,\n      \"total\": 11,\n      \"newest_update_ms\": 1704067200000,\n      \"age_days\": 1066,\n      \"none\": false,\n      \"stale\": true,\n      \"complete\": true,\n      \"rank\": 2\n    }\n  ],\n  \"none\": [\n    {\n      \"org\": \"EmptyCo\",\n      \"documents\": 0,\n      \"configurations\": 0,\n      \"total\": 0,\n      \"newest_update_ms\": null,\n      \"age_days\": null,\n      \"none\": true,\n      \"stale\": false,\n      \"complete\": true\n    }\n  ],\n  \"stale\": [\n    {\n      \"org\": \"Northwind\",\n      \"documents\": 1,\n      \"configurations\": 10,\n      \"total\": 11,\n      \"newest_update_ms\": 1704067200000,\n      \"age_days\": 1066,\n      \"none\": false,\n      \"stale\": true,\n      \"complete\": true,\n      \"rank\": 2\n    }\n  ],\n  \"partial\": []\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "orgs_read": 3,
+              "orgs_total": 3,
+              "orgs_partial": 0,
+              "with_none": 1,
+              "stale": 1,
+              "stale_months": 12,
+              "documents": 21,
+              "configurations": 30
+            },
+            "most": [
+              {
+                "org": "Contoso",
+                "documents": 20,
+                "configurations": 20,
+                "total": 40,
+                "newest_update_ms": 1793491200000,
+                "age_days": 31,
+                "none": false,
+                "stale": false,
+                "complete": true,
+                "rank": 1
+              },
+              {
+                "org": "Northwind",
+                "documents": 1,
+                "configurations": 10,
+                "total": 11,
+                "newest_update_ms": 1704067200000,
+                "age_days": 1066,
+                "none": false,
+                "stale": true,
+                "complete": true,
+                "rank": 2
+              }
+            ],
+            "none": [
+              {
+                "org": "EmptyCo",
+                "documents": 0,
+                "configurations": 0,
+                "total": 0,
+                "newest_update_ms": null,
+                "age_days": null,
+                "none": true,
+                "stale": false,
+                "complete": true
+              }
+            ],
+            "stale": [
+              {
+                "org": "Northwind",
+                "documents": 1,
+                "configurations": 10,
+                "total": 11,
+                "newest_update_ms": 1704067200000,
+                "age_days": 1066,
+                "none": false,
+                "stale": true,
+                "complete": true,
+                "rank": 2
+              }
+            ],
+            "partial": []
+          }
+        },
+        {
+          "label": "empty orgs",
+          "script": "doc_league.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"orgs_read\": 0,\n    \"orgs_total\": 0,\n    \"orgs_partial\": 0,\n    \"with_none\": 0,\n    \"stale\": 0,\n    \"stale_months\": 12,\n    \"documents\": 0,\n    \"configurations\": 0\n  },\n  \"most\": [],\n  \"none\": [],\n  \"stale\": [],\n  \"partial\": []\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "orgs_read": 0,
+              "orgs_total": 0,
+              "orgs_partial": 0,
+              "with_none": 0,
+              "stale": 0,
+              "stale_months": 12,
+              "documents": 0,
+              "configurations": 0
+            },
+            "most": [],
+            "none": [],
+            "stale": [],
+            "partial": []
+          }
+        }
+      ],
+      "retried": true
+    },
+    {
+      "skill": "trifecta-close-out-sweep",
+      "live": "not run: connector not set up",
+      "tools_mentioned": [
+        "list_open_alerts",
+        "get_device",
+        "list_patches",
+        "list_device_resolved_alerts",
+        "get_device_audit",
+        "search_tickets",
+        "get_ticket",
+        "resolve_alert",
+        "create_ticket_note"
+      ],
+      "tools_on_datto_connector": [
+        "get_device",
+        "list_patches",
+        "get_device_audit",
+        "resolve_alert"
+      ],
+      "tools_not_on_datto_connector": [
+        "list_open_alerts",
+        "list_device_resolved_alerts",
+        "search_tickets",
+        "get_ticket",
+        "create_ticket_note"
+      ],
+      "script_runs": [
+        {
+          "label": "sample alerts with/without proof",
+          "script": "close_out.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"alerts_read\": 3,\n    \"can_close\": 2,\n    \"keep\": 1,\n    \"batch_cap\": 20,\n    \"with_ticket_note\": 1,\n    \"keep_reasons\": {\n      \"No proof the condition is over\": 1\n    }\n  },\n  \"batch\": [\n    {\n      \"alert_uid\": \"a1\",\n      \"hostname\": \"NWL-SRV02\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"offline\",\n      \"ticket_id\": 100,\n      \"proof\": \"NWL-SRV02 is online as of 2026-12-01 16:20 UTC\",\n      \"actions\": [\n        \"resolve_alert\",\n        \"add_ticket_note\"\n      ]\n    },\n    {\n      \"alert_uid\": \"a2\",\n      \"hostname\": \"NWL-SRV03\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"patch\",\n      \"ticket_id\": null,\n      \"proof\": \"The patch is installed on NWL-SRV03 as of 2026-12-01 16:20 UTC\",\n      \"actions\": [\n        \"resolve_alert\"\n      ]\n    }\n  ],\n  \"next_batches\": 0,\n  \"keep\": [\n    {\n      \"alert_uid\": \"a3\",\n      \"hostname\": \"NWL-SRV04\",\n      \"site\": \"Northwind\",\n      \"monitor_type\": \"offline\",\n      \"reason\": \"No proof the condition is over\"\n    }\n  ],\n  \"groups\": [\n    {\n      \"monitor_type\": \"offline\",\n      \"site\": \"Northwind\",\n      \"devices\": [\n        \"NWL-SRV02\"\n      ],\n      \"alerts\": 1\n    },\n    {\n      \"monitor_type\": \"patch\",\n      \"site\": \"Northwind\",\n      \"devices\": [\n        \"NWL-SRV03\"\n      ],\n      \"alerts\": 1\n    }\n  ]\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "alerts_read": 3,
+              "can_close": 2,
+              "keep": 1,
+              "batch_cap": 20,
+              "with_ticket_note": 1,
+              "keep_reasons": {
+                "No proof the condition is over": 1
+              }
+            },
+            "batch": [
+              {
+                "alert_uid": "a1",
+                "hostname": "NWL-SRV02",
+                "site": "Northwind",
+                "monitor_type": "offline",
+                "ticket_id": 100,
+                "proof": "NWL-SRV02 is online as of 2026-12-01 16:20 UTC",
+                "actions": [
+                  "resolve_alert",
+                  "add_ticket_note"
+                ]
+              },
+              {
+                "alert_uid": "a2",
+                "hostname": "NWL-SRV03",
+                "site": "Northwind",
+                "monitor_type": "patch",
+                "ticket_id": null,
+                "proof": "The patch is installed on NWL-SRV03 as of 2026-12-01 16:20 UTC",
+                "actions": [
+                  "resolve_alert"
+                ]
+              }
+            ],
+            "next_batches": 0,
+            "keep": [
+              {
+                "alert_uid": "a3",
+                "hostname": "NWL-SRV04",
+                "site": "Northwind",
+                "monitor_type": "offline",
+                "reason": "No proof the condition is over"
+              }
+            ],
+            "groups": [
+              {
+                "monitor_type": "offline",
+                "site": "Northwind",
+                "devices": [
+                  "NWL-SRV02"
+                ],
+                "alerts": 1
+              },
+              {
+                "monitor_type": "patch",
+                "site": "Northwind",
+                "devices": [
+                  "NWL-SRV03"
+                ],
+                "alerts": 1
+              }
+            ]
+          }
+        },
+        {
+          "label": "empty items",
+          "script": "close_out.py",
+          "exit": 0,
+          "stdout": "{\n  \"coverage\": {\n    \"alerts_read\": 0,\n    \"can_close\": 0,\n    \"keep\": 0,\n    \"batch_cap\": 20,\n    \"with_ticket_note\": 0,\n    \"keep_reasons\": {}\n  },\n  \"batch\": [],\n  \"next_batches\": 0,\n  \"keep\": [],\n  \"groups\": []\n}",
+          "stderr": "",
+          "json": {
+            "coverage": {
+              "alerts_read": 0,
+              "can_close": 0,
+              "keep": 0,
+              "batch_cap": 20,
+              "with_ticket_note": 0,
+              "keep_reasons": {}
+            },
+            "batch": [],
+            "next_batches": 0,
+            "keep": [],
+            "groups": []
+          }
+        }
+      ]
+    }
+  ],
+  "ended": "2026-12-01T11:21:08.795653-05:00",
+  "retried": "2026-12-01T11:21:34.251732-05:00"
+}

@@ -169,7 +169,7 @@ Stop and say what happened when: the connector cannot be reached; the scope cann
 
 ## References
 
-- `references/quick-job-path.md` — the shared six-step path (copy of `_shared/quick-job-path.md`)
+- `references/quick-job-path.md` — the shared six-step path
 - `references/readme-guide.md` — the guide shown for "readme"
 - `references/known-gaps.md` — what this version cannot do
 - `references/example-output.md` — a worked example with invented values

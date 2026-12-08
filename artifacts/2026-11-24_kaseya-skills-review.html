@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaseya Skills Review</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2330; --muted: #5b6475; --line: #e3e6ec; --soft: #f6f7f9;
+    --accent: #2f5bb7; --warn-bg: #fff6e5; --warn-fg: #8a5a00; --bad-bg: #fdecec; --bad-fg: #9b1c1c;
+    --ok-bg: #e9f6ee; --ok-fg: #1f6b3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 28px 0 8px; color: var(--accent); }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .callout { border-left: 4px solid var(--warn-fg); background: var(--warn-bg); padding: 12px 16px;
+    border-radius: 4px; margin: 16px 0; }
+  .callout.bad { border-color: var(--bad-fg); background: var(--bad-bg); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 4px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .pill.open { background: var(--warn-bg); color: var(--warn-fg); }
+  .pill.new { background: var(--ok-bg); color: var(--ok-fg); }
+  .pill.gone { background: var(--bad-bg); color: var(--bad-fg); }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { main { padding-top: 24px; } h1 { font-size: 22px; } }
+  @media print {
+    body { font-size: 11pt; } main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; } table, .callout, .stat { break-inside: avoid; }
+    th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tablewrap { overflow: visible; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Kaseya Skills: Jira Status and Zip vs Release</h1>
+<div class="meta">24 Nov 2026 · Sources: <code>~/Downloads/skills.zip</code> (unzipped to <code>~/kaseya/skills-dev-zip/skills-dev</code>) and the clone of <code>github.com/kaseya/mcp-servers</code> at <code>2126b90</code></div>
+
+<section>
+<h2>1. Jira: open Epics and Tasks</h2>
+
+<div class="callout bad"><b>No Epic or Task is complete.</b> All 49 Tasks are drafted (v0.1.0–0.3.0) and none has run against a live tenant. Running against a live tenant is the first acceptance criterion in every Task.</div>
+
+<div class="callout">The <code>jira/</code> folder holds paste-ready drafts, not a Jira export. <code>CHANGES-v3.md</code> says "Nothing was changed in Jira", and <code>50-Skills-Tasks-v3.csv</code> has no Status column. The live Jira status may differ from these files.</div>
+
+<div class="stats">
+  <div class="stat"><b>1</b><span>Initiative RMM-31254 (open)</span></div>
+  <div class="stat"><b>3</b><span>Epics (all open)</span></div>
+  <div class="stat"><b>49</b><span>Tasks drafted, 0 live-tested</span></div>
+  <div class="stat"><b>1</b><span>open slot (50th skill), no draft or Task</span></div>
+  <div class="stat"><b>15</b><span>tool requests needing owner, status, quarter</span></div>
+</div>
+
+<h3>Epics</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Epic</th><th>Release</th><th>Skills</th><th>Fix / Find</th><th>Waiting on a new tool</th><th>Owner named</th></tr></thead>
+  <tbody><tr><td>RMM-31255</td><td>Q4 2026</td><td>14</td><td>5 / 9</td><td>—</td><td>0 of 14</td></tr><tr><td>RMM-31351</td><td>Q1 2027 Phase 1</td><td>17</td><td>3 / 14</td><td>15 of 17</td><td>0 of 17</td></tr><tr><td>RMM-31352</td><td>Q1 2027 Phase 2</td><td>18</td><td>2 / 16</td><td>16 of 18</td><td>0 of 18</td></tr></tbody>
+</table></div>
+<p class="note">"Waiting on a new tool" counts skills whose main tool dependency is anything other than "Today's tools". The Q4 Epic table has no dependency column. The Q4 Epic text says "Three Skills have no owner yet", but its table lists every owner as TBD.</p>
+
+<h3>Open items named in the Jira files</h3>
+<ul>
+  <li><b>50th slot:</b> left open when Print Spooler Reset (Q4-DR-6) was folded into Device Troubleshooter on 18 Nov. Name, product and release not decided.</li>
+  <li><b>Password Hygiene Report (Q1B-IT-1):</b> reads password metadata only, but the 29 Oct roadmap rule said no password skills. Keep or swap.</li>
+  <li><b>Client Environment Review (Q1B-IT-2):</b> overlaps the released <code>itglue-organization-overview</code> and <code>itglue-environment-review</code>.</li>
+  <li><b>Phase 1, skills on today's tools:</b> the Epic says three; two are drafted (Runaway Process Recovery, Security Agent Recovery). The third is not named.</li>
+  <li><b>Q4 fix skills Disk Space Rescue, Patch Failure Recovery, Reboot Debt Finder:</b> still run the Quick Job path themselves. Their Tasks move them to hand run requests to <code>drmm-run-quick-job</code>.</li>
+  <li><b>Tool requests:</b> all 15 need an owner, a status and an agreed quarter before the skills that depend on them are committed (Initiative SC-4).</li>
+  <li><b>Epic open question:</b> is the alpha open to all users or limited to a tier?</li>
+</ul>
+
+<h3>All 49 Tasks by Epic</h3>
+<div class="tablewrap"><h3>RMM-31255 · Q4 2026 (14)</h3><table><thead><tr><th>ID</th><th>Skill</th><th>Product</th><th>Type</th><th>Name status</th><th>Owner</th><th>Draft</th><th>State</th></tr></thead><tbody><tr><td>Q4-AT-1</td><td>Ticket Triage and Routing</td><td>Autotask</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-AT-2</td><td>Stale and Waiting Ticket Sweep</td><td>Autotask</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-AT-3</td><td>Repeat Contact and Duplicate Ticket Finder</td><td>Autotask</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-IT-1</td><td>Documentation Coverage League</td><td>IT Glue</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-IT-2</td><td>Configuration Hygiene</td><td>IT Glue</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-1</td><td>Disk Space Rescue and Forecast</td><td>Datto RMM</td><td>Fix</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-2</td><td>Patch Failure Recovery</td><td>Datto RMM</td><td>Fix</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-3</td><td>Reboot Debt Finder</td><td>Datto RMM</td><td>Fix</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-4</td><td>Run Quick Job</td><td>Datto RMM</td><td>Fix</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-5</td><td>Device Troubleshooter</td><td>Datto RMM</td><td>Fix</td><td>Confirmed</td><td>TBD</td><td>0.3.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-7</td><td>Morning Operations Pulse</td><td>Datto RMM</td><td>Find</td><td>Proposed</td><td>TBD</td><td>0.3.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-8</td><td>Alert Noise Review</td><td>Datto RMM</td><td>Find</td><td>Proposed</td><td>TBD</td><td>0.2.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-DR-9</td><td>Stale and Ghost Device Finder</td><td>Datto RMM</td><td>Find</td><td>Proposed</td><td>TBD</td><td>0.2.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q4-TF-1</td><td>Close-out Sweep</td><td>Trifecta</td><td>Find</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr></tbody></table><h3>RMM-31351 · Q1 2027 Phase 1 (17)</h3><table><thead><tr><th>ID</th><th>Skill</th><th>Product</th><th>Type</th><th>Main tool dependency</th><th>Name status</th><th>Owner</th><th>Draft</th><th>State</th></tr></thead><tbody><tr><td>Q1A-AT-1</td><td>Customer Reply Drafting</td><td>Autotask</td><td>Find</td><td>Internal or customer-facing note</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-AT-2</td><td>Resolution Note Writer</td><td>Autotask</td><td>Find</td><td>Close a ticket; note visibility</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-IT-1</td><td>Runbook Finder</td><td>IT Glue</td><td>Find</td><td>Document content search</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-1</td><td>Encryption Coverage</td><td>Datto RMM</td><td>Find</td><td>Read encryption</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-2</td><td>Local Admin Audit</td><td>Datto RMM</td><td>Find</td><td>Read local admins</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-3</td><td>Office Update Channel Check</td><td>Datto RMM</td><td>Find</td><td>Read Office channel</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-4</td><td>Alert Storm Triage</td><td>Datto RMM</td><td>Find</td><td>Lift the 50-alert cap</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-5</td><td>Device Job History Review</td><td>Datto RMM</td><td>Find</td><td>Device job history</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-6</td><td>Smart Filter Builder</td><td>Datto RMM</td><td>Find</td><td>Create a filter</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-7</td><td>Runaway Process Recovery</td><td>Datto RMM</td><td>Fix</td><td>Today&#x27;s tools</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-DR-8</td><td>Security Agent Recovery</td><td>Datto RMM</td><td>Fix</td><td>Today&#x27;s tools</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-1</td><td>Alert-to-Resolution</td><td>Trifecta</td><td>Fix</td><td>Device mapping; close a ticket</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-2</td><td>Ticket-to-Device Resolver</td><td>Trifecta</td><td>Find</td><td>Autotask to Datto RMM device mapping</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-3</td><td>Alert Enrichment for Tickets</td><td>Trifecta</td><td>Find</td><td>Autotask to Datto RMM device mapping</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-4</td><td>Repeat Alert to Problem Ticket</td><td>Trifecta</td><td>Find</td><td>Device mapping; device job history</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-5</td><td>Undocumented Device Finder</td><td>Trifecta</td><td>Find</td><td>IT Glue flexible assets</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1A-TF-6</td><td>Ticket Handover Summary</td><td>Trifecta</td><td>Find</td><td>Document content search</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr></tbody></table><h3>RMM-31352 · Q1 2027 Phase 2 (18)</h3><table><thead><tr><th>ID</th><th>Skill</th><th>Product</th><th>Type</th><th>Main tool dependency</th><th>Name status</th><th>Owner</th><th>Draft</th><th>State</th></tr></thead><tbody><tr><td>Q1B-AT-1</td><td>Billing Checks</td><td>Autotask</td><td>Find</td><td>Time entry, contract, project, expense</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-AT-2</td><td>SLA Forensics</td><td>Autotask</td><td>Find</td><td>Time entry, contract</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-AT-3</td><td>Contract Usage and Renewal Watch</td><td>Autotask</td><td>Find</td><td>Contract</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-AT-4</td><td>Project Margin Check</td><td>Autotask</td><td>Find</td><td>Project, expense</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-IT-1</td><td>Password Hygiene Report</td><td>IT Glue</td><td>Find</td><td>Password metadata</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-IT-2</td><td>Client Environment Review</td><td>IT Glue</td><td>Find</td><td>Today&#x27;s tools</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-IT-3</td><td>Site Visit Pack</td><td>IT Glue</td><td>Find</td><td>Today&#x27;s tools</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-IT-4</td><td>Stale Document Review</td><td>IT Glue</td><td>Find</td><td>Document content search</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-DR-1</td><td>Network Discovery and Unmanaged Device Finder</td><td>Datto RMM</td><td>Find</td><td>Network discovery and AD lists</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-1</td><td>QBR Pack Builder</td><td>Trifecta</td><td>Find</td><td>Scheduled runs; several products</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-2</td><td>User Leaver Runbook</td><td>Trifecta</td><td>Fix</td><td>Entra and Microsoft 365</td><td>Confirmed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-3</td><td>User Joiner Runbook</td><td>Trifecta</td><td>Fix</td><td>Entra and Microsoft 365</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-4</td><td>Scheduled Morning Briefing</td><td>Trifecta</td><td>Find</td><td>Scheduled runs, service credentials, OAuth 2.1</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-5</td><td>Weekly Client Health Report</td><td>Trifecta</td><td>Find</td><td>Scheduled runs, service credentials, OAuth 2.1</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-6</td><td>Cyber Insurance Questionnaire Pack</td><td>Trifecta</td><td>Find</td><td>Several products</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-7</td><td>RMM, Directory and Documentation Reconciliation</td><td>Trifecta</td><td>Find</td><td>Network discovery and AD lists</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-8</td><td>Entra Account and License Review</td><td>Trifecta</td><td>Find</td><td>Entra and Microsoft 365</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr><tr><td>Q1B-TF-9</td><td>Contract-to-Device Reconciliation</td><td>Trifecta</td><td>Find</td><td>Contract; device mapping</td><td>Proposed</td><td>TBD</td><td>0.1.0</td><td><span class='pill open'>Not live-tested</span></td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>2. Zip contents vs released clone</h2>
+
+<p>The clone holds the released skills, packaged as plugin zips: Datto RMM 0.1.0, IT Glue 0.2.0, Autotask 0.1.0. The zip is Kaseya's development folder, <code>skills-dev/</code>.</p>
+
+<div class="tablewrap"><table>
+  <thead><tr><th>Product</th><th>Released (clone)</th><th>In development (zip)</th></tr></thead>
+  <tbody>
+    <tr><td>Datto RMM</td><td>9</td><td>17 in Q4/Q1 folders + 6 in <code>backlog/</code></td></tr>
+    <tr><td>Autotask</td><td>2</td><td>9</td></tr>
+    <tr><td>IT Glue</td><td>6</td><td>7</td></tr>
+    <tr><td>Trifecta (cross-product)</td><td>0</td><td>16</td></tr>
+  </tbody>
+</table></div>
+
+<h3>In both: newer version in the zip</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Skill</th><th>Released</th><th>Zip draft</th><th>Zip backup copy</th></tr></thead>
+  <tbody>
+    <tr><td><code>drmm-morning-pulse</code></td><td>0.2.15</td><td>0.3.0 (Q4-DR-7)</td><td>0.2.15, identical to released</td></tr>
+    <tr><td><code>drmm-alert-noise-review</code></td><td>0.1.13</td><td>0.2.0 (Q4-DR-8)</td><td>0.1.13, identical to released</td></tr>
+    <tr><td><code>drmm-stale-and-ghost-devices</code></td><td>0.1.13</td><td>0.2.0 (Q4-DR-9)</td><td>0.1.13, identical to released</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Backup copies are in <code>_backup-installed-2026-11-18/</code>; <code>diff -r</code> against the released files shows 0 differences. Per the zip README, the 0.2.0/0.3.0 drafts move to a new layout (scope statement, Start with, Ask next, hand-offs to Troubleshooter and Run Quick Job) and keep the findings and rules unchanged.</p>
+
+<h3>Released, not in the zip</h3>
+<p><span class="pill gone">no planned change</span></p>
+<ul>
+  <li>Datto RMM: <code>drmm-device-quick-look</code> 0.2.14, <code>drmm-device-timeline</code> 0.1.12, <code>drmm-patch-posture</code> 0.2.17, <code>drmm-os-lifecycle</code> 0.1.3, <code>drmm-security-coverage-gaps</code> 0.1.15, <code>drmm-software-finder</code> 0.1.17</li>
+  <li>Autotask: <code>autotask-briefing</code>, <code>autotask-guarded-changes</code></li>
+  <li>IT Glue: <code>itglue-organization-overview</code>, <code>itglue-hygiene-check</code>, <code>itglue-environment-review</code>, <code>itglue-ticket-documentation-finder</code>, <code>itglue-update-docs-from-ticket</code>, <code>itglue-create-docs-from-ticket</code></li>
+</ul>
+
+<h3>In the zip, not released</h3>
+<p><span class="pill new">52 new skills: 46 in the Jira Epics + 6 backlog</span></p>
+<ul>
+  <li><code>drmm-device-troubleshooter</code>: 0.2.1 backup (called an internal alpha) and 0.3.0 draft. Packaged in <code>_zips/</code>.</li>
+  <li><code>drmm-run-quick-job</code> 0.1.0 (Q4-DR-4): the one skill that runs jobs. Every other fix skill hands it a run request. Packaged in <code>_zips/</code>.</li>
+  <li>The rest of the 49 Jira skills (see the tables above), plus 6 <code>backlog/</code> drafts outside every Epic: agent coverage and health, EDR and Defender health, job and automation run review, rogue and competing tool cleanup, shadow AI inventory, Windows 10 exit planner.</li>
+  <li>Tooling: <code>_tools/skillgen.py</code> generates SKILL.md and <code>references/</code> from specs; <code>_tools/build_jira.py</code> builds the Jira files; <code>_shared/scripts/tally.py</code> is the shared counting script; <code>_shared/quick-job-path.md</code> is the six-step run path.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Effect on our draft</h2>
+<div class="callout bad"><code>q4-2026/drmm-run-quick-job</code> already covers what our <code>~/kaseya/rmm-skills/drmm-run-component</code> draft (23 Nov) does, and requirement SR-1.8 conflicts with our draft.</div>
+<div class="tablewrap"><table>
+  <thead><tr><th>Rule</th><th>SR-1.8 (Kaseya)</th><th>Our draft</th></tr></thead>
+  <tbody>
+    <tr><td>Devices per run</td><td>One device; never a site or group</td><td>Up to 10 by default, 50 max; sites and filters allowed</td></tr>
+    <tr><td>Offline devices</td><td>Never</td><td>Ask, include or skip</td></tr>
+    <tr><td>Preview expiry</td><td>Stale after 10 minutes</td><td>None</td></tr>
+    <tr><td>Pre-checks</td><td>Component approved; device online and managed; OS supported</td><td>Component in library; online state shown</td></tr>
+    <tr><td>Result check</td><td>Checked against the original finding and recorded; "Jobs run" table</td><td>Per-device result and job UIDs</td></tr>
+  </tbody>
+</table></div>
+<p>Proposed: drop our draft and work inside Kaseya's <code>skills-dev</code> layout.</p>
+</section>
+
+<section>
+<h2>4. Not checked</h2>
+<ul>
+  <li>Line-by-line diff of the three skills in both sets (old vs new layout).</li>
+  <li>Quality of any draft in the zip, or of its scripts.</li>
+  <li>Live Jira: the files are drafts and may not match what is in Jira.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
