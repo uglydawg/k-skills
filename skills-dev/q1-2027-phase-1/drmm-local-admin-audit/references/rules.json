@@ -1,0 +1,57 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "extra_admins",
+   "label": "More admins than allowed",
+   "severity": "medium",
+   "when": {
+    "field": "admin_count",
+    "op": "gt",
+    "value": "$max_admins"
+   }
+  },
+  {
+   "id": "unexpected_admin",
+   "label": "Admin not in the allowed list",
+   "severity": "high",
+   "when": {
+    "field": "unexpected_admins",
+    "op": "gt",
+    "value": 0
+   }
+  },
+  {
+   "id": "user_is_admin",
+   "label": "Logged-on user is a local admin",
+   "severity": "high",
+   "when": {
+    "field": "logged_on_user_is_admin",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "max_admins": 2
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "admin_count"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "customer_last",
+   "label": "Customer wrote last",
+   "severity": "high",
+   "when": {
+    "field": "newest_note_by",
+    "op": "eq",
+    "value": "customer"
+   }
+  },
+  {
+   "id": "response_due",
+   "label": "First response due within warning",
+   "severity": "high",
+   "when": {
+    "field": "first_response_due_hours",
+    "op": "lte",
+    "value": "$warn_hours"
+   }
+  },
+  {
+   "id": "waiting_long",
+   "label": "Waiting on us over a day",
+   "severity": "medium",
+   "when": {
+    "field": "waiting_hours",
+    "op": "gt",
+    "value": "$waiting_hours"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "warn_hours": 4,
+  "waiting_hours": 24
+ },
+ "group_by": "company",
+ "carry": [
+  "ticketNumber",
+  "company",
+  "priority"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

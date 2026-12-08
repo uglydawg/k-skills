@@ -1,0 +1,55 @@
+{
+ "entity": "alert",
+ "key": "id",
+ "label": "monitor",
+ "flags": [
+  {
+   "id": "repeat",
+   "label": "Same monitor on this device",
+   "severity": "high",
+   "when": {
+    "field": "same_monitor",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "open",
+   "label": "Still open",
+   "severity": "medium",
+   "when": {
+    "field": "resolved",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "no_ticket",
+   "label": "No ticket linked",
+   "severity": "medium",
+   "when": {
+    "field": "ticket_number",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "monitor",
+  "timestamp",
+  "ticket_number"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

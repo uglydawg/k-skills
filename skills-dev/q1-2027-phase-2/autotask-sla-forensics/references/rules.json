@@ -1,0 +1,67 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "response_missed",
+   "label": "First response missed",
+   "severity": "high",
+   "when": {
+    "field": "first_response_met",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "resolution_missed",
+   "label": "Resolution missed",
+   "severity": "high",
+   "when": {
+    "field": "resolution_met",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "reassigned",
+   "label": "Reassigned more than twice",
+   "severity": "medium",
+   "when": {
+    "field": "reassignments",
+    "op": "gt",
+    "value": 2
+   }
+  },
+  {
+   "id": "reopened",
+   "label": "Reopened",
+   "severity": "medium",
+   "when": {
+    "field": "reopened",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "queue",
+ "carry": [
+  "ticketNumber",
+  "company",
+  "priority"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

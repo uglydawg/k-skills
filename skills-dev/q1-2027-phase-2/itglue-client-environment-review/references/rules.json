@@ -1,0 +1,55 @@
+{
+ "entity": "configuration",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "warranty_expired",
+   "label": "Warranty expired",
+   "severity": "medium",
+   "when": {
+    "field": "warranty_expires",
+    "op": "older_than_days",
+    "value": 0
+   }
+  },
+  {
+   "id": "stale",
+   "label": "Not updated in a year",
+   "severity": "medium",
+   "when": {
+    "field": "updated_at",
+    "op": "older_than_days",
+    "value": 365
+   }
+  },
+  {
+   "id": "no_serial",
+   "label": "No serial number",
+   "severity": "low",
+   "when": {
+    "field": "serial",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "type",
+ "carry": [
+  "type",
+  "status"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

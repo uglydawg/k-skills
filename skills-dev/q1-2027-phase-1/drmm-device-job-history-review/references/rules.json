@@ -1,0 +1,62 @@
+{
+ "entity": "job",
+ "key": "id",
+ "label": "component",
+ "flags": [
+  {
+   "id": "failed",
+   "label": "Failed",
+   "severity": "high",
+   "when": {
+    "field": "status",
+    "op": "in",
+    "value": [
+     "failure",
+     "failed",
+     "error"
+    ]
+   }
+  },
+  {
+   "id": "no_result",
+   "label": "Ran with no result",
+   "severity": "medium",
+   "when": {
+    "field": "stdout_present",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "recent",
+   "label": "In the window",
+   "severity": "low",
+   "when": {
+    "field": "started",
+    "op": "newer_than_days",
+    "value": "$window_days"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "window_days": 7
+ },
+ "group_by": "component",
+ "carry": [
+  "component",
+  "started",
+  "started_by"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "no_resolution",
+   "label": "No resolution recorded",
+   "severity": "high",
+   "when": {
+    "field": "resolution",
+    "op": "missing"
+   }
+  },
+  {
+   "id": "no_time",
+   "label": "No time entry",
+   "severity": "medium",
+   "when": {
+    "field": "time_entries",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "stale",
+   "label": "No note in the last days before completion",
+   "severity": "low",
+   "when": {
+    "field": "days_without_note_before_completion",
+    "op": "gt",
+    "value": "$quiet_days"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "quiet_days": 3
+ },
+ "group_by": "queue",
+ "carry": [
+  "ticketNumber",
+  "company",
+  "status"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

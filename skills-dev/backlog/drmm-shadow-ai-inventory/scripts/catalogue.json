@@ -1,0 +1,22 @@
+{
+  "owner": "Kaseya Automation Content Team (to be confirmed)",
+  "updated": "2026-10-29",
+  "note": "Starting catalogue. Matches are on the software name, case-insensitive. Add entries here; the Skill never edits this file.",
+  "tools": [
+    {"tool": "ChatGPT desktop", "category": "assistant", "match": ["chatgpt"]},
+    {"tool": "Microsoft Copilot", "category": "assistant", "match": ["microsoft copilot", "copilot app"]},
+    {"tool": "Claude desktop", "category": "assistant", "match": ["claude desktop", "claude (anthropic", "anthropic claude"]},
+    {"tool": "Google Gemini", "category": "assistant", "match": ["gemini desktop", "google gemini"]},
+    {"tool": "Perplexity", "category": "assistant", "match": ["perplexity"]},
+    {"tool": "DeepSeek", "category": "assistant", "match": ["deepseek"]},
+    {"tool": "Ollama", "category": "local_model_runner", "match": ["ollama"]},
+    {"tool": "LM Studio", "category": "local_model_runner", "match": ["lm studio", "lmstudio"]},
+    {"tool": "GPT4All", "category": "local_model_runner", "match": ["gpt4all"]},
+    {"tool": "Jan", "category": "local_model_runner", "match": ["jan - ", "jan.ai"]},
+    {"tool": "GitHub Copilot", "category": "coding_assistant", "match": ["github copilot"]},
+    {"tool": "Cursor", "category": "coding_assistant", "match": ["cursor (", "cursor ai", "cursor - the ai"]},
+    {"tool": "Windsurf", "category": "coding_assistant", "match": ["windsurf"]},
+    {"tool": "Otter.ai", "category": "meeting_assistant", "match": ["otter.ai", "otter ai"]},
+    {"tool": "Fireflies", "category": "meeting_assistant", "match": ["fireflies"]}
+  ]
+}

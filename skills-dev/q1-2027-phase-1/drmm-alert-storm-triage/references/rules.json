@@ -1,0 +1,58 @@
+{
+ "entity": "alert",
+ "key": "id",
+ "label": "monitor",
+ "flags": [
+  {
+   "id": "critical",
+   "label": "Critical priority",
+   "severity": "high",
+   "when": {
+    "field": "priority",
+    "op": "eq",
+    "value": "Critical"
+   }
+  },
+  {
+   "id": "open",
+   "label": "Still open",
+   "severity": "medium",
+   "when": {
+    "field": "resolved",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "recent",
+   "label": "Raised in the window",
+   "severity": "low",
+   "when": {
+    "field": "timestamp",
+    "op": "newer_than_days",
+    "value": "$window_days"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "window_days": 1
+ },
+ "group_by": "device",
+ "carry": [
+  "device",
+  "site",
+  "monitor"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

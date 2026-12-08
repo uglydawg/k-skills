@@ -1,0 +1,65 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "alert_open",
+   "label": "Alert still open",
+   "severity": "high",
+   "when": {
+    "field": "alert_open",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "device_offline",
+   "label": "Device offline",
+   "severity": "medium",
+   "when": {
+    "field": "device_online",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "repeat",
+   "label": "Repeating on this device",
+   "severity": "medium",
+   "when": {
+    "field": "repeats_in_window",
+    "op": "gt",
+    "value": 1
+   }
+  },
+  {
+   "id": "no_config",
+   "label": "No IT Glue configuration",
+   "severity": "low",
+   "when": {
+    "field": "itglue_config",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "company",
+ "carry": [
+  "ticketNumber",
+  "device"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

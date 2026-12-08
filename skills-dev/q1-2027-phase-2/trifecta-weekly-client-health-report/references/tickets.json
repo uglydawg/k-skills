@@ -1,0 +1,45 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "sla_missed",
+   "label": "SLA missed",
+   "severity": "high",
+   "when": {
+    "field": "sla_met",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "reopened",
+   "label": "Reopened",
+   "severity": "medium",
+   "when": {
+    "field": "reopened",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "client",
+ "carry": [
+  "ticketNumber"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

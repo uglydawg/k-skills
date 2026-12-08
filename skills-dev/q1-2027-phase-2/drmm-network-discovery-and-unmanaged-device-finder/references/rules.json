@@ -1,0 +1,56 @@
+{
+ "entity": "discovered device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "unmanaged_computer",
+   "label": "Computer without the Datto RMM agent",
+   "severity": "high",
+   "when": {
+    "field": "is_computer_without_agent",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "in_ad_not_rmm",
+   "label": "In Active Directory, not in Datto RMM",
+   "severity": "high",
+   "when": {
+    "field": "in_ad_not_rmm",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "unknown_type",
+   "label": "Type not known",
+   "severity": "low",
+   "when": {
+    "field": "device_type",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "device_type",
+  "last_seen"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

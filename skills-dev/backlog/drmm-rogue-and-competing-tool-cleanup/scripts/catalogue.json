@@ -1,0 +1,903 @@
+{
+ "owner": "Kaseya Automation Content Team (to be confirmed)",
+ "updated": "2026-10-29",
+ "note": "Matches are on the installed software name, case-insensitive. mode contains = anywhere in the name; mode start = at the start of a word; mode word = the whole word. category: other_rmm, remote_access or tunnel. Add entries here; the Skill never edits this file. The Skill never flags Datto RMM or other Kaseya products (VSA, VSA X, Pulseway); they are handled in tool_classify.py.",
+ "tools": [
+  {
+   "tool": "ConnectWise Automate (LabTech)",
+   "category": "other_rmm",
+   "match": [
+    "labtech",
+    "connectwise automate",
+    "ltsvc"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "ConnectWise Control (ScreenConnect)",
+   "category": "remote_access",
+   "match": [
+    "screenconnect",
+    "connectwise control"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "N-able / N-central / Take Control",
+   "category": "other_rmm",
+   "match": [
+    "n-central",
+    "n-able",
+    "take control agent",
+    "solarwinds msp"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "NinjaOne",
+   "category": "other_rmm",
+   "match": [
+    "ninjarmm",
+    "ninjaone",
+    "ninja rmm"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "Naverisk",
+   "category": "other_rmm",
+   "match": [
+    "naverisk"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "TeamViewer",
+   "category": "remote_access",
+   "match": [
+    "teamviewer"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "AnyDesk",
+   "category": "remote_access",
+   "match": [
+    "anydesk"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "LogMeIn",
+   "category": "remote_access",
+   "match": [
+    "logmein"
+   ],
+   "mode": "contains"
+  },
+  {
+   "tool": "Splashtop",
+   "category": "remote_access",
+   "match": [
+    "splashtop"
+   ],
+   "mode": "contains",
+   "note": "Datto RMM can use Splashtop for its own remote control. Check whether this is that integration before treating it as unexpected."
+  },
+  {
+   "tool": "Access Remote PC",
+   "category": "remote_access",
+   "match": [
+    "access remote pc",
+    "accessremotepc"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Action1",
+   "category": "other_rmm",
+   "match": [
+    "action1"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "AeroAdmin",
+   "category": "remote_access",
+   "match": [
+    "aeroadmin"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Alpemix",
+   "category": "remote_access",
+   "match": [
+    "alpemix"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "AmmyyAdmin",
+   "category": "remote_access",
+   "match": [
+    "ammyy"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Anyplace Control",
+   "category": "remote_access",
+   "match": [
+    "anyplace control"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Atera RMM",
+   "category": "other_rmm",
+   "match": [
+    "atera"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Awesun",
+   "category": "remote_access",
+   "match": [
+    "awesun"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "BeamYourScreen",
+   "category": "remote_access",
+   "match": [
+    "beamyourscreen"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "BeAnywhere",
+   "category": "remote_access",
+   "match": [
+    "beanywhere"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Bomgar",
+   "category": "remote_access",
+   "match": [
+    "bomgar",
+    "beyondtrust remote support",
+    "beyondtrust privileged remote access"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Chrome Remote Desktop",
+   "category": "remote_access",
+   "match": [
+    "chrome remote desktop"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "CloudFlare Tunnel",
+   "category": "tunnel",
+   "match": [
+    "cloudflared"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Comodo RMM",
+   "category": "other_rmm",
+   "match": [
+    "comodo one",
+    "comodo rmm",
+    "itarian"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "CrossLoop",
+   "category": "remote_access",
+   "match": [
+    "crossloop"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "CrossTec Remote Control",
+   "category": "remote_access",
+   "match": [
+    "crosstec"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Dameware",
+   "category": "remote_access",
+   "match": [
+    "dameware"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "DeskDay",
+   "category": "remote_access",
+   "match": [
+    "deskday"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "dwservice",
+   "category": "remote_access",
+   "match": [
+    "dwservice",
+    "dwagent"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "eHorus",
+   "category": "other_rmm",
+   "match": [
+    "ehorus",
+    "pandora rc"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "EMCO Remote Console",
+   "category": "remote_access",
+   "match": [
+    "emco remote"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Ericom AccessNow",
+   "category": "remote_access",
+   "match": [
+    "ericom accessnow"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Ericom Connect",
+   "category": "remote_access",
+   "match": [
+    "ericom connect"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ezHelp",
+   "category": "remote_access",
+   "match": [
+    "ezhelp"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "FastViewer",
+   "category": "remote_access",
+   "match": [
+    "fastviewer"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "FixMe.it",
+   "category": "remote_access",
+   "match": [
+    "fixme.it"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "FleetDeck",
+   "category": "remote_access",
+   "match": [
+    "fleetdeck"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "GatherPlace",
+   "category": "remote_access",
+   "match": [
+    "gatherplace"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "GetScreen",
+   "category": "remote_access",
+   "match": [
+    "getscreen"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "GoToAssist",
+   "category": "remote_access",
+   "match": [
+    "gotoassist"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "GotoHTTP",
+   "category": "remote_access",
+   "match": [
+    "gotohttp"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "GoToMyPC",
+   "category": "remote_access",
+   "match": [
+    "gotomypc"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Goverlan",
+   "category": "other_rmm",
+   "match": [
+    "goverlan"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "HelpBeam",
+   "category": "remote_access",
+   "match": [
+    "helpbeam"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "HelpWire",
+   "category": "remote_access",
+   "match": [
+    "helpwire"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "I'm InTouch",
+   "category": "remote_access",
+   "match": [
+    "i'm intouch",
+    "im intouch"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Instant Housecall",
+   "category": "remote_access",
+   "match": [
+    "instant housecall"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "IntelliAdmin Remote Control",
+   "category": "remote_access",
+   "match": [
+    "intelliadmin remote control"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Iperius Remote",
+   "category": "remote_access",
+   "match": [
+    "iperius remote"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Itarian",
+   "category": "other_rmm",
+   "match": [
+    "itarian"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ISL Light",
+   "category": "remote_access",
+   "match": [
+    "isl light",
+    "isl online"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Jump Desktop",
+   "category": "remote_access",
+   "match": [
+    "jump desktop"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "KickIdler",
+   "category": "remote_access",
+   "match": [
+    "kickidler"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "LANDesk",
+   "category": "other_rmm",
+   "match": [
+    "landesk"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Laplink Everywhere",
+   "category": "remote_access",
+   "match": [
+    "laplink"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "LiteManager",
+   "category": "remote_access",
+   "match": [
+    "litemanager"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ManageEngine RMM Central",
+   "category": "other_rmm",
+   "match": [
+    "manageengine uems",
+    "manageengine desktop central",
+    "manageengine endpoint central",
+    "manageengine rmm"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "MeshCentral",
+   "category": "other_rmm",
+   "match": [
+    "mesh agent",
+    "meshcentral"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Mikogo",
+   "category": "remote_access",
+   "match": [
+    "mikogo"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "MioNet",
+   "category": "remote_access",
+   "match": [
+    "mionet"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "MSP360",
+   "category": "other_rmm",
+   "match": [
+    "msp360 remote"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "MyIVO",
+   "category": "remote_access",
+   "match": [
+    "myivo"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Netop Remote Control",
+   "category": "remote_access",
+   "match": [
+    "netop",
+    "impero connect"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "NetSupport Manager",
+   "category": "remote_access",
+   "match": [
+    "netsupport"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Netviewer",
+   "category": "remote_access",
+   "match": [
+    "netviewer"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ngrok",
+   "category": "tunnel",
+   "match": [
+    "ngrok"
+   ],
+   "mode": "word"
+  },
+  {
+   "tool": "NoMachine",
+   "category": "remote_access",
+   "match": [
+    "nomachine"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Panorama9",
+   "category": "other_rmm",
+   "match": [
+    "panorama9"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Parallels Access",
+   "category": "remote_access",
+   "match": [
+    "parallels access"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Parsec",
+   "category": "remote_access",
+   "match": [
+    "parsec"
+   ],
+   "mode": "word"
+  },
+  {
+   "tool": "pcAnywhere",
+   "category": "remote_access",
+   "match": [
+    "pcanywhere"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Pcvisit",
+   "category": "remote_access",
+   "match": [
+    "pcvisit"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Pocket Controller",
+   "category": "remote_access",
+   "match": [
+    "pocket controller"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Quest KACE Agent",
+   "category": "other_rmm",
+   "match": [
+    "kace"
+   ],
+   "mode": "word"
+  },
+  {
+   "tool": "Radmin",
+   "category": "remote_access",
+   "match": [
+    "radmin"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "rdp2tcp",
+   "category": "tunnel",
+   "match": [
+    "rdp2tcp"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "rdpwrap",
+   "category": "tunnel",
+   "match": [
+    "rdpwrap"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Remobo",
+   "category": "tunnel",
+   "match": [
+    "remobo"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Remote.it",
+   "category": "tunnel",
+   "match": [
+    "remote.it"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Remote Manipulator System",
+   "category": "remote_access",
+   "match": [
+    "remote manipulator"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Remote Utilities",
+   "category": "remote_access",
+   "match": [
+    "remote utilities"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RemoteCall",
+   "category": "remote_access",
+   "match": [
+    "remotecall"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RemotePass",
+   "category": "remote_access",
+   "match": [
+    "remotepass"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RemotePC",
+   "category": "remote_access",
+   "match": [
+    "remotepc"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RemoteView",
+   "category": "remote_access",
+   "match": [
+    "remoteview"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RES Automation Manager",
+   "category": "other_rmm",
+   "match": [
+    "res automation manager"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "rport",
+   "category": "tunnel",
+   "match": [
+    "rport"
+   ],
+   "mode": "word"
+  },
+  {
+   "tool": "RuDesktop",
+   "category": "remote_access",
+   "match": [
+    "rudesktop"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RunSmart",
+   "category": "remote_access",
+   "match": [
+    "runsmart"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "RustDesk",
+   "category": "remote_access",
+   "match": [
+    "rustdesk"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Seetrol",
+   "category": "remote_access",
+   "match": [
+    "seetrol"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "SkyFex",
+   "category": "remote_access",
+   "match": [
+    "skyfex"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ShowMyPC",
+   "category": "remote_access",
+   "match": [
+    "showmypc"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "SimpleHelp",
+   "category": "remote_access",
+   "match": [
+    "simplehelp"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "SpyAnywhere",
+   "category": "remote_access",
+   "match": [
+    "spyanywhere"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "SuperOps",
+   "category": "other_rmm",
+   "match": [
+    "superops"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Supremo",
+   "category": "remote_access",
+   "match": [
+    "supremo"
+   ],
+   "mode": "word"
+  },
+  {
+   "tool": "Syncro",
+   "category": "other_rmm",
+   "match": [
+    "syncro"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Tailscale",
+   "category": "tunnel",
+   "match": [
+    "tailscale"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Tactical RMM",
+   "category": "other_rmm",
+   "match": [
+    "tacticalrmm",
+    "tactical rmm"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Tanium Deploy",
+   "category": "other_rmm",
+   "match": [
+    "tanium"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "TeleDesktop",
+   "category": "remote_access",
+   "match": [
+    "teledesktop"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ToDesk",
+   "category": "remote_access",
+   "match": [
+    "todesk"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "TurboMeeting",
+   "category": "remote_access",
+   "match": [
+    "turbomeeting"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Ultraviewer",
+   "category": "remote_access",
+   "match": [
+    "ultraviewer"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "VNC",
+   "category": "remote_access",
+   "match": [
+    "tightvnc",
+    "ultravnc",
+    "realvnc",
+    "tigervnc-standalone-server",
+    "x11vnc",
+    "vnc server",
+    "vnc viewer",
+    "vnc connect"
+   ],
+   "mode": "start",
+   "note": "Datto RMM Components can deploy TightVNC and other VNC servers. Check the device's job history in the console for a Datto RMM install before treating it as unexpected."
+  },
+  {
+   "tool": "Weezo",
+   "category": "remote_access",
+   "match": [
+    "weezo"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "ZeroTier",
+   "category": "tunnel",
+   "match": [
+    "zerotier"
+   ],
+   "mode": "start"
+  },
+  {
+   "tool": "Zoho Assist",
+   "category": "remote_access",
+   "match": [
+    "zoho assist"
+   ],
+   "mode": "start"
+  }
+ ]
+}

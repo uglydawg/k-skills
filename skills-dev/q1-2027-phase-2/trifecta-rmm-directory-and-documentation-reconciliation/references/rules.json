@@ -1,0 +1,54 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "rmm_not_itglue",
+   "label": "In Datto RMM, not in IT Glue",
+   "severity": "high",
+   "when": {
+    "field": "in_itglue",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "itglue_not_rmm",
+   "label": "In IT Glue, not in Datto RMM",
+   "severity": "medium",
+   "when": {
+    "field": "in_rmm",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "ad_not_rmm",
+   "label": "In Active Directory, not in Datto RMM",
+   "severity": "high",
+   "when": {
+    "field": "in_ad_not_rmm",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "serial"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

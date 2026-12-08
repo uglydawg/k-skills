@@ -1,0 +1,67 @@
+{
+ "entity": "entry",
+ "key": "id",
+ "label": "summary",
+ "flags": [
+  {
+   "id": "no_contract",
+   "label": "No contract on a billable entry",
+   "severity": "high",
+   "when": {
+    "field": "contract_id",
+    "op": "missing"
+   }
+  },
+  {
+   "id": "expired_contract",
+   "label": "Contract ended before the entry",
+   "severity": "high",
+   "when": {
+    "field": "contract_ended_before_entry",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "not_approved",
+   "label": "Not approved",
+   "severity": "medium",
+   "when": {
+    "field": "approved",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "long_entry",
+   "label": "Single entry over the hour limit",
+   "severity": "low",
+   "when": {
+    "field": "hours",
+    "op": "gt",
+    "value": "$max_hours"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "max_hours": 8
+ },
+ "group_by": "company",
+ "carry": [
+  "company",
+  "hours",
+  "resource_role"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

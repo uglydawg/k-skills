@@ -1,0 +1,65 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "ci_link",
+   "label": "Configuration item links this device",
+   "severity": "high",
+   "when": {
+    "field": "ci_match",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "hostname",
+   "label": "Hostname named in the ticket",
+   "severity": "high",
+   "when": {
+    "field": "hostname_in_text",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "last_user",
+   "label": "Ticket contact is the last user",
+   "severity": "medium",
+   "when": {
+    "field": "last_user_is_contact",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "same_site",
+   "label": "Site of the ticket's company",
+   "severity": "low",
+   "when": {
+    "field": "same_site",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "site",
+  "last_user"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

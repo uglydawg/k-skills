@@ -1,0 +1,66 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "cpu",
+   "label": "Sustained CPU alert open",
+   "severity": "high",
+   "when": {
+    "field": "cpu_alert_open",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "memory",
+   "label": "Memory alert open",
+   "severity": "medium",
+   "when": {
+    "field": "memory_alert_open",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "process",
+   "label": "Process monitor alert open",
+   "severity": "medium",
+   "when": {
+    "field": "process_alert_open",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "server",
+   "label": "Server",
+   "severity": "low",
+   "when": {
+    "field": "is_server",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "process"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

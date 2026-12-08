@@ -1,0 +1,56 @@
+{
+ "entity": "document",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "title_match",
+   "label": "Title matches a keyword",
+   "severity": "high",
+   "when": {
+    "field": "title",
+    "op": "contains",
+    "value": "$keywords"
+   }
+  },
+  {
+   "id": "content_match",
+   "label": "Content matches a keyword",
+   "severity": "medium",
+   "when": {
+    "field": "content",
+    "op": "contains",
+    "value": "$keywords"
+   }
+  },
+  {
+   "id": "fresh",
+   "label": "Updated in the last months",
+   "severity": "low",
+   "when": {
+    "field": "updated_at",
+    "op": "newer_than_days",
+    "value": "$fresh_days"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "fresh_days": 365
+ },
+ "carry": [
+  "organisation",
+  "updated_at"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug: Datto RMM skills page with fields the server no longer returns</title>
+<style>
+  body { font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2328; background: #fff; max-width: 860px; margin: 40px auto; padding: 0 24px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #d8dee4; }
+  .meta { color: #59636e; font-size: 13px; margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  th, td { border: 1px solid #d8dee4; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 600; }
+  code { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; background: #f6f8fa; padding: 1px 4px; border-radius: 4px; }
+  pre { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; background: #f6f8fa; padding: 10px 12px; border-radius: 6px; overflow-x: auto; }
+  .sev { display: inline-block; background: #fff1e5; color: #9a3c00; border: 1px solid #f5c08a; border-radius: 4px; padding: 0 6px; font-size: 13px; }
+  ol, ul { padding-left: 22px; }
+  @media print {
+    body { margin: 0; max-width: none; font-size: 11pt; }
+    h2 { break-after: avoid; }
+    table, pre { break-inside: avoid; }
+    code, pre, th { background: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Datto RMM skills page with fields the server no longer returns</h1>
+<div class="meta">
+  Reported 30 Nov 2026 · Component: Datto-RMM-plugin-0.1.0 skills · Connector: datto-rmm-0.1.0.mcpb → hosted server <code>drmm 0.4.0</code> (vidal) · <span class="sev">Severity: High, silent data loss</span>
+</div>
+
+<section>
+<h2>Summary</h2>
+<p>Six of the nine released Datto RMM skills tell Claude to page with <code>search_after</code> or <code>next_page</code>. The live server returns neither; every list tool pages with <code>nextCursor</code> → <code>cursor</code>. drmm-device-timeline also passes <code>size</code>, which the tool does not have; the server ignores it without an error and returns 50 rows.</p>
+<p>The activity log comes back oldest first. A run that follows the skill text stops after page 1 and loses the newest entries.</p>
+</section>
+
+<section>
+<h2>Steps to reproduce</h2>
+<ol>
+  <li>Install <code>datto-rmm-0.1.0.mcpb</code> and the skills from <code>Datto-RMM-plugin-0.1.0.zip</code>.</li>
+  <li>Run <code>drmm-device-timeline</code> on a device with more than 50 activity-log entries in the window (used here: one server, 168 h).</li>
+  <li>Data-gathering step 2 as written: <code>list_activity_logs device_uid, time_from, time_to, size: 100</code>.</li>
+  <li>Look for <code>search_after</code> / <code>_enhanced.next_search_after</code> in the response.</li>
+</ol>
+</section>
+
+<section>
+<h2>Expected vs actual</h2>
+<table>
+  <tr><th></th><th>Skill expects</th><th>Server returns</th></tr>
+  <tr><td>Page size</td><td><code>size: 100</code> → 100 rows</td><td><code>size</code> ignored, 50 rows, no error</td></tr>
+  <tr><td>Next page</td><td><code>_enhanced.next_search_after</code> → <code>search_after</code></td><td><code>nextCursor</code> → <code>cursor</code></td></tr>
+  <tr><td>Order</td><td>not stated</td><td>oldest first</td></tr>
+  <tr><td>Rows read</td><td>95 (all)</td><td>50. The newest 45 (47%) are missing, including a job deployment 2 h before the run</td></tr>
+</table>
+<p>Response top-level keys on <code>list_activity_logs</code>: <code>ok</code>, <code>data</code>, <code>count</code>, <code>nextCursor</code>, <code>_enhanced.hostnames</code>. There is no <code>total</code>, so the skill cannot tell the log is partial.</p>
+</section>
+
+<section>
+<h2>Impact</h2>
+<ul>
+  <li>drmm-device-timeline: page 1 ends 28 Nov 00:00 UTC, so the 24 h lead window is empty and the verdict would be "Nothing preceded it" where the full log gives "RMM activity preceded it". The skill's rule "never answer 'not us' on a partial log" does not fire, because nothing marks the log as partial.</li>
+  <li>Every list call that pages in the skills below can stop after page 1 the same way.</li>
+  <li>Unverified: whether Claude falls back to <code>nextCursor</code> on its own. The MCP server's instructions mention it, so some runs may page correctly and others may not.</li>
+</ul>
+</section>
+
+<section>
+<h2>Affected lines (Datto-RMM-plugin-0.1.0.zip)</h2>
+<table>
+  <tr><th>File</th><th>Line</th><th>Text</th></tr>
+  <tr><td>skills/drmm-device-timeline/SKILL.md</td><td>69, 136</td><td>Page / follow <code>search_after</code></td></tr>
+  <tr><td>skills/drmm-device-timeline/SKILL.md</td><td>110, 136</td><td><code>size</code> for <code>list_activity_logs</code></td></tr>
+  <tr><td>skills/drmm-device-timeline/references/connector-notes.md</td><td>38</td><td><code>_enhanced.next_search_after</code> → <code>search_after</code></td></tr>
+  <tr><td>skills/drmm-device-quick-look/SKILL.md</td><td>104, 190</td><td>Page with <code>search_after</code></td></tr>
+  <tr><td>skills/drmm-device-quick-look/references/connector-notes.md</td><td>103</td><td><code>_enhanced.next_search_after</code></td></tr>
+  <tr><td>skills/drmm-morning-pulse/SKILL.md</td><td>77, 174</td><td>Page with <code>search_after</code></td></tr>
+  <tr><td>skills/drmm-morning-pulse/SKILL.md</td><td>225</td><td>Follow <code>next_page</code></td></tr>
+  <tr><td>skills/drmm-morning-pulse/references/connector-notes.md</td><td>92</td><td><code>_enhanced.next_search_after</code></td></tr>
+  <tr><td>skills/drmm-alert-noise-review/SKILL.md</td><td>67</td><td>Follow <code>next_page</code></td></tr>
+  <tr><td>skills/drmm-patch-posture/SKILL.md</td><td>100</td><td>Follow <code>next_page</code></td></tr>
+  <tr><td>skills/drmm-software-finder/SKILL.md</td><td>168</td><td>Follow <code>next_page</code> until the list ends</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Suggested fix</h2>
+<ul>
+  <li>Replace <code>search_after</code> / <code>next_page</code> with: "pass <code>nextCursor</code> back unchanged as <code>cursor</code> until the response has none".</li>
+  <li>Replace <code>size</code> with <code>max</code>.</li>
+  <li>State that <code>list_activity_logs</code> returns oldest first, so stopping early drops the newest entries; mark the log partial whenever <code>nextCursor</code> is still present at the page budget.</li>
+  <li>Keep <code>max</code> ≤ 249 on <code>list_activity_logs</code>: <code>max: 250</code> returns HTTP 400 "The provided maximum number of elements per page exceeds the defined limit of 250", although the tool schema says 250 is allowed. <code>list_devices</code> and <code>list_alerts</code> accept 250.</li>
+</ul>
+</section>
+
+<section>
+<h2>Verification done</h2>
+<ul>
+  <li>Account-wide <code>list_activity_logs</code>, 18 to 25 Nov, following <code>nextCursor</code>: <code>max: 249</code> (5 pages) and <code>max: 100</code> (11 pages) both returned 1,088 unique entries, all in the window, matching the raw <code>/v2/activity-logs</code> API entry for entry.</li>
+  <li>Device-scoped <code>list_activity_logs</code>, 168 h, <code>max: 100</code> with <code>nextCursor</code>: 95 entries in 1 page.</li>
+  <li><code>initialize</code> → <code>serverInfo</code>: <code>{"name": "drmm", "version": "0.4.0"}</code>. The skills' connector notes (30 Sep / 5 Oct 2026) record <code>search_after</code> paging for the same version. Either the server changed without a version bump or the notes were wrong.</li>
+</ul>
+</section>
+
+</body>
+</html>

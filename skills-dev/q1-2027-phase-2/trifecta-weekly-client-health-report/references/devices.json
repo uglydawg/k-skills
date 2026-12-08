@@ -1,0 +1,58 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "offline_server",
+   "label": "Server offline",
+   "severity": "high",
+   "when": {
+    "field": "offline_server",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "patch_failing",
+   "label": "Patching failing",
+   "severity": "medium",
+   "when": {
+    "field": "patch_status",
+    "op": "in",
+    "value": [
+     "Failed",
+     "failing"
+    ]
+   }
+  },
+  {
+   "id": "av_off",
+   "label": "Antivirus not healthy",
+   "severity": "high",
+   "when": {
+    "field": "antivirus_ok",
+    "op": "eq",
+    "value": false
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "client",
+ "carry": [
+  "site"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

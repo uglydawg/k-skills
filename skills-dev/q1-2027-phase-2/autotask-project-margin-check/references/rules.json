@@ -1,0 +1,67 @@
+{
+ "entity": "project",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "over_hours",
+   "label": "Hours over estimate",
+   "severity": "high",
+   "when": {
+    "field": "hours_pct_of_estimate",
+    "op": "gt",
+    "value": 100
+   }
+  },
+  {
+   "id": "low_margin",
+   "label": "Margin below the floor",
+   "severity": "high",
+   "when": {
+    "field": "margin_pct",
+    "op": "lt",
+    "value": "$margin_floor"
+   }
+  },
+  {
+   "id": "overdue_tasks",
+   "label": "Tasks overdue",
+   "severity": "medium",
+   "when": {
+    "field": "overdue_tasks",
+    "op": "gt",
+    "value": 0
+   }
+  },
+  {
+   "id": "over_expense",
+   "label": "Expenses over budget",
+   "severity": "medium",
+   "when": {
+    "field": "expense_pct_of_budget",
+    "op": "gt",
+    "value": 100
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "margin_floor": 30
+ },
+ "group_by": "company",
+ "carry": [
+  "company",
+  "margin_pct"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

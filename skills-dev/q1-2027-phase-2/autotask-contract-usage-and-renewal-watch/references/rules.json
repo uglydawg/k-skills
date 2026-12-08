@@ -1,0 +1,68 @@
+{
+ "entity": "contract",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "ending",
+   "label": "Ends within the warning days",
+   "severity": "high",
+   "when": {
+    "field": "days_to_end",
+    "op": "lte",
+    "value": "$renew_days"
+   }
+  },
+  {
+   "id": "high_usage",
+   "label": "Block hours used over the limit",
+   "severity": "high",
+   "when": {
+    "field": "usage_pct",
+    "op": "gte",
+    "value": "$usage_pct"
+   }
+  },
+  {
+   "id": "overage",
+   "label": "Over the block",
+   "severity": "medium",
+   "when": {
+    "field": "usage_pct",
+    "op": "gt",
+    "value": 100
+   }
+  },
+  {
+   "id": "no_end",
+   "label": "No end date",
+   "severity": "low",
+   "when": {
+    "field": "end_date",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "renew_days": 60,
+  "usage_pct": 90
+ },
+ "group_by": "company",
+ "carry": [
+  "company",
+  "usage_pct",
+  "days_to_end"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

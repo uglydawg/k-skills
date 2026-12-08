@@ -1,0 +1,57 @@
+{
+ "entity": "document",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "very_old",
+   "label": "Not updated in two years",
+   "severity": "high",
+   "when": {
+    "field": "updated_at",
+    "op": "older_than_days",
+    "value": 730
+   }
+  },
+  {
+   "id": "old",
+   "label": "Not updated in a year",
+   "severity": "medium",
+   "when": {
+    "field": "updated_at",
+    "op": "older_than_days",
+    "value": "$stale_days"
+   }
+  },
+  {
+   "id": "mentions_retired",
+   "label": "Mentions a retired configuration",
+   "severity": "high",
+   "when": {
+    "field": "mentions_retired",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "stale_days": 365
+ },
+ "group_by": "organisation",
+ "carry": [
+  "organisation",
+  "updated_at"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

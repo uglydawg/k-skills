@@ -1,0 +1,66 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "due_soon",
+   "label": "Due within the shift",
+   "severity": "high",
+   "when": {
+    "field": "due_hours",
+    "op": "lte",
+    "value": "$shift_hours"
+   }
+  },
+  {
+   "id": "waiting_customer",
+   "label": "Waiting on the customer",
+   "severity": "medium",
+   "when": {
+    "field": "waiting_on",
+    "op": "eq",
+    "value": "customer"
+   }
+  },
+  {
+   "id": "no_recent_note",
+   "label": "No note in the last day",
+   "severity": "medium",
+   "when": {
+    "field": "hours_since_note",
+    "op": "gt",
+    "value": 24
+   }
+  },
+  {
+   "id": "no_next_step",
+   "label": "No next step written",
+   "severity": "low",
+   "when": {
+    "field": "next_step",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "shift_hours": 8
+ },
+ "carry": [
+  "ticketNumber",
+  "company",
+  "status"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

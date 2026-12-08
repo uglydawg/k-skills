@@ -1,0 +1,76 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "av_off",
+   "label": "Antivirus not running",
+   "severity": "high",
+   "when": {
+    "field": "antivirus_status",
+    "op": "in",
+    "value": [
+     "NotRunning",
+     "not running",
+     "Disabled"
+    ]
+   }
+  },
+  {
+   "id": "av_missing",
+   "label": "No antivirus detected",
+   "severity": "high",
+   "when": {
+    "field": "antivirus_status",
+    "op": "in",
+    "value": [
+     "NotDetected",
+     "not detected"
+    ]
+   }
+  },
+  {
+   "id": "av_old",
+   "label": "Definitions out of date",
+   "severity": "medium",
+   "when": {
+    "field": "antivirus_status",
+    "op": "in",
+    "value": [
+     "RunningAndNotUpToDate",
+     "out of date"
+    ]
+   }
+  },
+  {
+   "id": "edr_missing",
+   "label": "EDR agent missing",
+   "severity": "medium",
+   "when": {
+    "field": "edr_present",
+    "op": "eq",
+    "value": false
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "antivirus_product"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

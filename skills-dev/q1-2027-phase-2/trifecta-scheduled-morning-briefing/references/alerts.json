@@ -1,0 +1,55 @@
+{
+ "entity": "alert",
+ "key": "id",
+ "label": "monitor",
+ "flags": [
+  {
+   "id": "critical",
+   "label": "Critical",
+   "severity": "high",
+   "when": {
+    "field": "priority",
+    "op": "eq",
+    "value": "Critical"
+   }
+  },
+  {
+   "id": "server",
+   "label": "On a server",
+   "severity": "medium",
+   "when": {
+    "field": "is_server",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "no_ticket",
+   "label": "No ticket",
+   "severity": "medium",
+   "when": {
+    "field": "ticket_number",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "client",
+ "carry": [
+  "device",
+  "monitor"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

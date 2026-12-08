@@ -1,0 +1,58 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "spare",
+   "label": "Spare device",
+   "severity": "high",
+   "when": {
+    "field": "is_spare",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "unsupported",
+   "label": "OS out of support",
+   "severity": "medium",
+   "when": {
+    "field": "os_supported",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "patch_failing",
+   "label": "Patching failing",
+   "severity": "medium",
+   "when": {
+    "field": "patch_status",
+    "op": "in",
+    "value": [
+     "Failed",
+     "failing"
+    ]
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "site",
+  "os"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

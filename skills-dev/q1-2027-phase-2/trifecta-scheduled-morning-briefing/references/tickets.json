@@ -1,0 +1,45 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "due_soon",
+   "label": "Due within 4 hours",
+   "severity": "high",
+   "when": {
+    "field": "due_hours",
+    "op": "lte",
+    "value": 4
+   }
+  },
+  {
+   "id": "unassigned",
+   "label": "No owner",
+   "severity": "medium",
+   "when": {
+    "field": "assigned",
+    "op": "eq",
+    "value": false
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "client",
+ "carry": [
+  "ticketNumber"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "undocumented",
+   "label": "No IT Glue configuration",
+   "severity": "high",
+   "when": {
+    "field": "itglue_match",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "stale",
+   "label": "Configuration not updated recently",
+   "severity": "medium",
+   "when": {
+    "field": "itglue_updated",
+    "op": "older_than_days",
+    "value": "$stale_days"
+   }
+  },
+  {
+   "id": "server_no_runbook",
+   "label": "Server with no runbook asset",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "is_server",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "runbook_asset",
+      "op": "eq",
+      "value": false
+     }
+    ]
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "stale_days": 365
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "serial"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

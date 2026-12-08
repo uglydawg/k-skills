@@ -1,0 +1,75 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "not_encrypted",
+   "label": "Not encrypted",
+   "severity": "high",
+   "when": {
+    "field": "encrypted",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "laptop_not_encrypted",
+   "label": "Laptop not encrypted",
+   "severity": "high",
+   "when": {
+    "all": [
+     {
+      "field": "is_laptop",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "encrypted",
+      "op": "eq",
+      "value": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "server_not_encrypted",
+   "label": "Server not encrypted",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "is_server",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "encrypted",
+      "op": "eq",
+      "value": false
+     }
+    ]
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "os",
+  "online"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "entity": "item",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "device_last_user",
+   "label": "Device last used by the leaver",
+   "severity": "high",
+   "when": {
+    "field": "kind",
+    "op": "eq",
+    "value": "device"
+   }
+  },
+  {
+   "id": "admin",
+   "label": "The leaver is a local admin",
+   "severity": "high",
+   "when": {
+    "field": "is_admin",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "shared_credential",
+   "label": "Credential the leaver knew",
+   "severity": "medium",
+   "when": {
+    "field": "kind",
+    "op": "eq",
+    "value": "credential"
+   }
+  },
+  {
+   "id": "open_ticket",
+   "label": "Open ticket for the leaver",
+   "severity": "low",
+   "when": {
+    "field": "kind",
+    "op": "eq",
+    "value": "ticket"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "kind",
+  "product"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

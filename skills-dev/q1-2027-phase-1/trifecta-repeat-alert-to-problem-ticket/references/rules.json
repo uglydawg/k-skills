@@ -1,0 +1,56 @@
+{
+ "entity": "alert",
+ "key": "id",
+ "label": "monitor",
+ "flags": [
+  {
+   "id": "reopened",
+   "label": "Came back after a fix",
+   "severity": "high",
+   "when": {
+    "field": "after_resolved",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "open",
+   "label": "Open now",
+   "severity": "medium",
+   "when": {
+    "field": "resolved",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "ticketed",
+   "label": "Has an incident ticket",
+   "severity": "low",
+   "when": {
+    "field": "ticket_number",
+    "op": "present"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "signature",
+ "carry": [
+  "device",
+  "site",
+  "monitor"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "entity": "device",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "old_build",
+   "label": "Office build below minimum",
+   "severity": "medium",
+   "when": {
+    "field": "office_version",
+    "op": "version_lt",
+    "value": "$min_build"
+   }
+  },
+  {
+   "id": "wrong_channel",
+   "label": "Channel not allowed",
+   "severity": "medium",
+   "when": {
+    "field": "office_channel",
+    "op": "not_in",
+    "value": "$allowed_channels"
+   }
+  },
+  {
+   "id": "no_office",
+   "label": "No Microsoft 365 Apps found",
+   "severity": "low",
+   "when": {
+    "field": "office_version",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "min_build": "16.0.17928",
+  "allowed_channels": [
+   "Monthly Enterprise",
+   "Current"
+  ]
+ },
+ "group_by": "site",
+ "carry": [
+  "site",
+  "office_version",
+  "office_channel"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

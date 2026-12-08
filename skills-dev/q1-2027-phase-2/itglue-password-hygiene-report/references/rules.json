@@ -1,0 +1,55 @@
+{
+ "entity": "credential",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "old",
+   "label": "Not updated in the rotation period",
+   "severity": "high",
+   "when": {
+    "field": "updated_at",
+    "op": "older_than_days",
+    "value": "$rotate_days"
+   }
+  },
+  {
+   "id": "no_resource",
+   "label": "No linked resource",
+   "severity": "medium",
+   "when": {
+    "field": "linked_resource",
+    "op": "missing"
+   }
+  },
+  {
+   "id": "no_category",
+   "label": "No category",
+   "severity": "low",
+   "when": {
+    "field": "category",
+    "op": "missing"
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25,
+  "rotate_days": 365
+ },
+ "group_by": "organisation",
+ "carry": [
+  "organisation",
+  "category"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

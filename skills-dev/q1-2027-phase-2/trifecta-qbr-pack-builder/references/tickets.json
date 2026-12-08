@@ -1,0 +1,45 @@
+{
+ "entity": "ticket",
+ "key": "id",
+ "label": "title",
+ "flags": [
+  {
+   "id": "sla_missed",
+   "label": "SLA missed",
+   "severity": "high",
+   "when": {
+    "field": "sla_met",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "open",
+   "label": "Still open",
+   "severity": "low",
+   "when": {
+    "field": "completed",
+    "op": "eq",
+    "value": false
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "group_by": "issue_type",
+ "carry": [
+  "priority"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

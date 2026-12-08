@@ -1,0 +1,54 @@
+{
+ "entity": "person",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "inactive_still_using",
+   "label": "Inactive contact still uses a device",
+   "severity": "high",
+   "when": {
+    "field": "inactive_but_seen",
+    "op": "eq",
+    "value": true
+   }
+  },
+  {
+   "id": "no_itglue",
+   "label": "No IT Glue contact",
+   "severity": "low",
+   "when": {
+    "field": "in_itglue",
+    "op": "eq",
+    "value": false
+   }
+  },
+  {
+   "id": "licensed_inactive",
+   "label": "Licensed but inactive",
+   "severity": "high",
+   "when": {
+    "field": "licensed_inactive",
+    "op": "eq",
+    "value": true
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "company"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}

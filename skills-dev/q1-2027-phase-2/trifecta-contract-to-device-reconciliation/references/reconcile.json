@@ -1,0 +1,54 @@
+{
+ "entity": "client",
+ "key": "id",
+ "label": "name",
+ "flags": [
+  {
+   "id": "under_billed",
+   "label": "More devices than contracted",
+   "severity": "high",
+   "when": {
+    "field": "devices_over_contract",
+    "op": "gt",
+    "value": 0
+   }
+  },
+  {
+   "id": "no_contract",
+   "label": "Devices with no contract",
+   "severity": "high",
+   "when": {
+    "field": "contract_units",
+    "op": "missing"
+   }
+  },
+  {
+   "id": "over_billed",
+   "label": "Fewer devices than contracted",
+   "severity": "medium",
+   "when": {
+    "field": "devices_under_contract",
+    "op": "gt",
+    "value": 0
+   }
+  }
+ ],
+ "top": "$top",
+ "defaults": {
+  "top": 25
+ },
+ "carry": [
+  "devices",
+  "contract_units"
+ ],
+ "rank": [
+  {
+   "field": "flag_score",
+   "dir": "desc"
+  },
+  {
+   "field": "label",
+   "dir": "asc"
+  }
+ ]
+}
