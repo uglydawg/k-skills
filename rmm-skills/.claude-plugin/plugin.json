@@ -1,0 +1,9 @@
+{
+  "name": "drmm-skills-draft",
+  "displayName": "Datto RMM skills (draft)",
+  "version": "0.1.0",
+  "description": "Draft Datto RMM skills built on the Kaseya Datto RMM connector. drmm-run-component runs a component from the account's library on chosen devices, only after a preview and an explicit confirmation in chat (a write operation). Requires the Datto RMM connector (extension).",
+  "author": {
+    "name": "Closed Circuit Consultants"
+  }
+}
