@@ -3,9 +3,9 @@
 Invented values. Hostnames and sites are made up. Shows the shape, not live data.
 
 ```
-Disk Space Rescue and Forecast v0.1.0 · last updated 29 Oct 2026 · reads first, acts only after your yes · Datto RMM
+Disk Space Rescue and Forecast v0.2.0 · last updated 8 Dec 2026 · reads first, hands fixes to Run Quick Job · Datto RMM
 Developer note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
-Starting: reading disks and disk alerts for Northwind Legal. Expect a few minutes. Nothing runs on any device unless you approve it.
+Starting: reading disks and disk alerts for Northwind Legal. Expect a few minutes. Nothing runs from this Skill: each step waits for your yes in Run Quick Job.
 Tip: say "drmm-disk-space-rescue-and-forecast readme" for the full guide and all parameters.
 ```
 
@@ -30,25 +30,29 @@ Tip: say "drmm-disk-space-rescue-and-forecast readme" for the full guide and all
 ## Next steps
 | # | Step | Kind | Component | Needs |
 |---|---|---|---|---|
-| 1 | Find what fills C: on NWL-SRV02 | Diagnose | Get Largest Files and Folders — in your account | Your yes |
-| 2 | Free space on NWL-SRV02 | Fix | Disk Cleanup — in your account | Your yes, and the hostname typed |
+| 1 | Find what fills C: on NWL-SRV02 | Diagnose | Get Largest Files and Folders — in your account | Your yes in Run Quick Job |
+| 2 | Free space on NWL-SRV02 | Fix | Disk Cleanup — in your account | Your yes in Run Quick Job, and the hostname typed |
 
-**To start:** reply "rescue 1". I will show exactly what will run on NWL-SRV02 and wait for your yes.
+**To start:** reply "rescue 1". I will hand the first step to Run Quick Job, which shows exactly what will run on NWL-SRV02 and waits for your yes.
 
 ## Jobs run
 None.
 
 ---
-**Coverage:** Disk Space Rescue and Forecast v0.1.0 (alpha) · 9 of 9 devices read · open alerts 6 (cap 100), resolved 7 days · forecast not available (no predicted-date monitor on these devices) · 1 device offline, listed apart · defaults
+**Coverage:** Disk Space Rescue and Forecast v0.2.0 (alpha) · 9 of 9 devices read · open alerts 6 (cap 100), resolved 7 days · forecast not available (no predicted-date monitor on these devices) · 1 device offline, listed apart · defaults
 
-## After the user replies "rescue 1" (preview, shortened)
+## After the user replies "rescue 1" (run request)
 
-**Step 1 of 3: Find what fills C: on NWL-SRV02**
-- Component: Get Largest Files and Folders on Disk (DattoSize) `a1b2c3d4`
-- Device: NWL-SRV02 · Northwind Legal · online · logged on: nobody · server
-- Variables: drive `C`, depth `2`, UDF empty
-- What it does: lists the largest folders and files. Changes nothing on the device. Takes minutes on a large disk.
-- Disruption: none. Reversible: nothing to reverse. Appears in the device's activity log.
-- Preview: `req-7f3a`
+```
+Run request
+From: Disk Space Rescue and Forecast v0.2.0
+Device: NWL-SRV02 · UID 5e6f7a8b · site Northwind Legal
+Component: Get Largest Files and Folders on Disk (DattoSize) · UID a1b2c3d4
+Variables: drive = C, depth = 2, UDF = (empty)
+Finding: C: free space 3.1 % on NWL-SRV02
+Verify with: none: diagnose step
+Why this Component: lists the largest folders and files on C:; changes nothing on the device
+Read at: 29 Oct 2026 14:32 UTC
+```
 
-Run Find what fills C: on NWL-SRV02? (yes / no)
+Opening drmm-run-quick-job with this request. It reads NWL-SRV02 again, shows the preview and waits for your yes.

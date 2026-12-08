@@ -1,6 +1,6 @@
 # Patch Failure Recovery — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -8,7 +8,7 @@ Finds why patches fail on one device and fixes the cause one step at a time, onl
 
 1. **Read.** Failing and pending patches, patch alerts with their result codes, free space on the system volume, restart state.
 2. **Map.** A script maps them to one cause and puts the steps in order: restart, free disk space, scan and repair Windows system files, reset Windows Update.
-3. **Fix.** You say "run 1". The Skill previews the step and waits for your yes. Each step is its own preview.
+3. **Fix.** You say "run 1". The Skill hands the step to Run Quick Job, which previews it and waits for your yes. Each step is its own preview.
 4. **Check.** The result shows after the next patch cycle. Reply "check" then.
 
 Start from a site and it first lists the devices with patch install errors, servers first. You pick one.
@@ -43,7 +43,7 @@ Start from a site and it first lists the devices with patch install errors, serv
 
 ## Approving a step
 
-Each step shows what runs, on which device, with which settings, what it changes and who it disturbs. Windows Check is heavy and can run up to an hour. A restart loses unsaved work, so the preview says so in bold. For a server you type the hostname.
+Each step opens in Run Quick Job (`drmm-run-quick-job`), which shows what runs, on which device, with which settings, what it changes and who it disturbs. Windows Check is heavy and can run up to an hour. A restart loses unsaved work, so the preview says so in bold. For a server you type the hostname.
 
 ## Tell us what is wrong
 

@@ -5,7 +5,7 @@
 - **Q1 2027 Phase 1 (17)** in `q1-2027-phase-1/` and **Phase 2 (18)** in `q1-2027-phase-2/`, generated from `_tools/specs_q1_phase1.py` and `_tools/specs_q1_phase2.py` with `python3 _tools/skillgen.py specs_q1_phase1` (or `phase2`). Edit the spec and regenerate.
 - **One shared counting script**, `_shared/scripts/tally.py` (tested on sample rows), copied into each Q1 Skill's `scripts/`, with a rules file per Skill in `references/` (`rules.json`, or one file per entity). It counts a missing value as unknown, never as zero, and takes `--set name=value` with defaults from the rules file. All 39 rules files ran on generated sample rows; none against a live tenant.
 - **Tool status** in every Q1 draft: what it needs, whether that tool exists today, and what the Skill does until it does. No draft calls a tool the connector does not list.
-- **Fix Skills hand runs over.** The Q1 Fix Skills never call `create_job`: each fix is a run request for `drmm-run-quick-job` (`references/run-request.md`). Ticket writes go through `autotask-guarded-changes`. The Q4 Fix Skills Disk Space Rescue, Patch Failure Recovery and Reboot Debt Finder still run the path themselves; their Tasks move them over.
+- **Fix Skills hand runs over.** The Q1 Fix Skills never call `create_job`: each fix is a run request for `drmm-run-quick-job` (`references/run-request.md`). Ticket writes go through `autotask-guarded-changes`. The Q4 Fix Skills Disk Space Rescue, Patch Failure Recovery and Reboot Debt Finder do the same since v0.2.0 (8 Dec 2026).
 - **Jira:** `jira/` (build with `python3 _tools/build_jira.py` from the v2 drafts in Downloads): Initiative and three Epics v3, task cards per Epic, and `50-Skills-Tasks-v3.csv` (49 Tasks, Parent = Epic key).
 - **To check:** Password Hygiene Report (Q1B-IT-1) reads metadata only, but the 29 Oct roadmap rule said no password Skills; Client Environment Review overlaps the installed `itglue-organization-overview` and `itglue-environment-review`.
 
@@ -21,9 +21,9 @@ Kaseya Automation Content Team · drafted 29 Oct 2026 · none of these has run a
 | `q4-2026/drmm-morning-pulse` | Q4 2026 (Q4-DR-7) | read only; hands fixes to Troubleshooter | — | v0.3.0 from the installed v0.2.15, new layout 18 Nov |
 | `q4-2026/drmm-alert-noise-review` | Q4 2026 (Q4-DR-8) | read only; hands fixes to Troubleshooter | — | v0.2.0 from the installed v0.1.13, new layout 18 Nov |
 | `q4-2026/drmm-stale-and-ghost-devices` | Q4 2026 (Q4-DR-9) | read only; never removes records | — | v0.2.0 from the installed v0.1.13, new layout 18 Nov |
-| `q4-2026/drmm-disk-space-rescue-and-forecast` | Q4 2026 | Quick Job, one device | `disk_rank.py` | hand-written |
-| `q4-2026/drmm-reboot-debt-finder` | Q4 2026 | Quick Job, one device | `reboot_rank.py` | hand-written |
-| `q4-2026/drmm-patch-failure-recovery` | Q4 2026 | Quick Job, one device | `patch_cause.py` | hand-written |
+| `q4-2026/drmm-disk-space-rescue-and-forecast` | Q4 2026 | reads; hands every fix to Run Quick Job | `disk_rank.py` | hand-written |
+| `q4-2026/drmm-reboot-debt-finder` | Q4 2026 | reads; hands every restart to Run Quick Job | `reboot_rank.py` | hand-written |
+| `q4-2026/drmm-patch-failure-recovery` | Q4 2026 | reads; hands every fix to Run Quick Job | `patch_cause.py` | hand-written |
 | `q4-2026/itglue-documentation-coverage-league` | Q4 2026 | read only | `doc_league.py` | generated |
 | `q4-2026/itglue-configuration-hygiene` | Q4 2026 | read only | `config_hygiene.py` | generated |
 | `q4-2026/trifecta-close-out-sweep` | Q4 2026 | gated API batch (resolve alert, ticket note) | `close_out.py` | generated |

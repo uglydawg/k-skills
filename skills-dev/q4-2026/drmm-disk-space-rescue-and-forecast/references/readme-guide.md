@@ -1,6 +1,6 @@
 # Disk Space Rescue and Forecast — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -8,7 +8,7 @@ Finds the disks that are full or filling, shows what is eating them and, only af
 
 1. **Read.** Disk free space for every fixed volume in your scope, plus when disk alerts fired.
 2. **Rank.** A script ranks the volumes. Servers come first. Offline devices are listed apart as "last reported".
-3. **Rescue.** You pick one row. The Skill previews Get Largest Files and Folders, then Disk Cleanup, each as its own step with its own yes. It checks the free space afterwards.
+3. **Rescue.** You pick one row. The Skill hands Get Largest Files and Folders, then Disk Cleanup, to Run Quick Job, each as its own step with its own yes. It checks the free space afterwards.
 
 ## What it never does
 
@@ -47,7 +47,7 @@ The audit can take up to 24 hours to show the freed space. Run audit on the devi
 
 ## Approving a step
 
-Each step shows a preview: what runs, on which device, with which settings, what it changes and who it disturbs. Reply yes or press the Run button, only when the preview names the right step and device. For a server step that disturbs users you type the hostname.
+Each step opens in Run Quick Job (`drmm-run-quick-job`), which shows a preview: what runs, on which device, with which settings, what it changes and who it disturbs. Reply yes or press the Run button, only when the preview names the right step and device. For a server step that disturbs users you type the hostname.
 
 ## Tell us what is wrong
 

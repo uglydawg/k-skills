@@ -1,6 +1,6 @@
 # Reboot Debt Finder — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -8,7 +8,7 @@ Finds the devices that still need a restart to finish patching, ranks them, and 
 
 1. **Read.** Devices with a restart pending in your scope, with their patch status and whether they have gone 30+ days without a restart.
 2. **Rank.** A script orders them: servers behind on patching or long-running first, then other servers, then workstations. Offline devices are listed apart as "last reported".
-3. **Restart.** You pick one row. For a workstation with someone logged on the Skill offers a notification with a Restart button first. Otherwise it previews Reboot if Required. Each is its own step with its own yes. For a server you type the hostname.
+3. **Restart.** You pick one row. For a workstation with someone logged on the Skill offers a notification with a Restart button first. Otherwise it hands Reboot if Required to Run Quick Job. Each is its own step with its own yes there. For a server you type the hostname.
 
 ## What it never does
 
@@ -40,7 +40,7 @@ The connector shows that a restart is pending. It does not show since when, or t
 
 ## Approving a step
 
-Each step shows a preview: what runs, on which device, what it changes and who it disturbs. A restart loses unsaved work, so the preview says so in bold and names the logged-on user. Reply yes or press Run, only when the preview names the right step and device. For a server you type the hostname.
+Each step opens in Run Quick Job (`drmm-run-quick-job`), which shows a preview: what runs, on which device, what it changes and who it disturbs. A restart loses unsaved work, so the preview says so in bold and names the logged-on user. Reply yes or press Run, only when the preview names the right step and device. For a server you type the hostname.
 
 ## Tell us what is wrong
 

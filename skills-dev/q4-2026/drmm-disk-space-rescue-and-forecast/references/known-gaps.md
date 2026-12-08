@@ -1,6 +1,6 @@
 # Disk Space Rescue and Forecast — known gaps
 
-Version 0.1.0
+Version 0.2.0
 
 - **Not yet run against a live tenant.** Everything here comes from the Device Quick Look and Device Troubleshooter rules and the scope document. First live run is the acceptance test.
 - **The forecast is thin.** Disk alerts carry no level, so the audit is normally one data point. A days-to-full figure needs either levels in alert `diagnostics` or the account's predicted-disk-full monitor. Without them the Skill ranks on free space and alert history. Decided 29 Oct 2026: the report goes ahead without a forecast (best effort). The monitor is mentioned as the way to get one, never required.
@@ -9,10 +9,8 @@ Version 0.1.0
 - **The account's filters decide how well the account scope narrows.** Without a low-disk filter the Skill has to read audits one by one.
 - **Components differ per account.** Older Disk Cleanup and DattoSize versions have other variable names (seen live: `TEMPS`, `PREFETCH`, `SoftwareDistribution`; `Drive`, `Threshold`). The Skill uses the account's own definition and says when it differs from the ComStore one. A missing Component means a suggestion in words only.
 - **Old Components can succeed without a result.** The Skill reads stderr and reports "ran, no result".
-- **Long scans.** Folder-size scans on a full server take minutes. In a chat with no timer, the user replies "check".
-- **Tool names differ by connector version.** v0.4.0 has `create_job` with a preview mode. Some servers expose `create_quick_job` without one: the Skill then builds the preview itself and still waits for the yes.
-- **Approval goes through the chat.** See the Quick Job path. Server-team ask: elicitation on `create_job`.
-- **Audit of who approved.** The activity log shows the job, not the person who said yes.
+- **Long scans.** Folder-size scans on a full server take minutes. Run Quick Job handles the wait; in a chat with no timer, the user replies "check" there.
+- **Runs go through Run Quick Job.** This Skill writes run requests and never runs a job itself. The preview, the approval in chat, tool names per connector version and the job record are Run Quick Job's (see its known gaps). If the host cannot open another Skill, the user pastes the request into Run Quick Job.
 - **Windows only** for the two Components. Macs and Linux get the ranking and suggestions.
 - **One device per run.** By design for now.
 - **Disk Cleanup is not reversible.** Deleted files do not come back. Recycle Bin stays off unless the user asks.
