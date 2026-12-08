@@ -2,9 +2,9 @@
 set -euo pipefail
 export PATH="$HOME/.local/bin:$HOME/.volta/bin:$PATH"
 unset NVIDIA_API_KEY OPENAI_API_KEY ANTHROPIC_API_KEY SKILL_EVAL_LLM_API_KEY SKILL_EVAL_EMBEDDING_API_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY 2>/dev/null || true
-source /home/ubuntu/kaseya/skill-eval/.venv/bin/activate
+source /home/ubuntu/dev/kaseya/skill-eval/.venv/bin/activate
 
-ROOT="$HOME/kaseya/skill-eval"
+ROOT="$HOME/dev/kaseya/skill-eval"
 COLL="$ROOT/inputs/collection"
 RUNS="$ROOT/runs/2026-11-30"
 mkdir -p "$RUNS/harness" "$RUNS/logs"

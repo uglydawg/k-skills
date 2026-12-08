@@ -5,9 +5,9 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RUNS = Path("/home/ubuntu/kaseya/skill-eval/runs/2026-11-30")
+RUNS = Path("/home/ubuntu/dev/kaseya/skill-eval/runs/2026-11-30")
 OUT = RUNS / "analysis"
-COLL = Path("/home/ubuntu/kaseya/skill-eval/inputs/collection")
+COLL = Path("/home/ubuntu/dev/kaseya/skill-eval/inputs/collection")
 TIER1 = json.loads((OUT / "tier1-skills.json").read_text(encoding="utf-8"))
 STATUS = json.loads((OUT / "status-lists.json").read_text(encoding="utf-8"))
 SCHEMA_HIGH = json.loads((OUT / "schema-high.json").read_text(encoding="utf-8"))

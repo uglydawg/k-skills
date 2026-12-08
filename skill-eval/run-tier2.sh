@@ -10,9 +10,9 @@ export SKILL_EVAL_EMBEDDING_BASE_URL=http://127.0.0.1:11434/v1
 export SKILL_EVAL_EMBEDDING_MODEL=nomic-embed-text
 export SKILL_EVAL_EMBEDDING_API_KEY=local-no-key
 
-source /home/ubuntu/kaseya/skill-eval/.venv/bin/activate
+source /home/ubuntu/dev/kaseya/skill-eval/.venv/bin/activate
 
-ROOT="$HOME/kaseya/skill-eval"
+ROOT="$HOME/dev/kaseya/skill-eval"
 COLL="$ROOT/inputs/collection"
 RUNS="$ROOT/runs/2026-11-30"
 mkdir -p "$RUNS/tier2" "$RUNS/logs"

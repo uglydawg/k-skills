@@ -7,10 +7,10 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RUNS = Path("/home/ubuntu/kaseya/skill-eval/runs/2026-11-30")
+RUNS = Path("/home/ubuntu/dev/kaseya/skill-eval/runs/2026-11-30")
 TIER1 = RUNS / "tier1"
 OUT = RUNS / "analysis"
-COLL = Path("/home/ubuntu/kaseya/skill-eval/inputs/collection")
+COLL = Path("/home/ubuntu/dev/kaseya/skill-eval/inputs/collection")
 OUT.mkdir(parents=True, exist_ok=True)
 
 

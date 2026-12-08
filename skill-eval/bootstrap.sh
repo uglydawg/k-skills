@@ -7,9 +7,9 @@ unset NVIDIA_API_KEY OPENAI_API_KEY ANTHROPIC_API_KEY 2>/dev/null || true
 unset SKILL_EVAL_LLM_API_KEY SKILL_EVAL_EMBEDDING_API_KEY 2>/dev/null || true
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY 2>/dev/null || true
 
-ROOT="$HOME/kaseya/skill-eval"
-SRC_DEV="$HOME/kaseya/skills-dev"
-SRC_MCP="$HOME/kaseya/mcp-servers"
+ROOT="$HOME/dev/kaseya/skill-eval"
+SRC_DEV="$HOME/dev/kaseya/skills-dev"
+SRC_MCP="$HOME/dev/kaseya/mcp-servers"
 RUNS="$ROOT/runs/2026-11-30"
 INPUTS="$ROOT/inputs"
 COLL="$INPUTS/collection"

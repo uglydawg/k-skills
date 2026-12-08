@@ -3,8 +3,8 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RUNS = Path("/home/ubuntu/kaseya/skill-eval/runs/2026-11-30/harness")
-OUT = Path("/home/ubuntu/kaseya/skill-eval/runs/2026-11-30/analysis")
+RUNS = Path("/home/ubuntu/dev/kaseya/skill-eval/runs/2026-11-30/harness")
+OUT = Path("/home/ubuntu/dev/kaseya/skill-eval/runs/2026-11-30/analysis")
 
 def load(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))

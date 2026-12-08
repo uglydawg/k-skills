@@ -3,9 +3,9 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:$HOME/.volta/bin:$PATH"
 unset NVIDIA_API_KEY OPENAI_API_KEY ANTHROPIC_API_KEY SKILL_EVAL_LLM_API_KEY SKILL_EVAL_EMBEDDING_API_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY 2>/dev/null || true
 
-source /home/ubuntu/kaseya/skill-eval/.venv/bin/activate
+source /home/ubuntu/dev/kaseya/skill-eval/.venv/bin/activate
 
-ROOT="$HOME/kaseya/skill-eval"
+ROOT="$HOME/dev/kaseya/skill-eval"
 COLL="$ROOT/inputs/collection"
 RUNS="$ROOT/runs/2026-11-30"
 mkdir -p "$RUNS/tier1" "$RUNS/harness" "$RUNS/logs"
@@ -13,7 +13,7 @@ mkdir -p "$RUNS/tier1" "$RUNS/harness" "$RUNS/logs"
 # Snapshot source trees so we can prove we did not write into them
 {
   echo "=== source snapshot before tier1 $(date -Is) ==="
-  find "$HOME/kaseya/skills-dev" "$HOME/kaseya/mcp-servers" -printf '%p %T@\n' 2>/dev/null | sort > "$RUNS/logs/source-mtimes-before-tier1.txt"
+  find "$HOME/dev/kaseya/skills-dev" "$HOME/dev/kaseya/mcp-servers" -printf '%p %T@\n' 2>/dev/null | sort > "$RUNS/logs/source-mtimes-before-tier1.txt"
   echo "skills-dev files: $(wc -l < "$RUNS/logs/source-mtimes-before-tier1.txt")"
 } > "$RUNS/logs/tier1-preflight.log" 2>&1
 
