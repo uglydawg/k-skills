@@ -1,9 +1,9 @@
 # Tasks for RMM-31351: one per Skill (17)
 
-Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks-v3.csv`.
+Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks.csv`.
 
 #### Q1A-AT-1 Customer Reply Drafting
-**Epic:** RMM-31351 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-1/autotask-customer-reply-drafting` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `autotask/autotask-customer-reply-drafting` · **Draft:** v0.1.0 alpha
 
 **What it does.** Drafts customer replies for Autotask tickets that are waiting on the MSP, from the ticket, its notes and the contact.
 
@@ -28,7 +28,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-AT-2 Resolution Note Writer
-**Epic:** RMM-31351 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/autotask-resolution-note-writer` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `autotask/autotask-resolution-note-writer` · **Draft:** v0.1.0 alpha
 
 **What it does.** Writes resolution notes for Autotask tickets that are done or ready to close, from the notes, time entries and the ticket history.
 
@@ -53,7 +53,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-IT-1 Runbook Finder
-**Epic:** RMM-31351 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/itglue-runbook-finder` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `itglue/itglue-runbook-finder` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds the IT Glue runbooks, documents and flexible assets that match a technician's task for one organisation, ranked by match and freshness.
 
@@ -77,7 +77,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-1 Encryption Coverage
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-1/drmm-encryption-coverage` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `drmm/drmm-encryption-coverage` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reports disk encryption coverage across Datto RMM devices, laptops and servers first.
 
@@ -101,7 +101,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-2 Local Admin Audit
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-local-admin-audit` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-local-admin-audit` · **Draft:** v0.1.0 alpha
 
 **What it does.** Audits local administrator accounts on Datto RMM devices against an allowed list.
 
@@ -125,7 +125,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-3 Office Update Channel Check
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-office-update-channel-check` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-office-update-channel-check` · **Draft:** v0.1.0 alpha
 
 **What it does.** Checks the Microsoft 365 Apps update channel and build on Datto RMM devices against the MSP's chosen channel and a minimum build.
 
@@ -149,7 +149,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-4 Alert Storm Triage
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-alert-storm-triage` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-alert-storm-triage` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds alert storms: devices and sites with a burst of alerts in a short window, grouped by monitor, with the driver named.
 
@@ -173,7 +173,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-5 Device Job History Review
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-device-job-history-review` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-device-job-history-review` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reviews the jobs and Components run on one Datto RMM device: what ran, when, who started it, and which failed or returned nothing.
 
@@ -197,7 +197,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-6 Smart Filter Builder
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-smart-filter-builder` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-smart-filter-builder` · **Draft:** v0.1.0 alpha
 
 **What it does.** Turns a plain-language description into Datto RMM device filter criteria, shows the criteria and the devices that match, and prepares the filter to save.
 
@@ -221,7 +221,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-7 Runaway Process Recovery
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-runaway-process-recovery` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `drmm/drmm-runaway-process-recovery` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds Datto RMM devices with a runaway process (sustained CPU or memory alerts, process monitors) and prepares a fix per device.
 
@@ -244,7 +244,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-DR-8 Security Agent Recovery
-**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/drmm-security-agent-recovery` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Datto RMM · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `drmm/drmm-security-agent-recovery` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds Datto RMM devices whose antivirus or EDR agent is not running, out of date or missing, and prepares a repair per device.
 
@@ -267,7 +267,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-1 Alert-to-Resolution
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Fix · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-1/trifecta-alert-to-resolution` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Fix · **Name status:** Confirmed · **Skill folder:** `trifecta/trifecta-alert-to-resolution` · **Draft:** v0.1.0 alpha
 
 **What it does.** Takes one Datto RMM alert to resolution: diagnoses the device, hands the fix to Run Quick Job, records the outcome on the linked Autotask ticket and links the IT Glue configuration.
 
@@ -295,7 +295,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-2 Ticket-to-Device Resolver
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/trifecta-ticket-to-device-resolver` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-ticket-to-device-resolver` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds the Datto RMM device behind an Autotask ticket from the configuration item, hostnames in the text, the contact's devices and the company.
 
@@ -320,7 +320,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-3 Alert Enrichment for Tickets
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/trifecta-alert-enrichment-for-tickets` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-alert-enrichment-for-tickets` · **Draft:** v0.1.0 alpha
 
 **What it does.** Enriches Autotask tickets created from Datto RMM alerts with the device's state now, its recent alerts and its IT Glue configuration, as a draft internal note.
 
@@ -346,7 +346,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-4 Repeat Alert to Problem Ticket
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/trifecta-repeat-alert-to-problem-ticket` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-repeat-alert-to-problem-ticket` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds alerts that repeat across a device or a client and drafts one Autotask problem ticket for each repeating pattern, linking the incident tickets.
 
@@ -374,7 +374,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-5 Undocumented Device Finder
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/trifecta-undocumented-device-finder` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-undocumented-device-finder` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds Datto RMM devices with no matching IT Glue configuration, or whose configuration is out of date, per client.
 
@@ -399,7 +399,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1A-TF-6 Ticket Handover Summary
-**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-1/trifecta-ticket-handover-summary` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31351 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-ticket-handover-summary` · **Draft:** v0.1.0 alpha
 
 **What it does.** Writes a handover summary for one ticket or a set of tickets: where it stands, what was tried, the device's state now, the relevant documentation and the next step.
 

@@ -4,11 +4,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-Q4 = Path(__file__).resolve().parent.parent / "q4-2026"
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def run(skill, script, payload):
-    p = subprocess.run([sys.executable, str(Q4 / skill / "scripts" / script)],
+    p = subprocess.run([sys.executable, str(ROOT / skill.split("-")[0] / skill / "scripts" / script)],
                        input=json.dumps(payload), capture_output=True, text=True)
     if p.returncode:
         raise AssertionError("%s exited %d: %s" % (script, p.returncode, p.stderr.strip()))

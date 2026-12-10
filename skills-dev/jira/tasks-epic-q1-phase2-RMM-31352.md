@@ -1,9 +1,9 @@
 # Tasks for RMM-31352: one per Skill (18)
 
-Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks-v3.csv`.
+Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks.csv`.
 
 #### Q1B-AT-1 Billing Checks
-**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-2/autotask-billing-checks` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `autotask/autotask-billing-checks` · **Draft:** v0.1.0 alpha
 
 **What it does.** Checks Autotask time entries, charges and expenses before invoicing for entries that will bill wrongly or not at all.
 
@@ -27,7 +27,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-AT-2 SLA Forensics
-**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-2/autotask-sla-forensics` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `autotask/autotask-sla-forensics` · **Draft:** v0.1.0 alpha
 
 **What it does.** Explains SLA misses on Autotask tickets: which target was missed, by how much, and what the ticket history shows happened.
 
@@ -51,7 +51,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-AT-3 Contract Usage and Renewal Watch
-**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/autotask-contract-usage-and-renewal-watch` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `autotask/autotask-contract-usage-and-renewal-watch` · **Draft:** v0.1.0 alpha
 
 **What it does.** Watches Autotask contracts for block hours running out, overages and renewals coming up.
 
@@ -75,7 +75,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-AT-4 Project Margin Check
-**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/autotask-project-margin-check` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Autotask · **Type:** Find · **Name status:** Proposed · **Skill folder:** `autotask/autotask-project-margin-check` · **Draft:** v0.1.0 alpha
 
 **What it does.** Checks Autotask projects for hours over estimate, expenses over budget, overdue tasks and margin below the MSP's floor.
 
@@ -99,7 +99,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-IT-1 Password Hygiene Report
-**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/itglue-password-hygiene-report` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `itglue/itglue-password-hygiene-report` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reports password hygiene in IT Glue from metadata only: age since the last update, missing rotation, no linked resource; it never opens a password.
 
@@ -123,7 +123,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-IT-2 Client Environment Review
-**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/itglue-client-environment-review` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `itglue/itglue-client-environment-review` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reviews one client's environment in IT Glue: configurations by type, warranty, staleness, contacts and documents, with the gaps ranked.
 
@@ -145,7 +145,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-IT-3 Site Visit Pack
-**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/itglue-site-visit-pack` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `itglue/itglue-site-visit-pack` · **Draft:** v0.1.0 alpha
 
 **What it does.** Builds a site visit pack for one client location from IT Glue: the equipment there, contacts, location details and the documents to bring.
 
@@ -167,7 +167,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-IT-4 Stale Document Review
-**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/itglue-stale-document-review` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** IT Glue · **Type:** Find · **Name status:** Proposed · **Skill folder:** `itglue/itglue-stale-document-review` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds IT Glue documents that are out of date, ranked by age and by whether they describe something that has changed.
 
@@ -191,7 +191,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-DR-1 Network Discovery and Unmanaged Device Finder
-**Epic:** RMM-31352 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/drmm-network-discovery-and-unmanaged-device-finder` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Datto RMM · **Type:** Find · **Name status:** Proposed · **Skill folder:** `drmm/drmm-network-discovery-and-unmanaged-device-finder` · **Draft:** v0.1.0 alpha
 
 **What it does.** Finds devices that network discovery or Active Directory sees but Datto RMM does not manage, per site.
 
@@ -215,7 +215,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-1 QBR Pack Builder
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-2/trifecta-qbr-pack-builder` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Confirmed · **Skill folder:** `trifecta/trifecta-qbr-pack-builder` · **Draft:** v0.1.0 alpha
 
 **What it does.** Builds a quarterly business review pack for one client from Datto RMM device health, Autotask tickets and SLA, and IT Glue documentation.
 
@@ -240,7 +240,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-2 User Leaver Runbook
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Fix · **Name status:** Confirmed · **Skill folder:** `q1-2027-phase-2/trifecta-user-leaver-runbook` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Fix · **Name status:** Confirmed · **Skill folder:** `trifecta/trifecta-user-leaver-runbook` · **Draft:** v0.1.0 alpha
 
 **What it does.** Runs the leaver checklist for one user across Datto RMM, Autotask and IT Glue, and Microsoft 365 when connected: what the user has, what to remove, and the device steps.
 
@@ -268,7 +268,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-3 User Joiner Runbook
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-user-joiner-runbook` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Fix · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-user-joiner-runbook` · **Draft:** v0.1.0 alpha
 
 **What it does.** Prepares the joiner checklist for one new user across the products: a device to assign, device preparation steps, records to create and the Microsoft 365 steps.
 
@@ -296,7 +296,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-4 Scheduled Morning Briefing
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-scheduled-morning-briefing` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-scheduled-morning-briefing` · **Draft:** v0.1.0 alpha
 
 **What it does.** Builds a morning briefing across all clients from Datto RMM alerts, Autotask tickets and IT Glue: what broke overnight, what is about to breach, and what to start with.
 
@@ -321,7 +321,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-5 Weekly Client Health Report
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-weekly-client-health-report` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-weekly-client-health-report` · **Draft:** v0.1.0 alpha
 
 **What it does.** Scores each client's week across Datto RMM device health, Autotask service and IT Glue documentation, with the reasons for each score.
 
@@ -346,7 +346,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-6 Cyber Insurance Questionnaire Pack
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-cyber-insurance-questionnaire-pack` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-cyber-insurance-questionnaire-pack` · **Draft:** v0.1.0 alpha
 
 **What it does.** Prepares evidence for one client's cyber insurance questionnaire from Datto RMM, Autotask and IT Glue: antivirus and EDR, patching, encryption, admin rights, backups and documented plans, each with its source.
 
@@ -373,7 +373,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-7 RMM, Directory and Documentation Reconciliation
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-rmm-directory-and-documentation-reconciliation` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-rmm-directory-and-documentation-reconciliation` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reconciles one client's devices across Datto RMM, Active Directory and IT Glue, and lists what each one is missing.
 
@@ -398,7 +398,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-8 Entra Account and License Review
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-entra-account-and-license-review` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-entra-account-and-license-review` · **Draft:** v0.1.0 alpha
 
 **What it does.** Reviews one client's Entra ID accounts and Microsoft 365 licences against the people in Autotask and IT Glue and the users seen on Datto RMM devices.
 
@@ -423,7 +423,7 @@ Version 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `5
 - Given the usage meter on the MCP server, when the Skill runs, then the run is recorded with the Skill ID and success or failure
 
 #### Q1B-TF-9 Contract-to-Device Reconciliation
-**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `q1-2027-phase-2/trifecta-contract-to-device-reconciliation` · **Draft:** v0.1.0 alpha
+**Epic:** RMM-31352 · **Product:** Trifecta · **Type:** Find · **Name status:** Proposed · **Skill folder:** `trifecta/trifecta-contract-to-device-reconciliation` · **Draft:** v0.1.0 alpha
 
 **What it does.** Compares the devices each client is billed for in Autotask contracts with the devices Datto RMM manages, per client.
 

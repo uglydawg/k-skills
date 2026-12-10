@@ -1,0 +1,26 @@
+{
+  "owner": "Kaseya Automation Content Team (to be confirmed)",
+  "updated": "2026-12-09",
+  "note": "Matches are on the software name, case-insensitive: `match` is a substring, `match_exact` is the whole name. Entries with `builtin: true` ship with Windows and are counted apart: on the 9 Dec 2026 test tenant every Windows 11 device listed `Copilot` with the Microsoft Edge version, so a bare `Copilot` is the built-in app, not a deliberate install. Add entries here; the Skill never edits this file.",
+  "tools": [
+    {"tool": "Microsoft Copilot (Windows built-in)", "category": "assistant", "builtin": true, "match_exact": ["copilot", "microsoft copilot"]},
+    {"tool": "ChatGPT desktop", "category": "assistant", "match": ["chatgpt"]},
+    {"tool": "Claude desktop", "category": "assistant", "match_exact": ["claude"], "match": ["claude desktop", "claude (anthropic", "anthropic claude"]},
+    {"tool": "Google Gemini", "category": "assistant", "match": ["gemini desktop", "google gemini"]},
+    {"tool": "Perplexity", "category": "assistant", "match": ["perplexity"]},
+    {"tool": "DeepSeek", "category": "assistant", "match": ["deepseek"]},
+    {"tool": "Grammarly", "category": "writing_assistant", "match": ["grammarly"]},
+    {"tool": "Wispr Flow", "category": "dictation_assistant", "match": ["wispr flow"]},
+    {"tool": "Ollama", "category": "local_model_runner", "match": ["ollama"]},
+    {"tool": "LM Studio", "category": "local_model_runner", "match": ["lm studio", "lmstudio"]},
+    {"tool": "GPT4All", "category": "local_model_runner", "match": ["gpt4all"]},
+    {"tool": "Jan", "category": "local_model_runner", "match": ["jan - ", "jan.ai"]},
+    {"tool": "Stable Diffusion", "category": "local_model_runner", "match": ["stable diffusion"]},
+    {"tool": "GitHub Copilot", "category": "coding_assistant", "match": ["github copilot"]},
+    {"tool": "Cursor", "category": "coding_assistant", "match": ["cursor (", "cursor ai", "cursor - the ai"]},
+    {"tool": "Windsurf", "category": "coding_assistant", "match": ["windsurf"]},
+    {"tool": "Otter.ai", "category": "meeting_assistant", "match": ["otter.ai", "otter ai"]},
+    {"tool": "Fireflies", "category": "meeting_assistant", "match": ["fireflies"]},
+    {"tool": "Krisp", "category": "meeting_assistant", "match": ["krisp"]}
+  ]
+}

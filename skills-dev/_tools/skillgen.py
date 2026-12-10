@@ -2,8 +2,8 @@
 """Generate the shared parts of a Kaseya Automation Content Team Skill folder from a spec.
 
 Usage: python3 skillgen.py spec_module_name   (spec module in the same folder defines SPEC)
-Writes ../<quarter>/<name>/SKILL.md and references/{readme-guide,known-gaps,example-output}.md
-(quarter is the spec's "quarter" key: q4-2026 by default, q1-2027, q2-2027),
+Writes ../<product>/<name>/SKILL.md and references/{readme-guide,known-gaps,example-output}.md
+(product is the name prefix: drmm, autotask, itglue or trifecta; the spec's "quarter" key is the release only),
 and copies ../_shared/quick-job-path.md into references/ when the Skill acts.
 Scripts are written by hand in ../<name>/scripts/.
 """
@@ -240,14 +240,14 @@ def example_md(s):
 
 def write(s):
     here = os.path.dirname(os.path.abspath(__file__))
-    base = os.path.join(here, "..", s.get("quarter", "q4-2026"), s["name"])
+    base = os.path.join(here, "..", s["name"].split("-")[0], s["name"])
     os.makedirs(os.path.join(base, "references"), exist_ok=True)
     open(os.path.join(base, "SKILL.md"), "w").write(skill_md(s))
     open(os.path.join(base, "references", "readme-guide.md"), "w").write(readme_md(s))
     open(os.path.join(base, "references", "known-gaps.md"), "w").write(gaps_md(s))
     open(os.path.join(base, "references", "example-output.md"), "w").write(example_md(s))
     if s.get("handoff_runs"):
-        shutil.copy(os.path.join(here, "..", "q4-2026", "drmm-run-quick-job", "references", "run-request.md"), os.path.join(base, "references", "run-request.md"))
+        shutil.copy(os.path.join(here, "..", "drmm", "drmm-run-quick-job", "references", "run-request.md"), os.path.join(base, "references", "run-request.md"))
     elif s["acts"] and not s.get("no_path") and not s.get("ticket_writes"):
         shutil.copy(os.path.join(here, "..", "_shared", "quick-job-path.md"), os.path.join(base, "references", "quick-job-path.md"))
     if s.get("rules_json"):

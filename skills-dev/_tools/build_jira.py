@@ -2,7 +2,7 @@
 """Build the Jira v3 package for the 50 Skills Initiative (23 Nov 2026).
 
 Reads the v2 Jira drafts in ~/Downloads and the Skill folders in skills-dev, writes skills-dev/jira/:
-  01-initiative-RMM-31254-v3.md, 02..04 Epics v3, tasks-<epic>.md, 50-Skills-Tasks-v3.csv, CHANGES-v3.md
+  01-initiative-RMM-31254.md, 02..04 Epics v3, tasks-<epic>.md, 50-Skills-Tasks.csv, CHANGES.md
 Run: python3 _tools/build_jira.py
 """
 import csv, os, re, sys
@@ -26,6 +26,7 @@ Q4 = [("Q4-AT-1", "Ticket Triage and Routing", "autotask-ticket-triage-and-routi
       ("Q4-DR-3", "Reboot Debt Finder", "drmm-reboot-debt-finder", "Datto RMM", "Fix"),
       ("Q4-DR-4", "Run Quick Job", "drmm-run-quick-job", "Datto RMM", "Fix"),
       ("Q4-DR-5", "Device Troubleshooter", "drmm-device-troubleshooter", "Datto RMM", "Fix"),
+      ("Q4-DR-6", "Account Change and Activity Audit", "drmm-account-change-and-activity-audit", "Datto RMM", "Find"),
       ("Q4-DR-7", "Morning Operations Pulse", "drmm-morning-pulse", "Datto RMM", "Find"),
       ("Q4-DR-8", "Alert Noise Review", "drmm-alert-noise-review", "Datto RMM", "Find"),
       ("Q4-DR-9", "Stale and Ghost Device Finder", "drmm-stale-and-ghost-devices", "Datto RMM", "Find"),
@@ -58,13 +59,13 @@ def frontmatter(folder):
 def collect():
     items = []
     for sid, title, name, product, typ in Q4:
-        folder = os.path.join(ROOT, "q4-2026", name)
+        folder = os.path.join(ROOT, name.split("-")[0], name)
         ver, first, scripts = frontmatter(folder)
         items.append(dict(id=sid, title=title, name=name, product=product, type=typ, epic="Q4", version=ver, what=first, scripts=scripts,
                           tool_status=[], kind="run" if typ == "Fix" else "find", extra=Q4_EXTRA.get(sid)))
     for mod, ep in ((specs_q1_phase1, "Q1A"), (specs_q1_phase2, "Q1B")):
         for s in mod.SPECS:
-            folder = os.path.join(ROOT, s["quarter"], s["name"])
+            folder = os.path.join(ROOT, s["name"].split("-")[0], s["name"])
             ver, first, scripts = frontmatter(folder)
             kind = "run" if s.get("handoff_runs") else "ticket" if s.get("ticket_writes") else "find"
             items.append(dict(id=s["id"], title=s["title"], name=s["name"], product=s["product"], type="Fix" if kind == "run" else "Find", epic=ep,
@@ -94,7 +95,7 @@ def criteria(it):
 
 
 def task_md(it):
-    folder = "%s/%s" % (EPIC[it["epic"]][1], it["name"])
+    folder = "%s/%s" % (it["name"].split("-")[0], it["name"])
     lines = ["#### %s %s" % (it["id"], it["title"]),
              "**Epic:** %s · **Product:** %s · **Type:** %s · **Name status:** %s · **Skill folder:** `%s` · **Draft:** v%s alpha" % (
                  EPIC[it["epic"]][0], it["product"], it["type"], "Confirmed" if it["id"] in CONFIRMED else "Proposed", folder, it["version"]), "",
@@ -147,10 +148,10 @@ Every Skill is a folder in the Skills repository (`skills-dev/`):
 def edit_epic(t, ep, items):
     sub = [i for i in items if i["epic"] == ep]
     table = ("\n### Skill drafts and Tasks (version 3, 23 Nov 2026)\n\n"
-             "Each Skill below is drafted in the Skills repository and has one Task in this Epic (`50-Skills-Tasks-v3.csv`).\n\n"
+             "Each Skill below is drafted in the Skills repository and has one Task in this Epic (`50-Skills-Tasks.csv`).\n\n"
              "| ID | Skill | Folder | Draft | Kind | Requested tools |\n| --- | --- | --- | --- | --- | --- |\n")
     for i in sub:
-        table += "| %s | %s | `%s/%s` | v%s | %s | %s |\n" % (i["id"], i["title"], EPIC[ep][1], i["name"], i["version"],
+        table += "| %s | %s | `%s/%s` | v%s | %s | %s |\n" % (i["id"], i["title"], i["name"].split("-")[0], i["name"], i["version"],
                                                        {"run": "Fix, through Run Quick Job" if i["id"] != "Q4-DR-4" else "Fix, the one place that runs", "ticket": "Find, drafts a ticket write", "find": "Find"}[i["kind"]],
                                                        "; ".join(a for a, _, _ in i["tool_status"]) or "none")
     t = t.replace("\n### Scope", table + "\n### Scope", 1)
@@ -165,14 +166,14 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     items = collect()
     src = {"init": "jira-1-initiative-RMM-31254-v2.md", "Q4": "jira-2-epic-q4-RMM-31255-v2.md", "Q1A": "jira-3-epic-q1-phase1-RMM-31351-v2.md", "Q1B": "jira-4-epic-q1-phase2-RMM-31352-v2.md"}
-    open(os.path.join(OUT, "01-initiative-RMM-31254-v3.md"), "w").write(edit_initiative(open(os.path.join(DL, src["init"])).read(), items))
+    open(os.path.join(OUT, "01-initiative-RMM-31254.md"), "w").write(edit_initiative(open(os.path.join(DL, src["init"])).read(), items))
     for ep in ("Q4", "Q1A", "Q1B"):
-        open(os.path.join(OUT, EPIC[ep][2] + "-v3.md"), "w").write(edit_epic(open(os.path.join(DL, src[ep])).read(), ep, items))
+        open(os.path.join(OUT, EPIC[ep][2] + ".md"), "w").write(edit_epic(open(os.path.join(DL, src[ep])).read(), ep, items))
         sub = [i for i in items if i["epic"] == ep]
         open(os.path.join(OUT, "tasks-%s.md" % EPIC[ep][2][3:]), "w").write(
-            "# Tasks for %s: one per Skill (%d)\n\nVersion 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks-v3.csv`.\n\n" % (EPIC[ep][0], len(sub))
+            "# Tasks for %s: one per Skill (%d)\n\nVersion 3, 23 Nov 2026. Paste each card into a Task under the Epic, or import `50-Skills-Tasks.csv`.\n\n" % (EPIC[ep][0], len(sub))
             + "\n".join(task_md(i) for i in sub))
-    with open(os.path.join(OUT, "50-Skills-Tasks-v3.csv"), "w", newline="") as f:
+    with open(os.path.join(OUT, "50-Skills-Tasks.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Issue Type", "Summary", "Description", "Acceptance Criteria", "Parent", "Labels", "Labels", "Labels", "Labels", "Labels", "Component/s"])
         for i in items:
@@ -182,7 +183,7 @@ def main():
             body = re.sub(r"^- ", "* ", body, flags=re.M)
             ac = "\n".join("* " + a.replace("`", "") for a in criteria(i))
             w.writerow(["Task", "%s %s" % (i["id"], i["title"]), body.strip(), ac, EPIC[i["epic"]][0], "skills-50", i["product"].lower().replace(" ", "-"),
-                        i["type"].lower(), {"Q4": "q4-2026", "Q1A": "q1-2027-phase-1", "Q1B": "q1-2027-phase-2"}[i["epic"]], "alpha-draft", i["product"]])
+                        i["type"].lower(), EPIC[i["epic"]][1], "alpha-draft", i["product"]])
     print("items", len(items), "->", OUT)
 
 
