@@ -36,7 +36,7 @@ LIVE = {
     'drmm-rogue-and-competing-tool-cleanup': ('Partial', '9 Dec'),
     'drmm-shadow-ai-inventory': ('Pass', '9 Dec'),
     'drmm-windows-10-exit-planner': ('Partial', '9 Dec'),
-    'drmm-account-change-and-activity-audit': ('Script on 1 live page', '9 Dec; full run not done'),
+    'drmm-account-change-and-activity-audit': ('Partial', '10 Dec; 24 h account, 125 rows, 1 device; v0.2.0'),
 }
 NOSCRIPT = {'drmm-morning-pulse', 'drmm-stale-and-ghost-devices', 'drmm-alert-noise-review', 'drmm-device-troubleshooter', 'drmm-run-quick-job'}
 ADD = ['drmm-agent-coverage-and-health', 'drmm-edr-and-defender-health', 'drmm-job-and-automation-run-review',

@@ -38,3 +38,11 @@ Page 1 of call 2 matched call 1 row for row.
 
 - A full run through Claude with the SKILL.md (banner and page 1 were done that way; the other pages were fetched by script).
 - Filter scope, the readme, `actor` and `html` parameters.
+
+## v0.2.0 rerun on the same rows
+
+Owner decisions: remote sessions get their own section; `policy.edit` is a default review term; `remote` is not.
+
+- Review list: 4 rows, all `policy.edit.and.push.changes` by user1 (4 patch policies).
+- Remote sessions: 18 by 2 users. user1 16 on 4 devices, user2 2 on 1 device. Devices: CAIT-AZ-FS1 5, CAIT-AZ-DC01 4, CAIT-AZ-FS02 4, CAIT-AZ-SQL 3, NORLAB-DC01 2.
+- `remote_session_rows_merged`: 18.

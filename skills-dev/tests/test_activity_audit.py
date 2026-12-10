@@ -83,10 +83,23 @@ class ActivityAudit(unittest.TestCase):
         # live 10 Dec: one session = USER web.remote.rto + DEVICE remote.jrto (with actor), same second
         rto = user("rto", "web.remote", date=1796857263)
         jrto = dict(device(cat="remote", action="jrto", date=1796857263), actor="tech@example.com")
-        o = self.go([rto, jrto, user("rto", "web.remote", date=1796859000)])
-        self.assertEqual([(x["entity"], x["hostname"]) for x in o["flagged"]], [("USER", None), ("DEVICE", "CAIT-AZ-SQL")])
+        rows = [rto, jrto, user("rto", "web.remote", date=1796859000)]
+        o = self.go(rows)
+        self.assertEqual(o["flagged"], [])  # sessions are not on the default review list
+        rs = o["remote_sessions"]
+        self.assertEqual(rs["sessions"], 2)
+        self.assertEqual(rs["by_user"], [{"actor": "tech@example.com", "sessions": 2, "devices": 2}])
+        self.assertEqual({d["hostname"] for d in rs["by_device"]}, {"CAIT-AZ-SQL", "unknown"})
         self.assertEqual(o["coverage"]["remote_session_rows_merged"], 1)
         self.assertEqual(o["actors"][0]["actions"], {"web.remote.rto": 2})
+        o = self.go(rows, flag_terms=["remote"])
+        self.assertEqual([(x["entity"], x["hostname"]) for x in o["flagged"]], [("USER", None), ("DEVICE", "CAIT-AZ-SQL")])
+
+    def test_policy_edit_flagged_patch_rows_not(self):
+        edit = user("edit.and.push.changes", "policy", extra='"data.policy_name":"Server Patching",')
+        o = self.go([edit, device(cat="policy", action="patch.start")])
+        self.assertEqual([x["action"] for x in o["flagged"]], ["policy.edit.and.push.changes"])
+        self.assertEqual(o["flagged"][0]["detail"]["data.policy_name"], "Server Patching")
 
     def test_user_row_without_actor_and_bad_summary(self):
         r = user(actor=None)

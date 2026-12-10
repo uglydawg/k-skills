@@ -1,10 +1,10 @@
 # Account Change and Activity Audit — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
-Reads the activity log for the account, a filter or a device over a time window, and groups it by user, action and device, with a review list of API key, user, role, delete, remote and security actions.
+Reads the activity log for the account, a filter or a device over a time window, and groups it by user, action and device, with a review list of API key, user, role, policy edit, delete and security actions, and a count of remote sessions.
 
 ## What it never does
 
@@ -28,7 +28,7 @@ Reads the activity log for the account, a filter or a device over a time window,
 | `scope` | the account |
 | `window` | 1 day |
 | `max_pages` | 10 |
-| `flag_terms` | api, key, password, permission, role, mfa, 2fa, delete, remote, user., security |
+| `flag_terms` | api, key, password, permission, role, mfa, 2fa, delete, user., security, policy.edit |
 | `actor` | none |
 | `timezone` | UTC |
 | `html` | off |

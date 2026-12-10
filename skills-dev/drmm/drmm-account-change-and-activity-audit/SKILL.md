@@ -1,9 +1,9 @@
 ---
 name: "drmm-account-change-and-activity-audit"
-description: "Read-only audit of the Datto RMM activity log for the account, a device filter of up to 100 devices, or one device, over a stated time window. Opens with a start-up note (version, expected wait). Groups every row by action, by the user who did it and by device, and lists the actions that need review (API keys, user and role changes, deletes, remote access, password and security changes) newest first. A bundled script does all counting. Source IP addresses are counted per user, never shown. Every answer states the window actually read, because the log returns oldest rows first. Use this whenever the user asks who logged in, who changed what, who generated API keys, what happened in the account this week, for an RMM audit trail, or for a change review before a QBR or security check. For one device's history, use drmm-device-timeline. For job outcomes, use drmm-job-and-automation-run-review."
+description: "Read-only audit of the Datto RMM activity log for the account, a device filter of up to 100 devices, or one device, over a stated time window. Opens with a start-up note (version, expected wait). Groups every row by action, by the user who did it and by device, and lists the actions that need review (API keys, user and role changes, policy edits, deletes, password and security changes), and counts remote sessions per technician and device newest first. A bundled script does all counting. Source IP addresses are counted per user, never shown. Every answer states the window actually read, because the log returns oldest rows first. Use this whenever the user asks who logged in, who changed what, who generated API keys, what happened in the account this week, for an RMM audit trail, or for a change review before a QBR or security check. For one device's history, use drmm-device-timeline. For job outcomes, use drmm-job-and-automation-run-review."
 metadata:
-  version: "0.1.0"
-  last_updated: "2026-12-09"
+  version: "0.2.0"
+  last_updated: "2026-12-10"
   type: "Datto RMM Skill"
   stage: "alpha"
   execution: "read only"
@@ -20,7 +20,7 @@ Who did what in this Datto RMM account, and which changes need a second look?
 Before the first tool call, write this start-up note as a chat message:
 
 ```
-Account Change and Activity Audit v0.1.0 · last updated 9 Dec 2026 · read only · Datto RMM
+Account Change and Activity Audit v0.2.0 · last updated 10 Dec 2026 · read only · Datto RMM
 Developer note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
 Starting: reading the activity log for [scope], [window]. Expect [a minute | several minutes]. This Skill only reads.
 Tip: say "drmm-account-change-and-activity-audit readme" for the full guide and all parameters.
@@ -50,7 +50,7 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
 | `scope` | the account | The account, a device filter (at most 100 devices) or one device (hostname or UID). User rows (logins, API keys, user changes) were seen only in account-wide reads. |
 | `window` | 1 day | How far back to read, ending now. Sent as `time_from`/`time_to` in UTC. One account-wide page of 50 rows covered 12 to 16 hours on the test tenant. |
 | `max_pages` | 10 | Activity log pages of 50 rows read before stopping. When reached, Coverage says the window was read only up to the newest row. |
-| `flag_terms` | api, key, password, permission, role, mfa, 2fa, delete, remote, user., security | Words matched against `category.action` to put a row on the review list. Proposed defaults. |
+| `flag_terms` | api, key, password, permission, role, mfa, 2fa, delete, user., security, policy.edit | Words matched against `category.action` to put a row on the review list. Proposed defaults. Add `remote` to put each remote session on the list as well. |
 | `actor` | none | Keep only rows by this user (email). Applied after the read; the tool has no user parameter. |
 | `timezone` | UTC | The connector does not give the account time zone. Times are UTC unless the user names a zone. |
 | `html` | off | On when the message contains the word `html`. |
@@ -75,7 +75,8 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 ## Reasoning
 
-- **Review list:** rows whose `category.action` contains a `flag_terms` word, newest first. On the test tenant this caught `user.generate.api.keys`; logins, logouts and agent tasks did not match.
+- **Review list:** rows whose `category.action` contains a `flag_terms` word, newest first. On the test tenant this caught `user.generate.api.keys` and `policy.edit.and.push.changes`; logins, logouts, alert resolves, patch runs and agent tasks did not match.
+- **Remote sessions:** routine technician work, so they are counted in their own section, not on the review list. One session is one `remote.jrto` device row (its paired `web.remote.rto` user row is merged). Per technician: sessions and devices; per device: sessions and technicians.
 - **Users:** per actor, rows, actions, login source (`data.source`: web, k1), distinct source IPs, first and last time. A user with several source IPs in a short window is worth a look; say the count, not the addresses.
 - **Devices:** top devices by row count with their most common action. `agent.offline_task` rows are routine and usually most of the log.
 - **Verdict:** 🟠 when anything is on the review list, 🟢 when rows were read and none matched, ⚪ when nothing was read.
@@ -98,6 +99,14 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 | User | Rows | Actions | Sources | Source IPs | First | Last |
 |---|---|---|---|---|---|---|
 
+## Remote sessions
+[n] sessions by [n] technicians on [n] devices.
+| Technician | Sessions | Devices |
+|---|---|---|
+
+| Device | Site | Sessions | Technicians |
+|---|---|---|---|
+
 ## Busiest devices
 | Device | Site | Rows | Most common action |
 |---|---|---|---|
@@ -110,7 +119,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 [Plain words: confirm an API key or user change with the person named, narrow the window to read further, hand a device to drmm-device-timeline.]
 
 ---
-**Coverage:** Account Change and Activity Audit v0.1.0 (alpha) · window [from–to] UTC requested, [n of n hours] read · [n] pages, [complete | stopped at page cap] · [n] rows ([n] user, [n] device) · [n] summaries cut · review terms [list] · [non-default parameters]
+**Coverage:** Account Change and Activity Audit v0.2.0 (alpha) · window [from–to] UTC requested, [n of n hours] read · [n] pages, [complete | stopped at page cap] · [n] rows ([n] user, [n] device) · [n] summaries cut · [n] remote-session rows merged · review terms [list] · [non-default parameters]
 ```
 
 Rules: raw field names only in Coverage; no IP or MAC addresses. Leave out a section that has no rows. When `html` is on, deliver the same content as a styled page.
@@ -132,4 +141,5 @@ Stop and say what happened when: the connector cannot be reached; the scope cann
 
 ## Changelog
 
+- 0.2.0 (10 Dec 2026) — First live run (24 h account-wide, 125 rows). Remote sessions (`web.remote.rto` user row plus `remote.jrto` device row, same second) are counted once and moved to their own section; `remote` is no longer a default review term. `policy.edit` added, so patch policy edits are on the review list. `remote.jrto` rows carry `actor`.
 - 0.1.0 (9 Dec 2026) — first version. Account-wide activity audit: users, review list, busiest devices, all actions. Backfills Q4 slot 50 (was Print Spooler Reset, folded into Device Troubleshooter). Not yet run against a live tenant.

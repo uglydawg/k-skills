@@ -1,9 +1,9 @@
 # Account Change and Activity Audit — known gaps
 
-Version 0.1.0
+Version 0.2.0
 
 - **No actor on job, patch and agent rows.** `actor` is on `entity: USER` rows and on `remote.jrto` device rows only. Who started a job or a patch run cannot be read from the log on the test tenant.
-- **Remote sessions not yet seen.** The official Device Timeline Skill says the log holds remote sessions; no remote-session row was in the rows read on 9 Dec 2026. The `remote` review term is a guess at the action name.
+- **Remote sessions are logged twice.** A `web.remote.rto` user row and a `remote.jrto` device row at the same second. The script pairs them by actor and second; a pair a second apart would count twice. Session length and end are not in the log.
 - **Oldest rows first.** A read that stops at the page cap drops the newest rows (MCP-BUGS 23). The hours read are printed every time.
 - **Summary cut at about 200 characters.** Fields after the cut, such as target names and policy details, are lost.
 - **No user or site parameter.** User and site views are kept from an account-wide read after the fact.

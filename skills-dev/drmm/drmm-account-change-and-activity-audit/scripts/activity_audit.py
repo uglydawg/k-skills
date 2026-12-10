@@ -8,7 +8,8 @@ Input (stdin or a path): JSON
   pages       {"read": n, "complete": bool}  complete = the last page had no nextCursor
   activity    raw list_activity_logs rows: entity, category, action, date (SECONDS, float), hostname,
               site, actor (USER rows only), summary (JSON string, cut at ~200 chars with "…"), has_output
-Output: JSON {coverage, actions, actors, flagged, devices, sites, verdict}
+Output: JSON {coverage, actions, actors, flagged, remote_sessions, devices, sites, verdict}
+Remote sessions are counted in remote_sessions, not on the review list (unless flag_terms has "remote").
 Source IP addresses are counted per actor, never output.
 """
 import json
@@ -18,7 +19,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 # ponytail: keyword match on "category.action"; replace with a mapped list once the full action set is known
-FLAG_TERMS = ["api", "key", "password", "permission", "role", "mfa", "2fa", "delete", "remote", "user.", "security"]
+FLAG_TERMS = ["api", "key", "password", "permission", "role", "mfa", "2fa", "delete", "user.", "security", "policy.edit"]
 PAIR = re.compile(r'"([^"\\]+)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?|true|false|null)(?=[,}])')
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
@@ -67,6 +68,7 @@ def main():
     actors = defaultdict(lambda: {"rows": 0, "actions": Counter(), "sources": Counter(), "ips": set(), "first": None, "last": None})
     devices = defaultdict(lambda: {"rows": 0, "site": None, "actions": Counter()})
     flagged, times = [], []
+    sessions = []  # (actor, hostname, site), one per remote session
     cut_count = no_actor_user = merged = 0
     rows = raw.get("activity") or []
     # each remote session is logged twice: USER web.remote.rto + DEVICE remote.jrto, same actor, same second
@@ -106,7 +108,10 @@ def main():
                 if ms is not None:
                     a["first"] = ms if a["first"] is None else min(a["first"], ms)
                     a["last"] = ms if a["last"] is None else max(a["last"], ms)
-        if key == "web.remote.rto" and (actor, (ms or 0) // 1000) in jrto:
+        paired = key == "web.remote.rto" and (actor, (ms or 0) // 1000) in jrto
+        if key in ("remote.jrto", "web.remote.rto") and not paired:  # one session: the DEVICE row, or a USER row with no pair
+            sessions.append((actor or "unknown", host or f.get("data.device_name") or "unknown", r.get("site")))
+        if paired:
             merged += 1  # the DEVICE row carries hostname and site; flag that one
         elif any(t in key.lower() for t in terms):
             flagged.append({"time": iso(ms), "entity": ent, "action": key, "actor": actor, "hostname": host,
@@ -149,6 +154,14 @@ def main():
                            "first": iso(a["first"]), "last": iso(a["last"])} for k, a in actors.items()),
                          key=lambda x: (-x["rows"], x["actor"])),
         "flagged": flagged,
+        "remote_sessions": {
+            "sessions": len(sessions),
+            "by_user": sorted(({"actor": u, "sessions": n, "devices": len({h for a, h, _ in sessions if a == u})}
+                               for u, n in Counter(a for a, _, _ in sessions).items()), key=lambda x: (-x["sessions"], x["actor"])),
+            "by_device": sorted(({"hostname": h, "site": next(s for _, d, s in sessions if d == h), "sessions": n,
+                                  "users": len({a for a, d, _ in sessions if d == h})}
+                                 for h, n in Counter(h for _, h, _ in sessions).items()), key=lambda x: (-x["sessions"], x["hostname"])),
+        },
         "devices": sorted(({"hostname": h, "site": d["site"], "rows": d["rows"], "top_action": d["actions"].most_common(1)[0][0]}
                            for h, d in devices.items()), key=lambda x: (-x["rows"], x["hostname"]))[:p["top_devices"]],
         "devices_with_rows": len(devices),
