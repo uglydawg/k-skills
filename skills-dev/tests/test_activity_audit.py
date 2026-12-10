@@ -79,6 +79,15 @@ class ActivityAudit(unittest.TestCase):
         self.assertEqual(o["coverage"]["rows_by_entity"], {"DEVICE": 3, "USER": 1})
         self.assertEqual(o["coverage"]["summaries_cut"], 4)
 
+    def test_remote_session_counted_once(self):
+        # live 10 Dec: one session = USER web.remote.rto + DEVICE remote.jrto (with actor), same second
+        rto = user("rto", "web.remote", date=1796857263)
+        jrto = dict(device(cat="remote", action="jrto", date=1796857263), actor="tech@example.com")
+        o = self.go([rto, jrto, user("rto", "web.remote", date=1796859000)])
+        self.assertEqual([(x["entity"], x["hostname"]) for x in o["flagged"]], [("USER", None), ("DEVICE", "CAIT-AZ-SQL")])
+        self.assertEqual(o["coverage"]["remote_session_rows_merged"], 1)
+        self.assertEqual(o["actors"][0]["actions"], {"web.remote.rto": 2})
+
     def test_user_row_without_actor_and_bad_summary(self):
         r = user(actor=None)
         r["summary"] = None

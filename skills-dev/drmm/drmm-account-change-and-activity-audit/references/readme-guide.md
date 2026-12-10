@@ -35,7 +35,7 @@ Reads the activity log for the account, a filter or a device over a time window,
 
 ## About the data
 
-The activity log records user actions (logins, logouts, API key generation, user changes) and device events (agent tasks, job deployments, patch runs). Only user rows say who did it. Job and device rows do not name the technician, so this Skill cannot say who ran a job.
+The activity log records user actions (logins, logouts, API key generation, user changes) and device events (agent tasks, job deployments, patch runs). User rows and remote-session rows say who did it. Job, patch and agent rows do not name the technician, so this Skill cannot say who ran a job.
 
 The log returns the oldest rows first and 50 per page. One account-wide page covered about 12 hours on the test tenant, so the report always prints how much of the window it read. Use a short window, or a filter or device, to read further back.
 

@@ -67,9 +67,12 @@ def main():
     actors = defaultdict(lambda: {"rows": 0, "actions": Counter(), "sources": Counter(), "ips": set(), "first": None, "last": None})
     devices = defaultdict(lambda: {"rows": 0, "site": None, "actions": Counter()})
     flagged, times = [], []
-    cut_count = no_actor_user = 0
+    cut_count = no_actor_user = merged = 0
+    rows = raw.get("activity") or []
+    # each remote session is logged twice: USER web.remote.rto + DEVICE remote.jrto, same actor, same second
+    jrto = {(r.get("actor"), int(row_ms(r.get("date")) or 0) // 1000) for r in rows if r.get("action") == "jrto"}
 
-    for r in raw.get("activity") or []:
+    for r in rows:
         f, cut = parse_summary(r.get("summary"))
         cut_count += cut
         ms = row_ms(r.get("date"))
@@ -103,7 +106,9 @@ def main():
                 if ms is not None:
                     a["first"] = ms if a["first"] is None else min(a["first"], ms)
                     a["last"] = ms if a["last"] is None else max(a["last"], ms)
-        if any(t in key.lower() for t in terms):
+        if key == "web.remote.rto" and (actor, (ms or 0) // 1000) in jrto:
+            merged += 1  # the DEVICE row carries hostname and site; flag that one
+        elif any(t in key.lower() for t in terms):
             flagged.append({"time": iso(ms), "entity": ent, "action": key, "actor": actor, "hostname": host,
                             "site": r.get("site"), "target": clean(f.get("data.user_name")),
                             "detail": {k: clean(v) for k, v in f.items() if k.startswith("data.") and k != "data.user_name"},
@@ -134,6 +139,7 @@ def main():
             "pages_read": pages.get("read"), "complete": complete,
             "rows_read": sum(by_entity.values()), "rows_by_entity": dict(by_entity),
             "summaries_cut": cut_count, "user_rows_without_actor": no_actor_user,
+            "remote_session_rows_merged": merged,
             "flag_terms": p["flag_terms"],
         },
         "actions": [{"entity": e, "action": "%s.%s" % (c, a), "rows": n}

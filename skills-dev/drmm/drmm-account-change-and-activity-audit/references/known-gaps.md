@@ -2,7 +2,7 @@
 
 Version 0.1.0
 
-- **No actor on job and device rows.** Only `entity: USER` rows carry `actor`. Who started a job, a remote session or a device change cannot be read from the log on the test tenant.
+- **No actor on job, patch and agent rows.** `actor` is on `entity: USER` rows and on `remote.jrto` device rows only. Who started a job or a patch run cannot be read from the log on the test tenant.
 - **Remote sessions not yet seen.** The official Device Timeline Skill says the log holds remote sessions; no remote-session row was in the rows read on 9 Dec 2026. The `remote` review term is a guess at the action name.
 - **Oldest rows first.** A read that stops at the page cap drops the newest rows (MCP-BUGS 23). The hours read are printed every time.
 - **Summary cut at about 200 characters.** Fields after the cut, such as target names and policy details, are lost.

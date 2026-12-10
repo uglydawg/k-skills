@@ -20,7 +20,7 @@ SPEC = dict(
         ["`html`", "off", "On when the message contains the word `html`."],
     ],
     tools=[
-        ["Activity log", "`list_activity_logs`", "`time_from` and `time_to` are required (`yyyy-MM-ddTHH:mm:ssZ`, UTC). Scope with exactly one of `device_uid`, `filter_id` (at most 100 devices, else HTTP 400) or `account_wide: true`; there is no site or user parameter. `max` 50, an integer. Rows come oldest first. Page with `nextCursor`, reusing the same query and `max`. Row `date` is in **seconds** (float). `actor` is set on `entity: USER` rows only. `summary` is a JSON string cut at about 200 characters with \"…\"."],
+        ["Activity log", "`list_activity_logs`", "`time_from` and `time_to` are required (`yyyy-MM-ddTHH:mm:ssZ`, UTC). Scope with exactly one of `device_uid`, `filter_id` (at most 100 devices, else HTTP 400) or `account_wide: true`; there is no site or user parameter. `max` 50, an integer. Rows come oldest first. Page with `nextCursor`, reusing the same query and `max`. Row `date` is in **seconds** (float). `actor` is set on `entity: USER` rows and on `remote.jrto` device rows (remote sessions), not on job, patch or agent rows. Each remote session is logged twice: a USER `web.remote.rto` row and a DEVICE `remote.jrto` row at the same second. `summary` is a JSON string cut at about 200 characters with \"…\"."],
         ["Devices", "`list_devices`", "Hostname to `device_uid`. Needs exactly one of `site_uid`, `filter_id`, `hostname`, `device_id`, `mac_address`."],
         ["Scope", "`list_sites`, `list_device_filters`", "Filter name to `filter_id`; site name for a site-only view (read account-wide, keep rows by `site`)."],
     ],
@@ -31,7 +31,7 @@ SPEC = dict(
     ],
     rules=[
         "**The window is the window actually read.** If the read stopped at the page cap, say \"[n] of [n] hours\" in the first line, from the script's `window_read`.",
-        "**Only user rows have an actor.** Device, job, patch and agent rows carry no user. Never say who ran a job or changed a device unless the row has an `actor`.",
+        "**Only user and remote-session rows have an actor.** Job, patch and agent rows carry no user. Never say who ran a job or changed a device unless the row has an `actor`. The script counts each remote session once.",
         "**No source IP addresses in the report.** The script counts distinct source IPs per user; the values are never shown.",
         "**A flag is a prompt to look, not a finding.** Rows on the review list matched a keyword. Say what the row shows and let the user judge.",
         "**Summary fields after the cut are unknown.** Never fill a cut field from context.",
@@ -80,9 +80,9 @@ Rules: raw field names only in Coverage; no IP or MAC addresses. Leave out a sec
     does="Reads the activity log for the account, a filter or a device over a time window, and groups it by user, action and device, with a review list of API key, user, role, delete, remote and security actions.",
     never=["Show source IP addresses", "Say who ran a job or changed a device when the row has no actor", "Pretend the window is longer than what was read"],
     ask=["`drmm-account-change-and-activity-audit`", "`drmm-account-change-and-activity-audit window 3 days`", "`drmm-account-change-and-activity-audit actor tech@example.com window 7 days`", "`drmm-account-change-and-activity-audit filter \"All Windows Servers\" window 2 days`", "Add `html` for a styled page."],
-    readme_extra="## About the data\n\nThe activity log records user actions (logins, logouts, API key generation, user changes) and device events (agent tasks, job deployments, patch runs). Only user rows say who did it. Job and device rows do not name the technician, so this Skill cannot say who ran a job.\n\nThe log returns the oldest rows first and 50 per page. One account-wide page covered about 12 hours on the test tenant, so the report always prints how much of the window it read. Use a short window, or a filter or device, to read further back.\n\n",
+    readme_extra="## About the data\n\nThe activity log records user actions (logins, logouts, API key generation, user changes) and device events (agent tasks, job deployments, patch runs). User rows and remote-session rows say who did it. Job, patch and agent rows do not name the technician, so this Skill cannot say who ran a job.\n\nThe log returns the oldest rows first and 50 per page. One account-wide page covered about 12 hours on the test tenant, so the report always prints how much of the window it read. Use a short window, or a filter or device, to read further back.\n\n",
     gaps=[
-        "**No actor on job and device rows.** Only `entity: USER` rows carry `actor`. Who started a job, a remote session or a device change cannot be read from the log on the test tenant.",
+        "**No actor on job, patch and agent rows.** `actor` is on `entity: USER` rows and on `remote.jrto` device rows only. Who started a job or a patch run cannot be read from the log on the test tenant.",
         "**Remote sessions not yet seen.** The official Device Timeline Skill says the log holds remote sessions; no remote-session row was in the rows read on 9 Dec 2026. The `remote` review term is a guess at the action name.",
         "**Oldest rows first.** A read that stops at the page cap drops the newest rows (MCP-BUGS 23). The hours read are printed every time.",
         "**Summary cut at about 200 characters.** Fields after the cut, such as target names and policy details, are lost.",
