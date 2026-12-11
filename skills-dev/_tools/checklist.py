@@ -37,11 +37,16 @@ LIVE = {
     'drmm-shadow-ai-inventory': ('Pass', '9 Dec'),
     'drmm-windows-10-exit-planner': ('Partial', '9 Dec'),
     'drmm-account-change-and-activity-audit': ('Partial', '10 Dec; 24 h account, 125 rows, 1 device; v0.2.0'),
+    'drmm-alert-to-psa-delivery-health': ('Partial', '10 Dec; 219 open + 100 resolved alerts, 21 sites'),
+    'drmm-site-to-autotask-mapping-check': ('Partial', '10 Dec; 21 sites, 10 get_site'),
+    'drmm-backup-coverage-and-failure-review': ('Partial', '10 Dec; 1 site of 36 devices, All Server O/S of 84'),
 }
 NOSCRIPT = {'drmm-morning-pulse', 'drmm-stale-and-ghost-devices', 'drmm-alert-noise-review', 'drmm-device-troubleshooter', 'drmm-run-quick-job'}
 ADD = ['drmm-agent-coverage-and-health', 'drmm-edr-and-defender-health', 'drmm-job-and-automation-run-review',
-       'drmm-rogue-and-competing-tool-cleanup', 'drmm-shadow-ai-inventory', 'drmm-windows-10-exit-planner']
-NAMES = dict(zip(ADD, ['Agent Coverage and Health', 'EDR and Defender Health', 'Job and Automation Run Review', 'Rogue and Competing Tool Cleanup', 'Shadow AI Inventory', 'Windows 10 Exit Planner']))
+       'drmm-rogue-and-competing-tool-cleanup', 'drmm-shadow-ai-inventory', 'drmm-windows-10-exit-planner',
+       'drmm-alert-to-psa-delivery-health', 'drmm-site-to-autotask-mapping-check', 'drmm-backup-coverage-and-failure-review']
+NAMES = dict(zip(ADD, ['Agent Coverage and Health', 'EDR and Defender Health', 'Job and Automation Run Review', 'Rogue and Competing Tool Cleanup', 'Shadow AI Inventory', 'Windows 10 Exit Planner',
+                       'Alert-to-PSA Delivery Health', 'Site-to-Autotask Mapping Check', 'Backup Coverage and Failure Review']))
 ADD_FIX = set(ADD[:2] + ADD[3:4])
 Q4_NAMES = {find_folder(r) for r in rows if r['id'].startswith('Q4')} | set(ADD)
 UNIT = {f for f in folders if f in Q4_NAMES} - NOSCRIPT  # Q4 scripts all have tests; Q1 tally has none
@@ -80,7 +85,7 @@ next_ = [
     'Fix Patch Failure Recovery (failed on this tenant, 8 Dec)',
     'Live test the 35 Q1 drafts (none run yet)',
     'Unit tests for the shared Q1 script <code>_shared/scripts/tally.py</code>',
-    'Add the 6 Q4 additions to Jira, or record that they stay outside Epic RMM-31255',
+    f'Add the {len(ADD)} Q4 additions to Jira, or record that they stay outside Epic RMM-31255',
     'skillgen: drop "Not yet run against a live tenant" from live-tested Skills',
 ]
 li = lambda xs: ''.join(f'<li>{cb(False, x)}</li>' for x in xs)
@@ -99,9 +104,9 @@ th{{background:#f6f7fa;font-weight:600}} code{{font-size:.78rem;color:#5b6475}} 
 </style></head><body>
 <h1>50 Skills: what is left</h1>
 <p class="meta">Initiative RMM-31254, Jira space "DRMM - all Teams" · from <code>skills-dev/</code> and <code>skill-tests/</code>, {DAY}</p>
-<div class="stats"><div><b>50 of 50</b>Skills drafted</div><div><b>6</b>Q4 additions outside the Epic</div><div><b>{live_n} of {len(folders)}</b>drafts live tested</div></div>
+<div class="stats"><div><b>50 of 50</b>Skills drafted</div><div><b>{len(ADD)}</b>Q4 additions outside the Epic</div><div><b>{live_n} of {len(folders)}</b>drafts live tested</div></div>
 <div class="todo"><h2>Still to create in Jira</h2><ul>{li(todo)}</ul><h2>Still to do on existing drafts</h2><ul>{li(next_)}</ul></div>
-{table("Q4 2026", "Epic RMM-31255 (15) plus 6 additions", sec["Q4"])}
+{table("Q4 2026", f"Epic RMM-31255 (15) plus {len(ADD)} additions", sec["Q4"])}
 {table("Q1 2027 Phase 1", "Epic RMM-31351", sec["Q1A"])}
 {table("Q1 2027 Phase 2", "Epic RMM-31352", sec["Q1B"])}
 </body></html>'''

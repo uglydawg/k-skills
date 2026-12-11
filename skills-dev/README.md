@@ -11,7 +11,7 @@
 
 Kaseya Automation Content Team · drafted 29 Oct 2026 · none of these has run against a live tenant yet.
 
-**Sorted by product on disk:** `drmm/` (24), `autotask/` (9), `itglue/` (7), `trifecta/` (16, Skills that use all three products). The release is in each spec (`quarter`) and in the tables below, not in the folder name: Q4 2026 has 21 (15 from the Jira Epic plus 6 additions of 9 Dec), Q1 2027 Phase 1 has 17, Phase 2 has 18. Versions are in each SKILL.md and in git history, not in file or folder names. All 50 Skills of the Initiative are drafted (49 on 23 Nov 2026, the fiftieth on 9 Dec 2026). `jira/` holds the Initiative, the three Epics (version 3) and one Task per Skill. A new Skill goes in the folder of its name prefix (`drmm-`, `autotask-`, `itglue-`, `trifecta-`); the generator picks it from the name. `_shared/` and `_tools/` stay at the top. The Q4 Skills follow the Jira Epic RMM-31255 (v2, 18 Nov 2026).
+**Sorted by product on disk:** `drmm/` (27), `autotask/` (9), `itglue/` (7), `trifecta/` (16, Skills that use all three products). The release is in each spec (`quarter`) and in the tables below, not in the folder name: Q4 2026 has 24 (15 from the Jira Epic plus 9 additions of 9 and 10 Dec), Q1 2027 Phase 1 has 17, Phase 2 has 18. Versions are in each SKILL.md and in git history, not in file or folder names. All 50 Skills of the Initiative are drafted (49 on 23 Nov 2026, the fiftieth on 9 Dec 2026). `jira/` holds the Initiative, the three Epics (version 3) and one Task per Skill. A new Skill goes in the folder of its name prefix (`drmm-`, `autotask-`, `itglue-`, `trifecta-`); the generator picks it from the name. `_shared/` and `_tools/` stay at the top. The Q4 Skills follow the Jira Epic RMM-31255 (v2, 18 Nov 2026).
 
 | Skill | Quarter | Acts? | Script | Hand-written or generated |
 |---|---|---|---|---|
@@ -48,5 +48,10 @@ To change a generated Skill, edit its spec in `_tools/` and run `python3 _tools/
 | `drmm/drmm-job-and-automation-run-review` | not in Epic | read only | `job_review.py` | generated (`_tools/spec_jobs.py`) |
 | `drmm/drmm-shadow-ai-inventory` | not in Epic | read only | `ai_match.py` + `catalogue.json` | generated (`_tools/spec_ai.py`) |
 | `drmm/drmm-windows-10-exit-planner` | not in Epic | read only | `win10_exit.py` | generated (`_tools/spec_win10.py`) |
+| `drmm/drmm-alert-to-psa-delivery-health` | not in Epic (10 Dec) | read only | `alert_delivery.py` | generated (`_tools/spec_alertdelivery.py`) |
+| `drmm/drmm-site-to-autotask-mapping-check` | not in Epic (10 Dec) | read only | `site_mapping.py` | generated (`_tools/spec_sitemap.py`) |
+| `drmm/drmm-backup-coverage-and-failure-review` | not in Epic (10 Dec) | read only | `backup_coverage.py` | generated (`_tools/spec_backup.py`) |
+
+The last three were added on 10 Dec 2026 from a gap check of the Datto RMM API against the Skills. Each was run on 10 Dec with the Skill's own tool calls on the test tenant (219 open and 100 resolved alerts; 21 sites and 10 `get_site`; one site of 36 devices and the `All Server O/S` filter of 84 servers). The runs added `Datto Cloud Continuity` to the backup agents, current site names to the alert Skill, and the account-wide alert read for a filter scope.
 
 Two Jira Q4 Skills replaced earlier proposals: Q4-DR-4 Stopped Service Recovery and Q4-DR-5 Agent Check-in Repair became Run Quick Job and Device Troubleshooter. Stopped services and agent check-in are playbooks in the Troubleshooter (`references/playbooks.md`). Each script was run once on invented sample data. That is not a test against real API output: field names in the inputs are the Skill's own normalised names and must be checked against the connector on the first live run.
