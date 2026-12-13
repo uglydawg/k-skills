@@ -1,6 +1,6 @@
 # Customer Reply Drafting — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -24,7 +24,6 @@ Drafts customer replies for Autotask tickets that are waiting on the MSP, from t
 | Parameter | Default |
 |---|---|
 | `scope` | all open tickets the user can see, or the queues or companies the user names |
-| `window` | 7 days |
 | `warn_hours` | 4 |
 | `waiting_hours` | 24 |
 | `top` | 25 |

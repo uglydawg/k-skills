@@ -41,22 +41,29 @@ LIVE = {
     'drmm-site-to-autotask-mapping-check': ('Partial', '10 Dec; 21 sites, 10 get_site'),
     'drmm-backup-coverage-and-failure-review': ('Partial', '10 Dec; 1 site of 36 devices, All Server O/S of 84'),
 }
+# Reads and scripts ran on live data, but no assistant has run the whole Skill: not counted as live tested
+READS = {f: '13 Dec; reads and scripts only' for f in [
+    'autotask-customer-reply-drafting', 'autotask-resolution-note-writer', 'autotask-billing-checks', 'autotask-sla-forensics',
+    'autotask-contract-usage-and-renewal-watch', 'autotask-project-margin-check', 'autotask-timesheet-gap-check',
+    'autotask-recurring-service-margin-check', 'autotask-technician-workload-balance']}
 NOSCRIPT = {'drmm-morning-pulse', 'drmm-stale-and-ghost-devices', 'drmm-alert-noise-review', 'drmm-device-troubleshooter', 'drmm-run-quick-job'}
 ADD = ['drmm-agent-coverage-and-health', 'drmm-edr-and-defender-health', 'drmm-job-and-automation-run-review',
        'drmm-rogue-and-competing-tool-cleanup', 'drmm-shadow-ai-inventory', 'drmm-windows-10-exit-planner',
-       'drmm-alert-to-psa-delivery-health', 'drmm-site-to-autotask-mapping-check', 'drmm-backup-coverage-and-failure-review']
+       'drmm-alert-to-psa-delivery-health', 'drmm-site-to-autotask-mapping-check', 'drmm-backup-coverage-and-failure-review',
+       'autotask-timesheet-gap-check', 'autotask-recurring-service-margin-check', 'autotask-technician-workload-balance']
 NAMES = dict(zip(ADD, ['Agent Coverage and Health', 'EDR and Defender Health', 'Job and Automation Run Review', 'Rogue and Competing Tool Cleanup', 'Shadow AI Inventory', 'Windows 10 Exit Planner',
-                       'Alert-to-PSA Delivery Health', 'Site-to-Autotask Mapping Check', 'Backup Coverage and Failure Review']))
+                       'Alert-to-PSA Delivery Health', 'Site-to-Autotask Mapping Check', 'Backup Coverage and Failure Review',
+                       'Timesheet Gap Check', 'Recurring Service Margin Check', 'Technician Workload Balance']))
 ADD_FIX = set(ADD[:2] + ADD[3:4])
 Q4_NAMES = {find_folder(r) for r in rows if r['id'].startswith('Q4')} | set(ADD)
-UNIT = {f for f in folders if f in Q4_NAMES} - NOSCRIPT  # Q4 scripts all have tests; Q1 tally has none
+UNIT = {f for f in folders if f in Q4_NAMES} - NOSCRIPT | set(READS)  # Q4 scripts all have tests; of Q1 only the six Autotask Skills do
 
 def cb(on, label=''): return f'<label><input type="checkbox"{" checked" if on else ""}> {label}</label>'
 
 def tr(id_, name, prod, kind, f, status, needs=''):
     lv = LIVE.get(f)
     unit = 'n/a (no script)' if f in NOSCRIPT else ('yes' if f in UNIT else 'no')
-    live = f'{lv[0]}<br><small>{lv[1]}</small>' if lv else 'not run'
+    live = f'{lv[0]}<br><small>{lv[1]}</small>' if lv else f'Partial check<br><small>{READS[f]}</small>' if f in READS else 'not run'
     return (f'<tr><td>{id_}</td><td><strong>{html.escape(name)}</strong><br><code>{f}</code></td><td>{prod}</td><td>{kind}</td><td>{status}</td>'
             f'<td>{cb(True, ver(f))}</td><td>{cb(unit != "no", unit)}</td><td>{cb(bool(lv), live)}</td><td>{html.escape(needs)}</td></tr>')
 
@@ -66,7 +73,7 @@ for r in rows:
     f = find_folder(r); used.add(f)
     sec['Q4' if r['id'].startswith('Q4') else r['id'][:3]].append(tr(r['id'], r['name'], r['prod'], r['kind'], f, r['status'], r['needs']))
 for f in ADD:
-    sec['Q4'].append(tr('Q4 addition', NAMES[f], 'Datto RMM',
+    sec['Q4'].append(tr('Q4 addition', NAMES[f], {'drmm': 'Datto RMM', 'autotask': 'Autotask'}[folders[f]],
                         'Fix' if f in ADD_FIX else 'Find', f, 'Not in Epic'))
 assert len(used) == 50 and not (set(folders) - used - set(ADD)), set(folders) - used - set(ADD)
 live_n = sum(f in LIVE for f in folders)
@@ -83,8 +90,10 @@ next_ = [
     'Live test Trifecta Close-out Sweep',
     'Full live run of Account Change and Activity Audit (several pages, remote-session action names)',
     'Fix Patch Failure Recovery (failed on this tenant, 8 Dec)',
-    'Live test the 35 Q1 drafts (none run yet)',
-    'Unit tests for the shared Q1 script <code>_shared/scripts/tally.py</code>',
+    'Full live run by an assistant of the 9 Autotask Skills checked on 13 Dec (6 Q1 drafts, 3 additions)',
+    'Live test the other 29 Q1 drafts (none run yet)',
+    'Trifecta drafts: replace Autotask tool names the connector does not have',
+    'Unit tests for the rules files of the other 29 Q1 drafts',
     f'Add the {len(ADD)} Q4 additions to Jira, or record that they stay outside Epic RMM-31255',
     'skillgen: drop "Not yet run against a live tenant" from live-tested Skills',
 ]

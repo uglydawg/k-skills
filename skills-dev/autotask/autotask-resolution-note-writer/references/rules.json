@@ -42,7 +42,8 @@
  "carry": [
   "ticketNumber",
   "company",
-  "status"
+  "status",
+  "completed"
  ],
  "rank": [
   {

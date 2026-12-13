@@ -15,12 +15,22 @@
   },
   {
    "id": "low_margin",
-   "label": "Margin below the floor",
+   "label": "Planned margin below the floor",
    "severity": "high",
    "when": {
-    "field": "margin_pct",
+    "field": "planned_margin_pct",
     "op": "lt",
     "value": "$margin_floor"
+   }
+  },
+  {
+   "id": "past_end",
+   "label": "Past its end date",
+   "severity": "medium",
+   "when": {
+    "field": "days_past_end",
+    "op": "gt",
+    "value": 0
    }
   },
   {
@@ -32,16 +42,6 @@
     "op": "gt",
     "value": 0
    }
-  },
-  {
-   "id": "over_expense",
-   "label": "Expenses over budget",
-   "severity": "medium",
-   "when": {
-    "field": "expense_pct_of_budget",
-    "op": "gt",
-    "value": 100
-   }
   }
  ],
  "top": "$top",
@@ -52,7 +52,13 @@
  "group_by": "company",
  "carry": [
   "company",
-  "margin_pct"
+  "status",
+  "actual_hours",
+  "estimated_hours",
+  "hours_pct_of_estimate",
+  "planned_margin_pct",
+  "overdue_tasks",
+  "days_past_end"
  ],
  "rank": [
   {

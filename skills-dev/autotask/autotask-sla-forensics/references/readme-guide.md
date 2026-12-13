@@ -1,6 +1,6 @@
 # SLA Forensics — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -22,8 +22,8 @@ Explains SLA misses on Autotask tickets: which target was missed, by how much, a
 | Parameter | Default |
 |---|---|
 | `scope` | all open tickets the user can see, or the queues or companies the user names |
-| `window` | 7 days |
 | `window` | last full month |
+| `max_history` | 50 |
 | `top` | 25 |
 | `timezone` | the user's |
 | `html` | off |

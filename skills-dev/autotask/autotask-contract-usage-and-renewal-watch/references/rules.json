@@ -5,12 +5,21 @@
  "flags": [
   {
    "id": "ending",
-   "label": "Ends within the warning days",
+   "label": "Ends within the warning days, not renewed",
    "severity": "high",
    "when": {
-    "field": "days_to_end",
-    "op": "lte",
-    "value": "$renew_days"
+    "all": [
+     {
+      "field": "renewed",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "field": "days_to_end",
+      "op": "lte",
+      "value": "$renew_days"
+     }
+    ]
    }
   },
   {
@@ -18,9 +27,18 @@
    "label": "Block hours used over the limit",
    "severity": "high",
    "when": {
-    "field": "usage_pct",
-    "op": "gte",
-    "value": "$usage_pct"
+    "all": [
+     {
+      "field": "block",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "usage_pct",
+      "op": "gte",
+      "value": "$usage_pct"
+     }
+    ]
    }
   },
   {
@@ -28,9 +46,18 @@
    "label": "Over the block",
    "severity": "medium",
    "when": {
-    "field": "usage_pct",
-    "op": "gt",
-    "value": 100
+    "all": [
+     {
+      "field": "block",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "usage_pct",
+      "op": "gt",
+      "value": 100
+     }
+    ]
    }
   },
   {
@@ -52,8 +79,12 @@
  "group_by": "company",
  "carry": [
   "company",
+  "type",
+  "end_date",
+  "days_to_end",
   "usage_pct",
-  "days_to_end"
+  "hours_used",
+  "hours_left"
  ],
  "rank": [
   {

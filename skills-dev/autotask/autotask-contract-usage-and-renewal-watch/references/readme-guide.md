@@ -1,10 +1,10 @@
 # Contract Usage and Renewal Watch — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
-Watches Autotask contracts for block hours running out, overages and renewals coming up.
+Watches Autotask contracts for renewals coming up and, where the hours bought are known, block hours running out.
 
 ## What it never does
 

@@ -16,7 +16,8 @@ The Skill gathers rows with its connectors, writes them as JSON, and runs:
          "when": {"field": "encrypted", "op": "eq", "value": false}}
       ],
       "rank": [{"field": "flag_score", "dir": "desc"}, {"field": "name", "dir": "asc"}],
-      "top": 25
+      "top": 25,
+      "sum": "hours"                           # optional: total this field over all rows and over flagged rows
     }
 
 Operators: eq, ne, lt, lte, gt, gte, in, not_in, contains, not_contains, missing, present,
@@ -189,7 +190,7 @@ def run(rules, rows, now):
         present.sort(key=lambda x: x[f].casefold() if isinstance(x[f], str) else x[f], reverse=rev)
         flagged = present + missing  # rows without the rank field always go last
     top = rules.get("top", 25)
-    return {
+    out = {
         "entity": rules.get("entity", "row"),
         "rows_read": len(rows),
         "rows_flagged": len(flagged),
@@ -201,6 +202,13 @@ def run(rules, rows, now):
         "top_cut": max(0, len(flagged) - top),
         "now": now.isoformat(),
     }
+    if rules.get("sum"):
+        f = rules["sum"]
+        flagged_keys = {x["key"] for x in flagged}
+        vals = [(get(r, key), get(r, f)) for r in rows]
+        out["sum"] = {"field": f, "all": round(sum(v or 0 for _, v in vals), 2), "flagged": round(sum(v or 0 for k, v in vals if k in flagged_keys), 2),
+                      "unknown": sum(v is None for _, v in vals)}
+    return out
 
 
 def main(argv=None):

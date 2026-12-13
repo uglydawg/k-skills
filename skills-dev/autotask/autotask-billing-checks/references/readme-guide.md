@@ -1,10 +1,10 @@
 # Billing Checks — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
-Checks Autotask time entries, charges and expenses before invoicing for entries that will bill wrongly or not at all.
+Checks Autotask time entries before invoicing for entries that may bill wrongly or not at all: no contract, an ended contract, nothing to bill, or no approval.
 
 ## What it never does
 
@@ -22,7 +22,8 @@ Checks Autotask time entries, charges and expenses before invoicing for entries 
 | Parameter | Default |
 |---|---|
 | `scope` | all open tickets the user can see, or the queues or companies the user names |
-| `window` | 7 days |
+| `window` | this month to date |
+| `approve_days` | 7 |
 | `max_hours` | 8 |
 | `top` | 25 |
 | `timezone` | the user's |

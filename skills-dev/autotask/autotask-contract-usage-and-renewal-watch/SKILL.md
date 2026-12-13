@@ -1,14 +1,14 @@
 ---
 name: "autotask-contract-usage-and-renewal-watch"
-description: "Watches Autotask contracts for block hours running out, overages and renewals coming up. Opens with a start-up note (version, expected wait). Read only: it runs nothing and changes nothing. A bundled script does every count and ranking, and unknown values are reported as not known, never as zero. Every answer states its scope, time window and coverage. Use this whenever the user asks about contract renewals, block hours left, overages, or contracts ending soon. For entries that bill wrongly, use autotask-billing-checks."
+description: "Watches Autotask contracts for renewals coming up and, where the hours bought are known, block hours running out. Opens with a start-up note (version, expected wait). Read only: it runs nothing and changes nothing. A bundled script does every count and ranking, and unknown values are reported as not known, never as zero. Every answer states its scope, time window and coverage. Use this whenever the user asks about contract renewals, block hours left, overages, or contracts ending soon. For entries that bill wrongly, use autotask-billing-checks."
 metadata:
-  version: "0.1.0"
-  last_updated: "2026-11-23"
+  version: "0.2.0"
+  last_updated: "2026-12-13"
   type: "Autotask Skill"
   stage: "alpha"
   execution: "read only"
   author: "Kaseya Automation Content Team"
-compatibility: "Requires the Autotask connector (autotask-mcp tool set). Python 3 for scripts/tally.py."
+compatibility: "Requires the Autotask connector (the public Autotask tool set: search_tickets, get_ticket, query_entity, get_entity, describe_entity). Python 3 for scripts/autotask_rows.py and scripts/tally.py."
 ---
 
 # Contract Usage and Renewal Watch
@@ -20,9 +20,9 @@ Which contracts are running out of hours or up for renewal soon?
 Before the first tool call, write this start-up note as a chat message:
 
 ```
-Contract Usage and Renewal Watch v0.1.0 · last updated 23 Nov 2026 · read only · Autotask
+Contract Usage and Renewal Watch v0.2.0 · last updated 13 Dec 2026 · read only · Autotask
 Developer note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
-Starting: reading active contracts for [scope]. Expect [a few | several] minutes. This Skill only reads.
+Starting: reading active contracts for [scope] and the time on block hour contracts. Expect [a few | several] minutes. This Skill only reads.
 Tip: say "autotask-contract-usage-and-renewal-watch readme" for the full guide and all parameters.
 ```
 
@@ -55,27 +55,33 @@ State every non-default value in the Coverage line.
 
 | Purpose | Tool | Notes |
 |---|---|---|
-| Contracts | `search_contracts`, `get_contract` | Active; type, end date, block hours. |
-| Usage | `search_time_entries` | Hours per contract in the period. |
+| Contracts | `query_entity` (Contracts) | Filter `status` `eq` the id labelled Active, plus `companyID` for the scope. Fields `id`, `contractName`, `companyID`, `contractType`, `startDate`, `endDate`, `estimatedHours`, `renewedContractID`. |
+| Picklists | `describe_entity` (Contracts) | Status and contract type ids; filters take ids, not labels. |
+| Usage | `query_entity` (TimeEntries) | Only for Block Hours contracts: `contractID` `in` their ids. Fields `id`, `contractID`, `dateWorked`, `hoursWorked`. |
+| Paging | `query_entity` | Filters look like `{"field": "id", "operator": "gt", "value": 0}`; a list value goes with `in`. Keep `limit` at 100 so a result stays under 50 KB (500 is the most). While `hasMore` is true, add the returned `nextPage` to the filters and read again before counting anything. An unknown field name fails the call: look it up with `describe_entity`. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 
 ## Data gathering
 
-1. **Read active contracts** in scope.
-2. **Read hours used** per contract in its current period.
-3. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
+1. **Read the active contracts** in scope.
+2. **Read the time entries** on the Block Hours contracts, all pages, from each contract's start.
+3. **Ask for the hours bought** on Block Hours contracts whose `estimatedHours` is 0, when the user wants usage. Put the figures in raw.json as `block_hours`: {"contract id": hours}. Without them usage is not known.
+4. **Build the rows in code:** save the `items` lists exactly as returned in one raw.json, as `contracts`, `time_entries` and, when given, `block_hours`. Leave out a list that was not read; never write an empty list for it. Run `python3 scripts/autotask_rows.py contract --data raw.json > rows.json`. It does the joins, sums and ages; never work them out yourself.
+5. **Count in code:** run `python3 scripts/tally.py --rules references/rules.json --data rows.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount. Details of a listed row come from rows.json.
 
 ## Reasoning
 
-- Usage percentage and days to end come from the script.
+- Usage percentage, hours left and days to end come from the script.
+- A contract already renewed is not flagged as ending. A contract past its end date that is still active is, with negative days.
 - A contract without an end date is listed, not counted as renewing.
+- Say where the hours bought came from: the contract's estimate or the user.
 
 ## Tool status
 
 | Needs | Today | Until it exists |
 |---|---|---|
-| Contract | Requested from the Autotask team for the official server | Uses the autotask-mcp tools where listed |
+| Contract blocks (hours bought and left) | Not in the connector | Uses the contract's estimated hours or the user's figure; otherwise not known |
 
 Requested tools are named in the Initiative's tool requests. This Skill never calls a tool the connector does not list; it does what the right-hand column says and states the gap in the Coverage line.
 
@@ -89,8 +95,8 @@ Requested tools are named in the Initiative's tool requests. This Skill never ca
 [One or two sentences, numbers in **bold**, all from the script.]
 
 ## Renewing soon
-| Contract | Company | Ends | Days |
-|---|---|---|---|
+| Contract | Company | Type | Ends | Days |
+|---|---|---|---|---|
 
 ## Running out
 | Contract | Company | Used % | Hours left |
@@ -106,7 +112,7 @@ Requested tools are named in the Initiative's tool requests. This Skill never ca
 [Two or three follow-up questions at this scope or the next one, as the user would type them.]
 
 ---
-**Coverage:** Contract Usage and Renewal Watch v0.1.0 (alpha) · [n of n] contracts read · [tools not available yet] · [non-default parameters]
+**Coverage:** Contract Usage and Renewal Watch v0.2.0 (alpha) · [n of n] contracts read · [tools not available yet] · [non-default parameters]
 ```
 
 Rules: numbers only from the script; unknown is "not known", never zero; no secrets, passwords or UDF values. When `html` is on, deliver the same content as a styled page.
@@ -127,4 +133,5 @@ Stop and say what happened when: the connector cannot be reached; the scope cann
 
 ## Changelog
 
+- 0.2.0 (13 Dec 2026) — Reads go through the tools the public Autotask connector lists (`query_entity`, `get_entity`, `describe_entity`) with its field names; the first version named tools that do not exist. A new script, `autotask_rows.py`, builds the rows. Block usage is checked only on Block Hours contracts and only when the hours bought are known. Renewed contracts are not flagged as ending.
 - 0.1.0 (23 Nov 2026) — first version. Draft for Q1B-AT-3 (Q1 2027 Phase 2). Not yet run against a live tenant.

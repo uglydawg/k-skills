@@ -1,10 +1,10 @@
 # Project Margin Check — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
-Checks Autotask projects for hours over estimate, expenses over budget, overdue tasks and margin below the MSP's floor.
+Checks Autotask projects for hours over estimate, overdue tasks, a passed end date and a planned margin below the MSP's floor.
 
 ## What it never does
 

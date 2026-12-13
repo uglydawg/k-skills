@@ -15,12 +15,21 @@
   },
   {
    "id": "response_due",
-   "label": "First response due within warning",
+   "label": "First response due within warning, none sent",
    "severity": "high",
    "when": {
-    "field": "first_response_due_hours",
-    "op": "lte",
-    "value": "$warn_hours"
+    "all": [
+     {
+      "field": "first_response_sent",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "field": "first_response_due_hours",
+      "op": "lte",
+      "value": "$warn_hours"
+     }
+    ]
    }
   },
   {
@@ -44,7 +53,10 @@
  "carry": [
   "ticketNumber",
   "company",
-  "priority"
+  "priority",
+  "status",
+  "waiting_hours",
+  "first_response_due_hours"
  ],
  "rank": [
   {

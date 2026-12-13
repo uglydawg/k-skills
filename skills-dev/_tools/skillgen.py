@@ -180,7 +180,7 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
     parts.append("## References\n\n" + "\n".join("- " + r for r in refs) + "\n")
     # changelog_newer: later entries, newest first; first_release: (version, date) when the first entry predates `version`
     first_v, first_date = s.get("first_release", (v, TODAY_HUMAN))
-    first = "%s (%s) — first version. %s Not yet run against a live tenant." % (first_v, first_date, s["changelog"])
+    first = "%s (%s) — first version. %s%s" % (first_v, first_date, s["changelog"], "" if s.get("live_note") and not s.get("first_release") else " Not yet run against a live tenant.")
     parts.append("## Changelog\n\n" + "\n".join("- " + c for c in s.get("changelog_newer", []) + [first]) + "\n")
     if s.get("rules_json") and "Python 3" not in parts[0]:
         pass
@@ -225,6 +225,8 @@ This is a very early alpha. Check results before acting on them, and report anyt
 
 
 def gaps_md(s):
+    # live_note: what a live check covered; replaces the "not yet run" line
+    COMMON_READ_GAPS = ([s["live_note"]] + globals()["COMMON_READ_GAPS"][1:]) if s.get("live_note") else globals()["COMMON_READ_GAPS"]
     if s.get("no_path") or s.get("ticket_writes"):
         items = s["gaps"] + COMMON_READ_GAPS + ["**Approval goes through the chat** and the connectors record the user's API key, not the person who approved."]
     elif s.get("handoff_runs"):
@@ -254,6 +256,8 @@ def write(s):
         import json
         os.makedirs(os.path.join(base, "scripts"), exist_ok=True)
         shutil.copy(os.path.join(here, "..", "_shared", "scripts", "tally.py"), os.path.join(base, "scripts", "tally.py"))
+        if s.get("rows_kind"):
+            shutil.copy(os.path.join(here, "..", "_shared", "scripts", "autotask_rows.py"), os.path.join(base, "scripts", "autotask_rows.py"))
         files = s["rules_json"] if all(k.endswith(".json") for k in s["rules_json"]) else {"rules.json": s["rules_json"]}
         for fname, rules in files.items():
             json.dump(rules, open(os.path.join(base, "references", fname), "w"), indent=1)
