@@ -16,8 +16,32 @@
      },
      {
       "field": "days_to_end",
+      "op": "gte",
+      "value": 0
+     },
+     {
+      "field": "days_to_end",
       "op": "lte",
       "value": "$renew_days"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ended",
+   "label": "Past its end date, still active, not renewed",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "renewed",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "field": "days_to_end",
+      "op": "lt",
+      "value": 0
      }
     ]
    }
@@ -92,7 +116,7 @@
    "dir": "desc"
   },
   {
-   "field": "label",
+   "field": "days_to_end",
    "dir": "asc"
   }
  ]

@@ -1,6 +1,6 @@
 # Project Margin Check — guide
 
-Version 0.2.0 · very early alpha · Kaseya Automation Content Team
+Version 0.3.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -21,7 +21,7 @@ Checks Autotask projects for hours over estimate, overdue tasks, a passed end da
 
 | Parameter | Default |
 |---|---|
-| `scope` | all open tickets the user can see, or the queues or companies the user names |
+| `scope` | all open projects except templates and proposals, or the companies the user names |
 | `margin_floor` | 30 |
 | `top` | 25 |
 | `timezone` | the user's |

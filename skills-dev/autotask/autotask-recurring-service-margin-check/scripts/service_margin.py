@@ -89,13 +89,14 @@ def main():
     code, color = verdict(lines, flagged, no_cost)
     json.dump({"verdict": {"code": code, "color": color},
                "contracts": {"active": len(active), "not_active": len(contracts) - len(active)},
-               "lines": dict(counts, with_cost=len(lines), cost_not_recorded=len(no_cost), no_current_period=no_period, outside_scope_or_inactive=outside),
+               "lines": dict(counts, with_cost=len(lines), cost_not_recorded=len(no_cost), no_cost_and_no_price=sum(not x["price_month"] for x in no_cost), no_current_period=no_period, outside_scope_or_inactive=outside),
                "loss_month": round(-sum(x["margin_month"] for x in lines if x["kind"] == "below_cost"), 2),
                "price_month_without_cost": round(sum(x["price_month"] for x in no_cost), 2),
                "rows": flagged[:p["top"]], "rows_cut": max(0, len(flagged) - p["top"]),
                "cost_not_recorded": no_cost[:p["top"]], "cost_not_recorded_cut": max(0, len(no_cost) - p["top"]),
+               "companies_cut": max(0, len(companies) - p["top"]),
                "companies": [{"company": k, "flagged_lines": n, "price_month": round(a, 2), "cost_month": round(b, 2), "margin_pct": round(100 * (a - b) / a, 1) if a else None}
-                             for k, (n, a, b) in sorted(companies.items(), key=lambda kv: (-kv[1][0], kv[1][1] - kv[1][2])) if n]},
+                             for k, (n, a, b) in sorted(companies.items(), key=lambda kv: (-kv[1][0], kv[1][1] - kv[1][2]))[:p["top"]]]},
               sys.stdout, indent=1, ensure_ascii=False)
     print()
 

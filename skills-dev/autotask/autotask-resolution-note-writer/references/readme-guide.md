@@ -1,6 +1,6 @@
 # Resolution Note Writer — guide
 
-Version 0.2.0 · very early alpha · Kaseya Automation Content Team
+Version 0.3.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -23,9 +23,10 @@ Writes resolution notes for Autotask tickets that are done or ready to close, fr
 
 | Parameter | Default |
 |---|---|
-| `scope` | all open tickets the user can see, or the queues or companies the user names |
+| `scope` | all finished and ready-to-close tickets, or the queues or companies the user names |
 | `window` | 7 days |
 | `quiet_days` | 3 |
+| `min_words` | 5 |
 | `top` | 25 |
 | `timezone` | the user's |
 | `html` | off |

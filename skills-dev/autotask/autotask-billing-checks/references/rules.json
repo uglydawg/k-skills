@@ -51,6 +51,30 @@
    }
   },
   {
+   "id": "billed_short",
+   "label": "Fewer hours to bill than worked",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "billable",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "hours_to_bill",
+      "op": "gt",
+      "value": 0
+     },
+     {
+      "field": "hours_not_billed",
+      "op": "gt",
+      "value": 0.1
+     }
+    ]
+   }
+  },
+  {
    "id": "not_approved",
    "label": "Billable, not approved in time",
    "severity": "medium",
@@ -96,7 +120,8 @@
   "company",
   "ticketNumber",
   "date",
-  "hours"
+  "hours",
+  "hours_to_bill"
  ],
  "sum": "hours",
  "rank": [
@@ -105,8 +130,8 @@
    "dir": "desc"
   },
   {
-   "field": "label",
-   "dir": "asc"
+   "field": "hours",
+   "dir": "desc"
   }
  ]
 }

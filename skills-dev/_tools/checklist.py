@@ -41,11 +41,13 @@ LIVE = {
     'drmm-site-to-autotask-mapping-check': ('Partial', '10 Dec; 21 sites, 10 get_site'),
     'drmm-backup-coverage-and-failure-review': ('Partial', '10 Dec; 1 site of 36 devices, All Server O/S of 84'),
 }
-# Reads and scripts ran on live data, but no assistant has run the whole Skill: not counted as live tested
-READS = {f: '13 Dec; reads and scripts only' for f in [
-    'autotask-customer-reply-drafting', 'autotask-resolution-note-writer', 'autotask-billing-checks', 'autotask-sla-forensics',
-    'autotask-contract-usage-and-renewal-watch', 'autotask-project-margin-check', 'autotask-timesheet-gap-check',
-    'autotask-recurring-service-margin-check', 'autotask-technician-workload-balance']}
+AUTOTASK_DEC = {  # run by an assistant on a demo tenant, figures checked against the raw rows; fixed after that run
+    'autotask-customer-reply-drafting': '332 tickets; no customer waiting there', 'autotask-resolution-note-writer': '1 ticket',
+    'autotask-billing-checks': '16 time entries', 'autotask-sla-forensics': '3,043 tickets',
+    'autotask-contract-usage-and-renewal-watch': '63 contracts; no known block hours', 'autotask-project-margin-check': '49 projects',
+    'autotask-timesheet-gap-check': '2 people', 'autotask-recurring-service-margin-check': '208 service lines',
+    'autotask-technician-workload-balance': '332 tickets, 631 tasks; tickets have no owner'}
+LIVE |= {f: ('Ran, then fixed', '14 Dec; ' + what) for f, what in AUTOTASK_DEC.items()}
 NOSCRIPT = {'drmm-morning-pulse', 'drmm-stale-and-ghost-devices', 'drmm-alert-noise-review', 'drmm-device-troubleshooter', 'drmm-run-quick-job'}
 ADD = ['drmm-agent-coverage-and-health', 'drmm-edr-and-defender-health', 'drmm-job-and-automation-run-review',
        'drmm-rogue-and-competing-tool-cleanup', 'drmm-shadow-ai-inventory', 'drmm-windows-10-exit-planner',
@@ -56,14 +58,14 @@ NAMES = dict(zip(ADD, ['Agent Coverage and Health', 'EDR and Defender Health', '
                        'Timesheet Gap Check', 'Recurring Service Margin Check', 'Technician Workload Balance']))
 ADD_FIX = set(ADD[:2] + ADD[3:4])
 Q4_NAMES = {find_folder(r) for r in rows if r['id'].startswith('Q4')} | set(ADD)
-UNIT = {f for f in folders if f in Q4_NAMES} - NOSCRIPT | set(READS)  # Q4 scripts all have tests; of Q1 only the six Autotask Skills do
+UNIT = {f for f in folders if f in Q4_NAMES} - NOSCRIPT | set(AUTOTASK_DEC)  # Q4 scripts all have tests; of Q1 only the six Autotask Skills do
 
 def cb(on, label=''): return f'<label><input type="checkbox"{" checked" if on else ""}> {label}</label>'
 
 def tr(id_, name, prod, kind, f, status, needs=''):
     lv = LIVE.get(f)
     unit = 'n/a (no script)' if f in NOSCRIPT else ('yes' if f in UNIT else 'no')
-    live = f'{lv[0]}<br><small>{lv[1]}</small>' if lv else f'Partial check<br><small>{READS[f]}</small>' if f in READS else 'not run'
+    live = f'{lv[0]}<br><small>{lv[1]}</small>' if lv else 'not run'
     return (f'<tr><td>{id_}</td><td><strong>{html.escape(name)}</strong><br><code>{f}</code></td><td>{prod}</td><td>{kind}</td><td>{status}</td>'
             f'<td>{cb(True, ver(f))}</td><td>{cb(unit != "no", unit)}</td><td>{cb(bool(lv), live)}</td><td>{html.escape(needs)}</td></tr>')
 

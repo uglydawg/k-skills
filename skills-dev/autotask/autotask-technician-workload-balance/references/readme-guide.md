@@ -1,6 +1,6 @@
 # Technician Workload Balance — guide
 
-Version 0.1.0 · very early alpha · Kaseya Automation Content Team
+Version 0.2.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -30,6 +30,7 @@ Shows how open tickets and planned project hours are spread over your technician
 | `horizon_days` | 14 |
 | `hours_per_day` | 6 |
 | `workdays` | Monday to Friday |
+| `timezone` | the user's, else UTC |
 | `top` | 25 |
 | `max_rows` | 3,000 |
 | `html` | off |

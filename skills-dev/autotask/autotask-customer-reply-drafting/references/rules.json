@@ -14,11 +14,69 @@
    }
   },
   {
-   "id": "response_due",
-   "label": "First response due within warning, none sent",
+   "id": "response_late",
+   "label": "First response late, none sent",
    "severity": "high",
    "when": {
     "all": [
+     {
+      "field": "has_customer_contact",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "first_response_sent",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "field": "first_response_due_hours",
+      "op": "lt",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "response_due",
+   "label": "First response due within warning, none sent",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "has_customer_contact",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "first_response_sent",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "field": "first_response_due_hours",
+      "op": "gte",
+      "value": 0
+     },
+     {
+      "field": "first_response_due_hours",
+      "op": "lte",
+      "value": "$warn_hours"
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_contact",
+   "label": "First response late or due, no customer on the ticket",
+   "severity": "low",
+   "when": {
+    "all": [
+     {
+      "field": "has_customer_contact",
+      "op": "eq",
+      "value": false
+     },
      {
       "field": "first_response_sent",
       "op": "eq",
@@ -64,7 +122,11 @@
    "dir": "desc"
   },
   {
-   "field": "label",
+   "field": "waiting_hours",
+   "dir": "desc"
+  },
+  {
+   "field": "first_response_due_hours",
    "dir": "asc"
   }
  ]

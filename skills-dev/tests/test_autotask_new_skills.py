@@ -29,13 +29,20 @@ class Timesheet(unittest.TestCase):
                          (["2026-12-11"], [{"date": "2026-12-08", "hours": 4}], 1, 1, 1))
         self.assertEqual(rows[2]["missing_days"], 5)
         self.assertEqual((out["people"]["checked"], out["people"]["active_without_any_entry"], out["people"]["left_out_api_or_inactive"]), (3, 1, 2))
-        self.assertEqual((out["verdict"]["code"], out["missing_by_day"]["2026-12-11"]), ("missing", 2))
+        self.assertEqual((out["verdict"]["code"], out["days_most_missed"], out["read"]["entries"]), ("missing", {}, 9))  # three people: too few for "most"
 
     def test_zone_holiday_and_empty(self):
         late = self.entry(1, "2026-12-09", created="2026-12-12T01:00:00Z")
         self.assertEqual(self.go([person(1)], [late], start="2026-12-09", end="2026-12-09", timezone="America/New_York")["verdict"]["code"], "clear")
         self.assertEqual(self.go([person(1)], [late], start="2026-12-09", end="2026-12-10", holidays=["2026-12-10"], late_days=3)["verdict"]["code"], "clear")
         self.assertEqual(self.go([person(1)], [])["verdict"]["code"], "nobody_logs")
+
+    def test_named_person_and_days_most_missed(self):
+        out = self.go([person(1), person(2)], [], people_ids=[1])
+        self.assertEqual((out["verdict"]["code"], [r["id"] for r in out["rows"]], out["rows"][0]["missing_days"]), ("missing", [1], 5))
+        e = self.entry
+        out = self.go([person(i) for i in range(4)], [e(i, "2026-12-%02d" % d) for i in range(4) for d in range(7, 12) if d != 9 and (i, d) != (0, 10)])
+        self.assertEqual(out["days_most_missed"], {"2026-12-09": 4})
 
 
 class Margin(unittest.TestCase):
@@ -53,11 +60,14 @@ class Margin(unittest.TestCase):
                          [(0, "below_cost", -100, -100), (5, "below_cost", -10, None), (1, "at_cost", 0, 0), (2, "under_floor", 10, 10)])
         self.assertEqual((out["loss_month"], out["price_month_without_cost"], out["rows"][0]["service"]), (110, 500, "Backup"))
         self.assertEqual([out["lines"][k] for k in ("ok", "cost_not_recorded", "no_current_period", "outside_scope_or_inactive")], [1, 1, 1, 1])
+        self.assertEqual(out["lines"]["no_cost_and_no_price"], 0)
         self.assertEqual((out["companies"][0]["flagged_lines"], out["verdict"]["code"]), (4, "below_cost"))
 
     def test_verdicts(self):
         dec = "2026-12-31T00:00:00Z"
         self.assertEqual(self.go([(1, 100, 90, dec)], margin_floor=5)["verdict"]["code"], "clear")
+        self.assertEqual(self.go([(1, 100, 50, dec), (1, 0, 0, dec)])["companies"], [{"company": "Acme", "flagged_lines": 0, "price_month": 100, "cost_month": 50, "margin_pct": 50}])
+        self.assertEqual(self.go([(1, 0, 0, dec)])["lines"]["no_cost_and_no_price"], 1)
         self.assertEqual(self.go([(1, 100, 90, dec)])["verdict"]["code"], "thin")
         self.assertEqual(self.go([(1, 100, 50, dec), (1, 100, 0, dec)])["verdict"]["code"], "clear_but_costs_missing")
         self.assertEqual(self.go([(1, 100, 0, dec)])["verdict"]["code"], "cost_not_recorded")
@@ -87,6 +97,10 @@ class Workload(unittest.TestCase):
     def test_other_verdicts(self):
         self.assertEqual(self.go([self.ticket(1)] * 9)["verdict"]["code"], "balanced")  # one owner: nobody to compare with
         self.assertEqual(self.go([self.ticket(None)])["verdict"]["code"], "unassigned")
+        task = dict(assignedResourceID=None, remainingHours=5, endDateTime="2026-12-12T00:00:00Z")
+        self.assertEqual(self.go([], [task])["verdict"]["code"], "unassigned")  # unowned tasks count too
+        late = lambda zone: run("autotask-technician-workload-balance", "workload.py", {"now": "2026-12-13T01:00:00Z", "params": {"timezone": zone}, "resources": [], "tickets": [], "tasks": [task]})["unassigned"]
+        self.assertEqual((late("America/New_York")["overdue_tasks"], late("UTC")["overdue_tasks"]), (0, 1))
         out = self.go([])
         self.assertEqual((out["verdict"]["code"], out["people"]["active_without_open_work"]), ("no_work", 3))
 

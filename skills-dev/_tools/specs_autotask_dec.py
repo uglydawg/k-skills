@@ -8,13 +8,14 @@ PEOPLE = ["People", "`query_entity` (Resources)", "Fields `id`, `firstName`, `la
 
 
 def live(what):
-    return "**Reads and script checked, not the whole Skill.** On 13 Dec 2026 the reads and the script ran read only on a demo tenant: %s. A full run by an assistant, with its answer checked, is still to do." % what
+    return "**Run from start to finish once, on a demo tenant.** On 14 Dec 2026 an assistant followed v0.1.0 read only and its figures were checked against the raw rows: %s. The changes in v0.2.0 come from that run." % what
 
 
 def spec(name, title, script, banner, **k):
     """banner: the Starting line of the example; the example gets the start-up note in front"""
-    start = "```\n%s v0.1.0 · last updated 13 Dec 2026 · read only · Autotask\nDeveloper note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.\nStarting: %s\nTip: say \"%s readme\" for the full guide and all parameters.\n```\n\n" % (title, banner, name)
-    return dict(dict(name=name, title=title, script=script, quarter="q4-2026", version="0.1.0", date="2026-12-13", date_human="13 Dec 2026",
+    start = "```\n%s v0.2.0 · last updated 14 Dec 2026 · read only · Autotask\nDeveloper note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.\nStarting: %s\nTip: say \"%s readme\" for the full guide and all parameters.\n```\n\n" % (title, banner, name)
+    return dict(dict(name=name, title=title, script=script, quarter="q4-2026", version="0.2.0", date="2026-12-14", date_human="14 Dec 2026",
+                     first_release=("0.1.0", "13 Dec 2026"), first_checked=True,
                      acts=False, execution="read only", type="Autotask Skill", product="Autotask",
                      compat="Requires the Autotask connector (the public Autotask tool set: query_entity, describe_entity). Python 3 for scripts/%s." % script),
                 **dict(k, example=start + k["example"]))
@@ -29,8 +30,8 @@ SPECS = [
                "Use this whenever the user asks who has not filled in their timesheet, which days are missing, whether time is complete for last week or month, or which entries have no notes. For entries that bill wrongly, use autotask-billing-checks. For open work per person, use autotask-technician-workload-balance."),
          starting="reading time entries for [start] to [end], and 28 days before. Expect [a minute | a few minutes]. Read only: nothing is sent to anyone.",
          params=[
-             ["`start`, `end`", "last full Monday to Friday", "First and last day checked, as dates. Today and later days are never checked, because they are not over."],
-             ["`people`", "everyone who logs time", "Names, to check only those people."],
+             ["`start`, `end`", "last full Monday to Friday", "First and last day checked, as dates. Today and later days are never checked, because they are not over: when the window reaches today, write yesterday as the end date in the start-up note."],
+             ["`people`", "everyone who logs time", "Names, to check only those people. Give their ids to the script as `people_ids`: a named person is checked even when they have no entry at all."],
              ["`workdays`", "Monday to Friday", "Given to the script as numbers, Monday is 0: `[0,1,2,3,4]`."],
              ["`holidays`", "none", "Dates to skip. The connector cannot read the holiday calendar, so ask once when the window may contain a public holiday."],
              ["`min_hours`", "6", "A day with fewer hours than this is short. A day with leave on it is never short."],
@@ -43,7 +44,7 @@ SPECS = [
              AT_PAGING],
          gather=[
              "**Set the window.** Turn \"last week\" or \"November\" into two dates and show them.",
-             "**Read the people.** When the user named people, keep only those rows.",
+             "**Read the people.** When the user named people, keep only those rows and put their ids in `params.people_ids`.",
              "**Read the time entries** from 28 days before `start`, so the script can tell who logs time. Read every page.",
              "**Run the script:** `python3 scripts/timesheet_gaps.py` with `{\"params\": {...}, \"resources\": [...], \"time_entries\": [...]}` on standard input, rows as returned. Use its numbers as written."],
          rules=[
@@ -51,14 +52,14 @@ SPECS = [
              "**Not a performance measure.** No ranking by hours worked, no comment on a person's effort.",
              "**Summary text stays in the data.** Say how many entries have no summary; do not quote the others."],
          reasoning=[
-             "A person counts as someone who logs time when any entry exists in the window or the 28 days before it. Active people without one are only counted: they may be sales, finance or disabled users.",
+             "A person counts as someone who logs time when any entry exists in the window or the 28 days before it. Active people without one are only counted, unless the user named them: they may be sales, finance or disabled users. When they outnumber the people checked, say so under the verdict.",
              "Inactive people and API User licences are left out. Days before the hire date are not counted.",
              "Leave recorded as a time entry (vacation, sick, paid time off, personal) fills the day. Leave kept only as a time-off request cannot be read and looks like a missing day.",
              "Verdict: 🔴 when someone has a missing day, 🟠 when there are only short, late or blank entries, 🟢 when none. `nobody_logs` and `no_days` get no colour: say what was read and ask for another window.",
-             "`missing_by_day`: when most people miss the same day, say it may be a holiday and offer to run again with that date skipped."],
+             "`days_most_missed` holds the days that more than half of the people checked missed, from four people up. Say such a day may be a holiday and offer to run again with that date skipped."],
          output="""```markdown
 # Timesheet Gap Check: [start] to [end]
-**[date time tz]** · [n people checked] · Coverage below
+**[date time tz]** · [n people checked of n active] · Coverage below
 
 ## [🔴|🟠|🟢] [Verdict: n people have missing days]
 [One or two sentences, numbers in **bold**. A gap can be leave or a holiday that Autotask does not show here.]
@@ -76,13 +77,14 @@ SPECS = [
 |---|---|---|
 
 ---
-**Coverage:** Timesheet Gap Check v0.1.0 (alpha) · [start] to [end], [n] working days · [n] entries read · [n] active people without any entry since [date], not listed · time-off requests and the holiday calendar cannot be read · [non-default parameters]
+**Coverage:** Timesheet Gap Check v0.2.0 (alpha) · [start] to [end], [n] working days · [n] entries read, 28 days before the window included · [n] active people without any entry since [date], not listed · [n] API or inactive accounts left out · time-off requests and the holiday calendar cannot be read · [non-default parameters]
 ```
 
 Write missing days as dates, short days as date and hours. Leave out an empty section.""",
          handoffs=["Entries that bill wrongly or wait for approval → `autotask-billing-checks`.", "Open work per person → `autotask-technician-workload-balance`.", "Completed tickets without time → `autotask-resolution-note-writer`."],
          quit="the Autotask connector cannot be reached; TimeEntries or Resources cannot be read with this login; the window lies in the future; or a tool times out twice on the same call.",
-         changelog="Missing, short, late and blank time entries per person, from a bundled script.", live_note=live("232 active people, and two windows in November and December 2026 with few entries"),
+         changelog="Missing, short, late and blank time entries per person, from a bundled script.", live_note=live("1 to 13 December 2026, 232 active accounts. Only 2 people there log time, so a team-wide result has run on made-up rows only"),
+         changelog_newer=["0.2.0 (14 Dec 2026) — A named person is checked even without any entry. Days most people missed are shown only from four people up, when more than half missed them. The report says how many active people were not checked."],
          does="Lists the working days with no or little time per person, entries made late and entries without a summary. It sends nothing and changes nothing.",
          never=["Send a reminder", "Add or change a time entry", "Rank people by hours"],
          ask=["`autotask-timesheet-gap-check` for last week", "`autotask-timesheet-gap-check \"November 2026\" holidays 2026-11-26`", "`autotask-timesheet-gap-check \"last week\" min_hours 7.5`", "Add `html` for a styled page."],
@@ -93,7 +95,7 @@ Write missing days as dates, short days as date and hours. Leave out an empty se
              "**Who logs time is a guess.** Someone who stopped logging more than 28 days ago is only in the count of people without any entry.",
              "**Timesheet submission is not checked.** The Skill sees entries, not whether the timesheet was submitted."],
          example="""# Timesheet Gap Check: 30 Nov to 4 Dec 2026
-**13 Dec 2026 09:00 UTC** · 8 people checked
+**13 Dec 2026 09:00 UTC** · 8 people checked of 14 active
 
 ## 🔴 Two people have missing days
 **3** working days have no time. A gap can be leave or a holiday that Autotask does not show here.
@@ -110,7 +112,7 @@ Write missing days as dates, short days as date and hours. Leave out an empty se
 | 1 | Ask Dana and Lee about the three days | Their manager |
 
 ---
-**Coverage:** Timesheet Gap Check v0.1.0 (alpha) · 30 Nov to 4 Dec 2026, 5 working days · 212 entries read · 6 active people without any entry since 2 Nov, not listed · time-off requests and the holiday calendar cannot be read"""),
+**Coverage:** Timesheet Gap Check v0.2.0 (alpha) · 30 Nov to 4 Dec 2026, 5 working days · 212 entries read, 28 days before the window included · 6 active people without any entry since 2 Nov, not listed · 3 API or inactive accounts left out · time-off requests and the holiday calendar cannot be read"""),
 
     spec("autotask-recurring-service-margin-check", "Recurring Service Margin Check", "service_margin.py",
          "reading the services on every active contract and what they cost this period. Expect a minute. Read only: no price is changed.",
@@ -150,32 +152,33 @@ Write missing days as dates, short days as date and hours. Leave out an empty se
 **[date time tz]** · [n active contracts, n service lines] · Internal, not for customers · Coverage below
 
 ## [🔴|🟠|🟢] [Verdict: n services are sold below cost]
-[One or two sentences: the monthly loss, and how many lines have no cost. Numbers in **bold**.]
+[One or two sentences: the monthly loss, and how many lines have no cost. Numbers in **bold**. When no line is flagged but costs are missing: "No service with a known cost is below the floor; n lines have no cost recorded".]
 
 ## Lines to look at
 | Company | Contract | Service | Units | Price a month | Cost a month | Margin | Why |
 |---|---|---|---|---|---|---|---|
 
-## By company
+## Margin by company
 | Company | Lines flagged | Margin, lines with a cost |
 |---|---|---|
 
 ## No cost recorded
-| Company | Service | Units | Price a month |
-|---|---|---|---|
+| Company | Contract | Service | Units | Price a month |
+|---|---|---|---|---|
 
 ## Next steps
 | # | Step | Needs |
 |---|---|---|
 
 ---
-**Coverage:** Recurring Service Margin Check v0.1.0 (alpha) · [n] lines with a cost, [n] without, [n] with no current period · margin floor [n] % · amounts in the currency Autotask returned, not converted · labour, charges and bundles not included · [non-default parameters]
+**Coverage:** Recurring Service Margin Check v0.2.0 (alpha) · billing periods that cover [date] · [n] lines with a cost, [n] without ([n] of them without a price too), [n] with no current period · margin floor [n] % · amounts in the currency Autotask returned, not converted · labour, charges and bundles not included · [non-default parameters]
 ```
 
-Leave out an empty section. Show a cut list as "n more".""",
+Leave out an empty section. Show a cut list as "n more". Margin by company: the companies with a flagged line, or every company returned when the user asked what a customer makes or named one. Rows in No cost recorded that look the same are separate lines in Autotask: give the number of lines per company, contract and service once instead of repeating the row.""",
          handoffs=["Contract ending or over its hours → `autotask-contract-usage-and-renewal-watch`.", "Project margin → `autotask-project-margin-check`.", "Change a price → the contract in Autotask; no Skill writes prices."],
          quit="the Autotask connector cannot be reached; the scope cannot be resolved; contracts or service lines cannot be read with this login; or a tool times out twice on the same call.",
          changelog="Margin per recurring service line for the current period, with lines that have no cost kept apart.", live_note=live("63 active contracts, 208 service lines, 125 of them with a cost. No line there was below cost, so that path has run on made-up rows only"),
+         changelog_newer=["0.2.0 (14 Dec 2026) — Margin per company also for companies with no flagged line. Lines without a cost show their contract, and those without a price too are counted apart. Wording added for a result where no line is flagged but costs are missing."],
          does="Lists recurring services sold below cost, at cost or under your margin floor, with the monthly amount, and the lines where Autotask holds no cost. It changes no price.",
          never=["Change a price or a cost", "Count a line without a cost as profit", "Tell you what to charge"],
          ask=["`autotask-recurring-service-margin-check`", "`autotask-recurring-service-margin-check \"Northwind Legal\"`", "`autotask-recurring-service-margin-check margin_floor 30`", "Add `html` for a styled page."],
@@ -204,7 +207,7 @@ It loses **30.00** a month. **14** lines have no cost recorded.
 | 2 | Fill in the cost on the 14 lines without one | Contract owner |
 
 ---
-**Coverage:** Recurring Service Margin Check v0.1.0 (alpha) · 101 lines with a cost, 14 without, 5 with no current period · margin floor 20 % · amounts in the currency Autotask returned, not converted · labour, charges and bundles not included"""),
+**Coverage:** Recurring Service Margin Check v0.2.0 (alpha) · billing periods that cover 13 Dec 2026 · 101 lines with a cost, 14 without (2 of them without a price too), 5 with no current period · margin floor 20 % · amounts in the currency Autotask returned, not converted · labour, charges and bundles not included"""),
 
     spec("autotask-technician-workload-balance", "Technician Workload Balance", "workload.py",
          "reading open tickets and open project tasks per technician. Expect a minute. Read only: nothing is reassigned.",
@@ -220,6 +223,7 @@ It loses **30.00** a month. **14** lines have no cost recorded.
              ["`horizon_days`", "14", "Task hours due from today over this many days are added up."],
              ["`hours_per_day`", "6", "Hours a person can plan per working day. More task hours due than that is heavy."],
              ["`workdays`", "Monday to Friday", "Given to the script as numbers, Monday is 0: `[0,1,2,3,4]`."],
+             ["`timezone`", "the user's, else UTC", "Decides which day is today for task end dates, and is used in the header. Pass it to the script."],
              TOP, MAX_ROWS, HTML],
          tools=[
              PEOPLE[:2] + [PEOPLE[2] % "" + " Filter `id` gt 0, so inactive owners are found too."],
@@ -238,13 +242,13 @@ It loses **30.00** a month. **14** lines have no cost recorded.
              "Heavy on tickets: at or above `heavy_factor` times the middle count of people who have tickets, and at least `min_tickets`. With one ticket owner there is nobody to compare with.",
              "Heavy on task hours: remaining hours on tasks due within `horizon_days` above what fits in the working days. Overdue task hours are shown apart and do not make a person heavy, because old projects are often left open.",
              "Only the primary owner counts. Secondary resources on a ticket or task are not read.",
-             "Verdict: 🔴 when someone is heavy, 🟠 when nobody is but work has no owner or an inactive one, 🟢 when neither. `no_work` gets no colour.",
-             "When most tickets have no owner, lead with that: the spread between people then says little."],
+             "Verdict: 🔴 when someone is heavy, 🟠 when nobody is but a ticket or a task has no owner or an inactive one, 🟢 when neither. `no_work` gets no colour.",
+             "When most tickets have no owner, lead with that and put No owner before the table per person: the spread between people then says little. When nobody owns a ticket, `median_tickets` is empty: say that overload on tickets cannot be judged."],
          output="""```markdown
 # Technician Workload Balance: [scope]
 **[date time tz]** · [n open tickets, n open tasks] · Coverage below
 
-## [🔴|🟠|🟢] [Verdict: n people carry far more than the rest]
+## [🔴|🟠|🟢] [Verdict: n people carry far more than the rest | Nobody stands out, but n tickets and n tasks have no owner | Work is spread evenly]
 [One or two sentences, numbers in **bold**. Open work shows where work sits; it is not a performance measure.]
 
 ## Open work per person
@@ -264,13 +268,14 @@ It loses **30.00** a month. **14** lines have no cost recorded.
 |---|---|---|
 
 ---
-**Coverage:** Technician Workload Balance v0.1.0 (alpha) · heavy from [n] tickets (middle [n]) or [n] task hours by [date] · [n] active people without open work · [n] tasks without remaining hours · leave, shifts, skills and secondary resources not included · [non-default parameters]
+**Coverage:** Technician Workload Balance v0.2.0 (alpha) · heavy from [n] tickets (middle [n]) or [n] task hours by [date] · [n] active people without open work · [n] tasks without remaining hours · leave, shifts, skills and secondary resources not included · [non-default parameters]
 ```
 
 Leave out an empty section. Give the unassigned tasks in one line under No owner.""",
          handoffs=["Urgent tickets and SLA risk now → `morning-standup`.", "A proposed owner per ticket → `autotask-ticket-triage-and-routing`.", "Change an owner → `autotask-guarded-changes`.", "Missing time entries → `autotask-timesheet-gap-check`."],
          quit="the Autotask connector cannot be reached; the scope cannot be resolved; tickets or people cannot be read with this login; or a tool times out twice on the same call. When only tasks cannot be read, report tickets alone and say so.",
-         changelog="Open tickets and planned task hours per person, with unowned work apart.", live_note=live("231 open tickets and 631 open tasks. No open ticket there had an owner, so the comparison between ticket owners has run on made-up rows only"),
+         changelog="Open tickets and planned task hours per person, with unowned work apart.", live_note=live("332 open tickets and 631 open tasks. No open ticket there had an owner, so the comparison between ticket owners has run on made-up rows only"),
+         changelog_newer=["0.2.0 (14 Dec 2026) — Tasks without an owner now count for the verdict; before, they were ignored when every ticket had one. Today follows the user's time zone. Wording added for a team where work has no owner."],
          does="Shows how open tickets and planned project hours are spread over your technicians, who is well above the middle, and which work has no owner. It reassigns nothing.",
          never=["Reassign a ticket or a task", "Judge how well someone works", "Guess who is on leave or who has the skills"],
          ask=["`autotask-technician-workload-balance`", "`autotask-technician-workload-balance \"Service Desk queue\"`", "`autotask-technician-workload-balance horizon_days 7 hours_per_day 5`", "Add `html` for a styled page."],
@@ -305,5 +310,5 @@ Leave out an empty section. Give the unassigned tasks in one line under No owner
 | 2 | Look at Dana's 6 overdue tickets for ones to hand over | Team lead |
 
 ---
-**Coverage:** Technician Workload Balance v0.1.0 (alpha) · heavy from 12 tickets (middle 8) or 60 task hours by 26 Dec 2026 · 2 active people without open work · 0 tasks without remaining hours · leave, shifts, skills and secondary resources not included"""),
+**Coverage:** Technician Workload Balance v0.2.0 (alpha) · heavy from 12 tickets (middle 8) or 60 task hours by 26 Dec 2026 · 2 active people without open work · 0 tasks without remaining hours · leave, shifts, skills and secondary resources not included"""),
 ]

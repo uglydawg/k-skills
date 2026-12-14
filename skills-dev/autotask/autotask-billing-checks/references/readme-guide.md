@@ -1,6 +1,6 @@
 # Billing Checks — guide
 
-Version 0.2.0 · very early alpha · Kaseya Automation Content Team
+Version 0.3.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -21,7 +21,7 @@ Checks Autotask time entries before invoicing for entries that may bill wrongly 
 
 | Parameter | Default |
 |---|---|
-| `scope` | all open tickets the user can see, or the queues or companies the user names |
+| `scope` | all time entries in the window, or the companies the user names |
 | `window` | this month to date |
 | `approve_days` | 7 |
 | `max_hours` | 8 |

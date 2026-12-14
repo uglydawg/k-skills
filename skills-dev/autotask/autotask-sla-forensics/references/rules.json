@@ -24,6 +24,25 @@
    }
   },
   {
+   "id": "response_at_close",
+   "label": "Missed, first response recorded only at resolution",
+   "severity": "low",
+   "when": {
+    "all": [
+     {
+      "field": "missed",
+      "op": "eq",
+      "value": true
+     },
+     {
+      "field": "response_only_at_resolution",
+      "op": "eq",
+      "value": true
+     }
+    ]
+   }
+  },
+  {
    "id": "reassigned",
    "label": "Missed, and reassigned more than twice",
    "severity": "medium",
@@ -64,13 +83,15 @@
  ],
  "top": "$top",
  "defaults": {
-  "top": 25
+  "top": 25,
+  "group": "company"
  },
- "group_by": "queue",
+ "group_by": "$group",
  "carry": [
   "ticketNumber",
   "company",
   "priority",
+  "worst_late_hours",
   "first_response_late_hours",
   "resolution_late_hours",
   "longest_status",
@@ -83,8 +104,8 @@
    "dir": "desc"
   },
   {
-   "field": "label",
-   "dir": "asc"
+   "field": "worst_late_hours",
+   "dir": "desc"
   }
  ]
 }

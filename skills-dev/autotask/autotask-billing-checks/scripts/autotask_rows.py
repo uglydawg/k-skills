@@ -18,7 +18,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 # Notes the platform writes. They say nothing about who spoke last.
-SYSTEM_NOTES = {"RMM Note", "Workflow Rule Action Note", "Workflow Rule Note - Task", "Outsource Workflow Note",
+SYSTEM_NOTES = {"RMM Note", "BDR Note", "Workflow Rule Action Note", "Workflow Rule Note - Task", "Outsource Workflow Note",
                 "Duplicate Ticket Note", "Absorbed Another Ticket", "Merged Into Ticket", "Copied to Project", "Forward/Modify Note"}
 STATUS_LINE = re.compile(r"Status changed from (?P<old>.+?)\s*[\r\n]+\s*Time in status:\s*(?P<time>.*?)\s+to (?P<new>.+)", re.S)
 
@@ -69,6 +69,13 @@ def person_notes(notes):
     return sorted((n for n in notes if name(n.get("noteType")) not in SYSTEM_NOTES and n.get("createDateTime")), key=lambda n: n["createDateTime"])
 
 
+def has_customer(ticket):
+    """A ticket without a contact, or on the MSP's own company (always id 0), has no customer to answer."""
+    if rid(ticket.get("companyID")) == 0:
+        return False
+    return bool(ticket["contactID"]) if "contactID" in ticket else None  # None: the field was not read
+
+
 def reply(raw, now):
     notes = by(raw.get("notes"), "ticketID")
     for t in raw["tickets"]:
@@ -80,7 +87,7 @@ def reply(raw, now):
         # A reply by email can arrive without a contact on the note; the account's own status still says so.
         if who != "customer" and re.search(r"customer (has )?(replied|responded|updated)", name(t.get("status")) or "", re.I):
             who, since = "customer", when(t.get("lastActivityDate"))
-        yield dict(ticket_base(t), newest_note_by=who, waiting_hours=hours(since, now) if who == "customer" else 0 if who else None,
+        yield dict(ticket_base(t), has_customer_contact=has_customer(t), newest_note_by=who, waiting_hours=hours(since, now) if who == "customer" else 0 if who else None,
                    first_response_sent=bool(t.get("firstResponseDateTime")),
                    first_response_due_hours=hours(now, when(t.get("firstResponseDueDateTime"))))
 
@@ -90,10 +97,13 @@ def resolution(raw, now):
     for t in raw["tickets"]:
         done = when(t.get("completedDate"))
         noted = [when(n["createDateTime"]) for n in person_notes(notes[t["id"]])]
-        touched = [d for d in noted if done and d <= done] + [when(t.get("createDate"))]
+        before = [d for d in noted if not done or d <= done]
+        touched = before + [when(t.get("createDate"))]
         last = max(filter(None, touched), default=None)
         quiet = hours(last, done) if "notes" in raw else None
-        yield dict(ticket_base(t), completed=t.get("completedDate"), resolution=(t.get("resolution") or "").strip() or None,
+        text = (t.get("resolution") or "").strip()
+        yield dict(ticket_base(t), completed=t.get("completedDate"), resolution=text or None, resolution_words=len(text.split()),
+                   notes_by_people=len(before) if "notes" in raw else None,
                    time_entries=len(time[t["id"]]) if "time_entries" in raw else None,
                    days_without_note_before_completion=None if quiet is None else round(quiet / 24, 1))
 
@@ -107,9 +117,11 @@ def billing(raw, now):
         worked, ended = when(e.get("dateWorked")), when((contract or {}).get("endDate"))
         # No contract at all cannot be past its end; a contract that was not read is not known.
         expired = False if not e.get("contractID") else None if not (worked and ended) else worked.date() > ended.date()
+        done, bill = e.get("hoursWorked"), e.get("hoursToBill")
         yield {"id": e["id"], "company": name((parent or contract or {}).get("companyID")), "ticketNumber": (parent or {}).get("ticketNumber"),
                "summary": (parent or {}).get("title") or (parent or {}).get("projectName") or "Time entry %s" % e["id"],
-               "date": (e.get("dateWorked") or "")[:10], "hours": e.get("hoursWorked"), "hours_to_bill": e.get("hoursToBill"),
+               "date": (e.get("dateWorked") or "")[:10], "hours": done, "hours_to_bill": bill,
+               "hours_not_billed": None if done is None or bill is None else round(max(0, done - bill), 2),
                "billable": None if e.get("isNonBillable") is None else not e["isNonBillable"],
                "contract_id": rid(e.get("contractID")), "contract_ended_before_entry": expired, "approved": bool(e.get("billingApprovalDateTime"))}
 
@@ -124,9 +136,10 @@ def contract(raw, now):
     time, bought = by(raw.get("time_entries"), "contractID"), {str(k): v for k, v in (raw.get("block_hours") or {}).items()}
     for c in raw["contracts"]:
         start, end = when(c.get("startDate")), when(c.get("endDate"))
-        used = hours_since(time[c["id"]], start) if "time_entries" in raw else None
-        have = bought.get(str(c["id"])) or c.get("estimatedHours") or None
         kind = name(c.get("contractType"))
+        # time is read for block contracts only, so for the others it is not known, not 0
+        used = hours_since(time[c["id"]], start) if "time_entries" in raw and kind == "Block Hours" else None
+        have = bought.get(str(c["id"])) or c.get("estimatedHours") or None
         yield {"id": c["id"], "name": c.get("contractName"), "company": name(c.get("companyID")), "type": kind, "end_date": c.get("endDate"),
                "days_to_end": (end.date() - now.date()).days if end else None, "renewed": bool(c.get("renewedContractID")),
                "block": kind == "Block Hours", "hours_used": used, "hours_bought": have,
@@ -193,7 +206,9 @@ def sla(raw, now):
         moves, reopened, spent = history_facts(history[t["id"]]) if t["id"] in history else (None, None, {})
         longest = max(spent, key=spent.get) if spent else None
         missed = None if response is None and resolved is None else response is False or resolved is False
-        yield dict(ticket_base(t), missed=missed, first_response_met=response, first_response_late_hours=response_late, resolution_met=resolved,
+        answered, closed = when(t.get("firstResponseDateTime")), when(t.get("resolvedDateTime"))
+        yield dict(ticket_base(t), missed=missed, worst_late_hours=max((h for h in (response_late, resolved_late) if h is not None), default=None),
+                   response_only_at_resolution=bool(answered) and answered == closed, first_response_met=response, first_response_late_hours=response_late, resolution_met=resolved,
                    resolution_late_hours=resolved_late, reassignments=moves, reopened=reopened, longest_status=longest,
                    longest_status_hours=round(spent[longest], 1) if longest else None)
 

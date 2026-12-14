@@ -3,7 +3,7 @@
 Invented values. Hostnames and sites are made up. Shows the shape, not live data.
 
 ```
-Technician Workload Balance v0.1.0 · last updated 13 Dec 2026 · read only · Autotask
+Technician Workload Balance v0.2.0 · last updated 14 Dec 2026 · read only · Autotask
 Developer note: very early alpha release by the Kaseya Automation Content Team. Check results before acting on them, and report anything odd.
 Starting: reading open tickets and open project tasks per technician. Expect a minute. Read only: nothing is reassigned.
 Tip: say "autotask-technician-workload-balance readme" for the full guide and all parameters.
@@ -34,4 +34,4 @@ Tip: say "autotask-technician-workload-balance readme" for the full guide and al
 | 2 | Look at Dana's 6 overdue tickets for ones to hand over | Team lead |
 
 ---
-**Coverage:** Technician Workload Balance v0.1.0 (alpha) · heavy from 12 tickets (middle 8) or 60 task hours by 26 Dec 2026 · 2 active people without open work · 0 tasks without remaining hours · leave, shifts, skills and secondary resources not included
+**Coverage:** Technician Workload Balance v0.2.0 (alpha) · heavy from 12 tickets (middle 8) or 60 task hours by 26 Dec 2026 · 2 active people without open work · 0 tasks without remaining hours · leave, shifts, skills and secondary resources not included

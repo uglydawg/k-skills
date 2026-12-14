@@ -6,9 +6,9 @@
 Input, rows exactly as `query_entity` returned them:
     {"params": {"start": "2026-12-01", "end": "2026-12-12", ...}, "resources": [...], "time_entries": [...]}
 Params: start, end (required, inclusive), workdays ([0-4], Monday is 0), holidays ([]), min_hours (6),
-late_days (2), timezone ("UTC"), top (25).
+late_days (2), timezone ("UTC"), top (25), people_ids ([], people the user named).
 time_entries should start 28 days before `start`: a person counts as someone who logs time when they have
-any entry in what was read. The others are only counted.
+any entry in what was read, or when they are in people_ids. The others are only counted.
 """
 import json
 import sys
@@ -44,7 +44,7 @@ def verdict(days, logging, missing_people, gaps):
 
 def main():
     raw = json.load(sys.stdin)
-    p = dict({"workdays": [0, 1, 2, 3, 4], "holidays": [], "min_hours": 6, "late_days": 2, "timezone": "UTC", "top": 25}, **raw.get("params", {}))
+    p = dict({"workdays": [0, 1, 2, 3, 4], "holidays": [], "min_hours": 6, "late_days": 2, "timezone": "UTC", "top": 25, "people_ids": []}, **raw.get("params", {}))
     if "start" not in p or "end" not in p:
         sys.exit("params need start and end, as YYYY-MM-DD")
     start, end, zone = day(p["start"]), day(p["end"]), ZoneInfo(p["timezone"])
@@ -57,7 +57,7 @@ def main():
     for e in raw["time_entries"]:
         entries[rid(e.get("resourceID"))].append(e)
     people = [r for r in raw["resources"] if r.get("isActive") and label(r.get("licenseType")) != "API User"]
-    logging = [r for r in people if r["id"] in entries]
+    logging = [r for r in people if r["id"] in entries or r["id"] in p["people_ids"]]  # a named person is checked even without any entry
 
     rows, totals = [], Counter()
     for r in logging:
@@ -91,13 +91,15 @@ def main():
                   key=lambda x: (-x["missing_days"], -x["short_days"], -x["late_entries"], -x["blank_summaries"], x["name"].casefold()))
     missing_people = sum(1 for x in rows if x["missing_days"])
     code, color = verdict(days, logging, missing_people, gaps)
+    by_day = {d.isoformat(): sum(d.isoformat() in x["missing"] for x in rows) for d in days}
     json.dump({"verdict": {"code": code, "color": color},
                "window": {"start": start.isoformat(), "end": end.isoformat(), "working_days": len(days)},
                "people": {"checked": len(logging), "with_gaps": len(gaps), "with_missing_days": missing_people,
                           "active_without_any_entry": len(people) - len(logging),
                           "left_out_api_or_inactive": len(raw["resources"]) - len(people)},
+               "read": {"entries": len(raw["time_entries"])},
                "totals": dict(totals), "rows": gaps[:p["top"]], "rows_cut": max(0, len(gaps) - p["top"]),
-               "missing_by_day": {d.isoformat(): n for d in days if (n := sum(d.isoformat() in x["missing"] for x in rows))}}, sys.stdout, indent=1, ensure_ascii=False)
+               "days_most_missed": {d: n for d, n in by_day.items() if len(rows) > 3 and n > len(rows) / 2}}, sys.stdout, indent=1, ensure_ascii=False)
     print()
 
 

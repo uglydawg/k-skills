@@ -8,12 +8,17 @@ COMPAT = {
     "IT Glue": "Requires the IT Glue connector (itglue-mcp tool set).",
     "Trifecta": "Requires the Datto RMM, Autotask and IT Glue connectors (drmm v0.4.0, autotask-mcp and itglue-mcp tool sets).",
 }
-AT_PAGING = ["Paging", "`query_entity`", "Filters look like `{\"field\": \"id\", \"operator\": \"gt\", \"value\": 0}`; a list value goes with `in`. Keep `limit` at 100 so a result stays under 50 KB (500 is the most). While `hasMore` is true, add the returned `nextPage` to the filters and read again before counting anything. An unknown field name fails the call: look it up with `describe_entity`."]
-AT_LIVE = "**Reads and scripts checked, not the whole Skill.** On 13 Dec 2026 the reads and both scripts ran read only on a demo tenant. A full run by an assistant, with its answer checked, is still to do."
+AT_PAGING = ["Paging", "`query_entity`", "Filters look like `{\"field\": \"id\", \"operator\": \"gt\", \"value\": 0}`; a list value goes with `in`. Keep `limit` at 100, and at 70 for Tickets, so a result stays under 50 KB (500 is the most). While `hasMore` is true, add the returned `nextPage` to the filters and read again before counting anything. An unknown field name fails the call: look it up with `describe_entity`."]
+AT_COLOR = "Verdict colour: 🔴 when the script flagged a row with a high severity flag, 🟠 when only medium or low flags or unknown values are left, 🟢 when neither. No colour when nothing was read."
 
 
-def at_rev(extra):
-    return ("0.2.0", "2026-12-13", "13 Dec 2026", "Reads go through the tools the public Autotask connector lists (`query_entity`, `get_entity`, `describe_entity`) with its field names; the first version named tools that do not exist. A new script, `autotask_rows.py`, builds the rows. " + extra)
+def at_live(what):
+    return "**Run from start to finish once, on a demo tenant.** On 14 Dec 2026 an assistant followed v0.2.0 read only and its figures were checked against the raw rows: %s The changes in v0.3.0 come from that run. Its scripts were run again on the same rows; a full run of v0.3.0 is still to do." % what
+
+
+def at_rev(extra, new):
+    """extra: what else v0.2.0 changed; new: what v0.3.0 changed"""
+    return ("0.3.0", "2026-12-14", "14 Dec 2026", ["0.3.0 (14 Dec 2026) — " + new, "0.2.0 (13 Dec 2026) — Reads go through the tools the public Autotask connector lists (`query_entity`, `get_entity`, `describe_entity`) with its field names; the first version named tools that do not exist. A new script, `autotask_rows.py`, builds the rows. " + extra])
 
 
 TYPE = {"Datto RMM": "Datto RMM Skill", "Autotask": "Autotask Skill", "IT Glue": "IT Glue Skill", "Trifecta": "Trifecta Skill"}
@@ -28,13 +33,13 @@ SCOPE_DEFAULT = {
 def mk(sid, name, title, product, phase, kind, question, what, use, other, starting, tools, gather, reasoning,
        rules_json, sections, verdict, handoffs, never, gaps, example_lines, tool_status=None, params=None,
        scope=None, rules=None, entity="item", window=True, quit_extra="", does=None, ask=None, mode=None,
-       rows_kind=None, rows_lists="", rev=None, live_note=None):
+       rows_kind=None, rows_lists="", rev=None, live_note=None, scope_default=None):
     """kind: 'find' (read only), 'run' (fixes handed to drmm-run-quick-job), 'ticket' (drafts; writes through guarded paths).
-    rows_kind: autotask_rows.py builds the rows from the raw lists named in rows_lists. rev: (version, date, human date, changelog line) after 0.1.0."""
+    rows_kind: autotask_rows.py builds the rows from the raw lists named in rows_lists. rev: (version, date, human date, changelog lines, newest first) after 0.1.0."""
     v, date, date_h = rev[:3] if rev else ("0.1.0", DATE, DATE_H)
     many = "entries" if entity == "entry" else entity + "s"
     quarter = "q1-2027-phase-1" if phase == 1 else "q1-2027-phase-2"
-    p = [["`scope`", SCOPE_DEFAULT[product], "What the Skill reads. Ask if a required scope is missing."]]
+    p = [["`scope`", scope_default or SCOPE_DEFAULT[product], "What the Skill reads. Ask if a required scope is missing."]]
     if window and not (rev and any(x[0] == "`window`" for x in params or [])):
         p.append(["`window`", "7 days", "How far back to read. Stated in every answer."])
     p += (params or []) + [["`top`", "25", "Rows shown per table; the script says how many were left out."],
@@ -43,7 +48,7 @@ def mk(sid, name, title, product, phase, kind, question, what, use, other, start
     files = list(rj) if all(k.endswith(".json") for k in rj) else ["rules.json"]
     run_line = " ".join("`python3 scripts/tally.py --rules references/%s --data <rows>.json [--set name=value]`" % f for f in files)
     if rows_kind:
-        steps = ["**Build the rows in code:** save the `items` lists exactly as returned in one raw.json, as %s. Leave out a list that was not read; never write an empty list for it. Run `python3 scripts/autotask_rows.py %s --data raw.json > rows.json`. It does the joins, sums and ages; never work them out yourself." % (rows_lists, rows_kind),
+        steps = ["**Build the rows in code:** save the `items` lists exactly as returned in one raw.json, as %s. Leave out a list that was not read; never write an empty list for it. Run `python3 scripts/autotask_rows.py %s --data raw.json > rows.json`. Give both scripts `--now` with the user's local time and offset (`--now 2026-12-14T09:00:00-05:00`), so that today is the user's day. It does the joins, sums and ages; never work them out yourself." % (rows_lists, rows_kind),
                                  "**Count in code:** run %s. Use its counts, groups, unknowns and top list as written; never recount. Details of a listed row come from rows.json." % run_line.replace("<rows>.json", "rows.json")]
         at = gather.index(None) if None in gather else len(gather)  # None marks where the script steps go
         gather = gather[:at] + steps + gather[at + 1:]
@@ -80,7 +85,7 @@ def mk(sid, name, title, product, phase, kind, question, what, use, other, start
         question=question,
         desc=("%s Opens with a start-up note (version, expected wait). %s A bundled script does every count and ranking, and unknown values are reported as not known, never as zero. "
               "Every answer states its scope, time window and coverage. Use this whenever %s. %s" % (what, {"run": "Every fix is handed to drmm-run-quick-job as a run request for one device, which waits for the technician's yes.", "ticket": "Drafts text from what was read; nothing is written until the technician approves the exact text and record.", "find": "Read only: it runs nothing and changes nothing."}[kind], use, other)),
-        starting=starting, params=p, tools=tools, gather=gather, reasoning=reasoning, rules=rules or [],
+        starting=starting, params=p, tools=tools, gather=gather, reasoning=reasoning + ([AT_COLOR] if rows_kind else []), rules=rules or [],
         rules_json=rj, output="\n".join(out), handoffs=handoffs,
         quit="the connector cannot be reached; the scope cannot be resolved; a tool times out twice on the same call (then report what was read and say so)" + (quit_extra and "; " + quit_extra) + ".",
         changelog="Draft for %s (%s)." % (sid, "Q1 2027 Phase %d" % phase), does=does or what, never=never,
@@ -88,7 +93,7 @@ def mk(sid, name, title, product, phase, kind, question, what, use, other, start
         gaps=gaps, example="\n".join(ex), tool_status=tool_status, scope=sc, rows_kind=rows_kind, live_note=live_note,
     )
     if rev:
-        spec.update(first_release=("0.1.0", DATE_H), changelog_newer=["%s (%s) — %s" % (v, date_h, rev[3])])
+        spec.update(first_release=("0.1.0", DATE_H), changelog_newer=rev[3])
     return spec
 
 

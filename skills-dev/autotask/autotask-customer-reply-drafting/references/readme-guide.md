@@ -1,6 +1,6 @@
 # Customer Reply Drafting — guide
 
-Version 0.2.0 · very early alpha · Kaseya Automation Content Team
+Version 0.3.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 

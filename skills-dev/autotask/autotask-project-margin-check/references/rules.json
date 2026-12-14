@@ -42,6 +42,25 @@
     "op": "gt",
     "value": 0
    }
+  },
+  {
+   "id": "idle",
+   "label": "Past its end date with no hours logged",
+   "severity": "low",
+   "when": {
+    "all": [
+     {
+      "field": "actual_hours",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "field": "days_past_end",
+      "op": "gt",
+      "value": 0
+     }
+    ]
+   }
   }
  ],
  "top": "$top",
@@ -62,11 +81,11 @@
  ],
  "rank": [
   {
-   "field": "flag_score",
+   "field": "hours_pct_of_estimate",
    "dir": "desc"
   },
   {
-   "field": "label",
+   "field": "planned_margin_pct",
    "dir": "asc"
   }
  ]

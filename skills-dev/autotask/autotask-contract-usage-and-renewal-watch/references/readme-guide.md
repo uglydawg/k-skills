@@ -1,6 +1,6 @@
 # Contract Usage and Renewal Watch — guide
 
-Version 0.2.0 · very early alpha · Kaseya Automation Content Team
+Version 0.3.0 · very early alpha · Kaseya Automation Content Team
 
 ## What it does
 
@@ -21,7 +21,7 @@ Watches Autotask contracts for renewals coming up and, where the hours bought ar
 
 | Parameter | Default |
 |---|---|
-| `scope` | all open tickets the user can see, or the queues or companies the user names |
+| `scope` | all active contracts, or the companies the user names |
 | `renew_days` | 60 |
 | `usage_pct` | 90 |
 | `top` | 25 |

@@ -6,13 +6,14 @@
 Input, rows exactly as `query_entity` returned them:
     {"params": {}, "resources": [...], "tickets": [open tickets], "tasks": [open project tasks]}
 Params: heavy_factor (1.5, times the median ticket count), min_tickets (5, never heavy below this),
-horizon_days (14), hours_per_day (6), workdays ([0-4]), top (25).
+horizon_days (14), hours_per_day (6), workdays ([0-4]), timezone (UTC), top (25).
 """
 import json
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from statistics import median
+from zoneinfo import ZoneInfo
 
 
 def rid(v):
@@ -37,9 +38,9 @@ def verdict(any_work, heavy, ownerless):
 
 def main():
     raw = json.load(sys.stdin)
-    p = dict({"heavy_factor": 1.5, "min_tickets": 5, "horizon_days": 14, "hours_per_day": 6, "workdays": [0, 1, 2, 3, 4], "top": 25}, **raw.get("params", {}))
+    p = dict({"heavy_factor": 1.5, "min_tickets": 5, "horizon_days": 14, "hours_per_day": 6, "workdays": [0, 1, 2, 3, 4], "timezone": "UTC", "top": 25}, **raw.get("params", {}))
     now = when(raw["now"]) if raw.get("now") else datetime.now(timezone.utc)
-    today = now.date()
+    today = now.astimezone(ZoneInfo(p["timezone"])).date()  # task end dates are dates stored as midnight UTC, so only today moves
     horizon = [today + timedelta(days=i) for i in range(p["horizon_days"])]
     capacity = p["hours_per_day"] * sum(d.weekday() in p["workdays"] for d in horizon)
     people = {r["id"]: r for r in raw["resources"]}
@@ -71,13 +72,13 @@ def main():
         row = dict({"id": i, "name": own or (r and "%s %s" % (r.get("firstName"), r.get("lastName"))) or "Resource %s" % i}, **summary(w))
         (rows if r and r.get("isActive") else stranded).append(row)
     counts = [x["open_tickets"] for x in rows if x["open_tickets"]]
-    mid = median(counts) if counts else 0
-    limit = max(p["min_tickets"], p["heavy_factor"] * mid)
+    mid = median(counts) if counts else None
+    limit = max(p["min_tickets"], p["heavy_factor"] * (mid or 0))
     for x in rows:
         x["why"] = [w for w, hit in (("tickets", len(counts) > 1 and x["open_tickets"] >= limit), ("task_hours", x["due_task_hours"] > capacity)) if hit]
     rows.sort(key=lambda x: (-len(x["why"]), -x["open_tickets"], -x["due_task_hours"], -x["open_tasks"], x["name"].casefold()))
     heavy, nobody = [x for x in rows if x["why"]], summary(work[None])
-    code, color = verdict(raw["tickets"] or raw["tasks"], heavy, nobody["open_tickets"] or stranded)
+    code, color = verdict(raw["tickets"] or raw["tasks"], heavy, nobody["open_tickets"] or nobody["open_tasks"] or stranded)
     humans = sum(1 for r in people.values() if r.get("isActive") and label(r.get("licenseType")) != "API User")
     by_queue = Counter(label(t.get("queueID")) or "No queue" for t in work[None]["tickets"])
     json.dump({"verdict": {"code": code, "color": color},

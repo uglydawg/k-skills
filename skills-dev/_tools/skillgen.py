@@ -106,7 +106,9 @@ def common_rules(s):
         return COMMON_TICKET_RULES
     if s.get("no_path"):
         return COMMON_API_RULES
-    return COMMON_ACT_RULES if s["acts"] else COMMON_READ_RULES
+    if s["acts"]:
+        return COMMON_ACT_RULES
+    return [r for r in COMMON_READ_RULES if s["product"] != "Autotask" or not r.startswith("**Offline devices")]
 
 
 def skill_md(s):
@@ -178,9 +180,9 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
     elif acts and not s.get("no_path") and not s.get("ticket_writes"):
         refs.insert(0, "`references/quick-job-path.md` — the shared six-step path")
     parts.append("## References\n\n" + "\n".join("- " + r for r in refs) + "\n")
-    # changelog_newer: later entries, newest first; first_release: (version, date) when the first entry predates `version`
+    # changelog_newer: later entries, newest first; first_release: (version, date) when the first entry predates `version`; first_checked: that version ran on live data
     first_v, first_date = s.get("first_release", (v, TODAY_HUMAN))
-    first = "%s (%s) — first version. %s%s" % (first_v, first_date, s["changelog"], "" if s.get("live_note") and not s.get("first_release") else " Not yet run against a live tenant.")
+    first = "%s (%s) — first version. %s%s" % (first_v, first_date, s["changelog"], "" if s.get("first_checked") or s.get("live_note") and not s.get("first_release") else " Not yet run against a live tenant.")
     parts.append("## Changelog\n\n" + "\n".join("- " + c for c in s.get("changelog_newer", []) + [first]) + "\n")
     if s.get("rules_json") and "Python 3" not in parts[0]:
         pass

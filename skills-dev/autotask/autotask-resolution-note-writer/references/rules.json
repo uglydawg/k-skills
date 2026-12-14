@@ -13,6 +13,34 @@
    }
   },
   {
+   "id": "thin_resolution",
+   "label": "Resolution of only a few words",
+   "severity": "medium",
+   "when": {
+    "all": [
+     {
+      "field": "resolution",
+      "op": "present"
+     },
+     {
+      "field": "resolution_words",
+      "op": "lt",
+      "value": "$min_words"
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_person_note",
+   "label": "No note by a person before completion",
+   "severity": "medium",
+   "when": {
+    "field": "notes_by_people",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
    "id": "no_time",
    "label": "No time entry",
    "severity": "medium",
@@ -24,19 +52,29 @@
   },
   {
    "id": "stale",
-   "label": "No note in the last days before completion",
+   "label": "Last note long before completion",
    "severity": "low",
    "when": {
-    "field": "days_without_note_before_completion",
-    "op": "gt",
-    "value": "$quiet_days"
+    "all": [
+     {
+      "field": "notes_by_people",
+      "op": "gt",
+      "value": 0
+     },
+     {
+      "field": "days_without_note_before_completion",
+      "op": "gt",
+      "value": "$quiet_days"
+     }
+    ]
    }
   }
  ],
  "top": "$top",
  "defaults": {
   "top": 25,
-  "quiet_days": 3
+  "quiet_days": 3,
+  "min_words": 5
  },
  "group_by": "queue",
  "carry": [
@@ -51,8 +89,8 @@
    "dir": "desc"
   },
   {
-   "field": "label",
-   "dir": "asc"
+   "field": "completed",
+   "dir": "desc"
   }
  ]
 }
