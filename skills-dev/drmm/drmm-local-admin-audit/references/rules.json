@@ -8,8 +8,8 @@
    "label": "More admins than allowed",
    "severity": "medium",
    "when": {
-    "field": "admin_count",
-    "op": "gt",
+    "field": "admins",
+    "op": "len_gt",
     "value": "$max_admins"
    }
   },
@@ -45,7 +45,6 @@
  "group_by": "site",
  "carry": [
   "site",
-  "admin_count",
   "admins"
  ],
  "rank": [

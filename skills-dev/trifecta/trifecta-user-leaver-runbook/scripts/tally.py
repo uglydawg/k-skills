@@ -23,12 +23,14 @@ The Skill gathers rows with its connectors, writes them as JSON, and runs:
 Operators: eq, ne, lt, lte, gt, gte, in, not_in, contains, not_contains, missing, present,
 older_than_days, newer_than_days, version_lt, version_gte, all (list of conditions), any (list of conditions),
 any_not_in (the row's list has an item that is not in the value list, ignoring case),
-in_field (the row's value is in the list held by the row field named in `value`, ignoring case).
+in_field (the row's value is in the list held by the row field named in `value`, ignoring case),
+len_gt (the row's list has more items than `value`).
 
 Optional `extra_groups`: a list of {"name", "by" (field or list of fields), "min_rows", "cap", "driver" (field),
-"of" (field), "carry" (fields), "where" (a condition rows must pass)}. Each gives rows per group, `at_or_over` min_rows,
-`at_cap`, the most common `driver` value, and, with `of`, how many distinct `of` values there are and how many of them
-reach min_rows. Output: `extra_groups.<name>`.
+"of" (field), "carry" (fields), "where" (a condition rows must pass)}. Each gives rows per group, `at_or_over` min_rows
+(null when capped below min_rows), `at_cap`, the most common `driver` value, and, with `of`, how many distinct `of`
+values there are and how many of them reach min_rows. Rows missing a `by` field are counted in `unknown_rows`.
+Output: `extra_groups.<name>`.
 
 Run parameters: a value written as "$name" is filled from `--set name=value` (comma-separated values
 become a list; numbers and true/false are converted), else from the rules file's "defaults". A "$name"
@@ -162,6 +164,13 @@ def test(row, cond, now):
             return UNKNOWN
         pool = pool if isinstance(pool, list) else [pool]
         return str(v).casefold() in {str(x).casefold() for x in pool}
+    if op == "len_gt":
+        if not isinstance(v, list):
+            return UNKNOWN
+        try:
+            return len(v) > float(val)
+        except (TypeError, ValueError):
+            return UNKNOWN
     if op in ("contains", "not_contains"):
         hay = " ".join(map(str, v)) if isinstance(v, list) else str(v)
         hit = any(str(x).casefold() in hay.casefold() for x in (val if isinstance(val, list) else [val]))
@@ -169,8 +178,21 @@ def test(row, cond, now):
     raise ValueError("unknown op %r" % op)
 
 
+def dedupe(rows, key):
+    seen, out = set(), []
+    for r in rows:
+        k = get(r, key)
+        if k is not None:
+            if k in seen:
+                continue
+            seen.add(k)
+        out.append(r)
+    return out
+
+
 def run(rules, rows, now):
     key, label = rules.get("key", "id"), rules.get("label", "name")
+    rows = dedupe(rows, key)
     flags = rules.get("flags", [])
     group_by = rules.get("group_by")
     out_rows, totals = [], {f["id"]: {"label": f["label"], "severity": f.get("severity", "medium"), "flagged": 0, "unknown": 0, "clear": 0} for f in flags}
@@ -237,11 +259,15 @@ def extra_groups(rules, rows, now):
     for s in rules.get("extra_groups", []):
         by = s["by"] if isinstance(s["by"], list) else [s["by"]]
         floor, cap = s.get("min_rows"), s.get("cap")
-        groups = {}
+        groups, unknown_rows = {}, 0
         for r in rows:
             if "where" in s and test(r, s["where"], now) is not True:
                 continue
-            key = " | ".join("(not known)" if get(r, f) is None else str(get(r, f)) for f in by)
+            parts = [get(r, f) for f in by]
+            if any(p is None for p in parts):
+                unknown_rows += 1
+                continue
+            key = " | ".join(str(p) for p in parts)
             g = groups.setdefault(key, {"rows": 0, "driver": Counter(), "of": Counter(), "carry": {}})
             g["rows"] += 1
             for src in ("driver", "of"):
@@ -252,10 +278,16 @@ def extra_groups(rules, rows, now):
         listed = []
         for key, g in groups.items():
             rec = {"group": key, "rows": g["rows"]}
+            at_cap = cap is not None and g["rows"] >= cap
             if floor is not None:
-                rec["at_or_over"] = g["rows"] >= floor
+                if g["rows"] >= floor:
+                    rec["at_or_over"] = True
+                elif at_cap:
+                    rec["at_or_over"] = None
+                else:
+                    rec["at_or_over"] = False
             if cap is not None:
-                rec["at_cap"] = g["rows"] >= cap
+                rec["at_cap"] = at_cap
             if g["driver"]:
                 name, n = sorted(g["driver"].items(), key=lambda kv: (-kv[1], kv[0]))[0]
                 rec["driver"] = {"value": name, "rows": n}
@@ -266,7 +298,10 @@ def extra_groups(rules, rows, now):
             rec.update(g["carry"])
             listed.append(rec)
         listed.sort(key=lambda x: (-x["rows"], x["group"]))
-        out[s["name"]] = {"groups_total": len(listed), "groups_at_or_over": sum(1 for x in listed if x.get("at_or_over")),
+        out[s["name"]] = {"groups_total": len(listed),
+                          "groups_at_or_over": sum(1 for x in listed if x.get("at_or_over") is True),
+                          "groups_unknown": sum(1 for x in listed if "at_or_over" in x and x["at_or_over"] is None),
+                          "unknown_rows": unknown_rows,
                           "groups_cut": max(0, len(listed) - top), "groups": listed[:top]}
     return out
 

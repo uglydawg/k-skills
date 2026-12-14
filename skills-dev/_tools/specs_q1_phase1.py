@@ -264,7 +264,7 @@ SPECS = [
        "reading the alert, its device, the linked ticket and the IT Glue configuration. Expect a few minutes. Nothing runs or is written without your yes.",
        [["Alert", "`get_alert`", "Monitor, priority, device, ticket number."], ["Device", "`get_device`, `get_device_audit`", "Online, OS, the field the alert is about."], ["Ticket", "autotask `search_tickets`, `get_ticket`, `get_ticket_notes`", "By the alert's ticket number."], ["Configuration", "itglue `list_configurations` by name or serial", "Link only."], ["History", "`list_alerts` for the device", "Repeats in the window."]],
        ["**Read the alert and its device** now.", "**Find the ticket** by the alert's ticket number, else by device and company in the window.", "**Find the IT Glue configuration** by hostname or serial.", "**Read the device's alerts** in the window for repeats."],
-       ["Order: fix the device (run request), verify with the alert's own field, then propose the ticket note, then resolve the alert. Each write is its own approval.", "If the device is offline, stop after the diagnosis.", "If no ticket is found, say so; never create one here (drmm-alert-to-psa-delivery-health does)."],
+       ["Order: fix the device (run request), verify with the alert's own field, then propose the ticket note, then resolve the alert. Each write is its own approval.", "If the device is offline, stop after the diagnosis.", "If no ticket is found, say so; never create one here."],
        rules("alert", [flag("repeat", "Same monitor on this device", "high", "same_monitor", "eq", True),
                        flag("open", "Still open", "medium", "resolved", "eq", False),
                        flag("no_ticket", "No ticket linked", "medium", "ticket_number", "missing")],

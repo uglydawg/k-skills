@@ -59,11 +59,12 @@
  "extra_groups": [
   {
    "name": "devices",
-   "by": "device",
+   "by": "device_uid",
    "min_rows": "$storm_count",
    "cap": 50,
    "driver": "monitor",
    "carry": [
+    "device",
     "site"
    ],
    "where": {
@@ -76,7 +77,7 @@
    "name": "sites",
    "by": "site",
    "min_rows": "$storm_count",
-   "of": "device",
+   "of": "device_uid",
    "where": {
     "field": "timestamp",
     "op": "newer_than_days",

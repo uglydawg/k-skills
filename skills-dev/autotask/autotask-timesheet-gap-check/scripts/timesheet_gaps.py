@@ -43,6 +43,9 @@ def verdict(days, logging, missing_people, gaps):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(sys.stdin)
     p = dict({"workdays": [0, 1, 2, 3, 4], "holidays": [], "min_hours": 6, "late_days": 2, "timezone": "UTC", "top": 25, "people_ids": []}, **raw.get("params", {}))
     if "start" not in p or "end" not in p:
