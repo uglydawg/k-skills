@@ -1,6 +1,6 @@
 ---
 name: "trifecta-alert-enrichment-for-tickets"
-description: "Enriches Autotask tickets created from Datto RMM alerts with the device's state now, its recent alerts and its IT Glue configuration, as a draft internal note. Opens with a start-up note (version, expected wait). Drafts text from what was read; nothing is written until the technician approves the exact text and record. A bundled script does every count and ranking, and unknown values are reported as not known, never as zero. Every answer states its scope, time window and coverage. Use this whenever the user asks to enrich alert tickets, add device context to tickets, or prepare alert tickets for a technician. To find alerts without tickets, use alert-to-ticket-pipeline."
+description: "Enriches Autotask tickets created from Datto RMM alerts with the device's state now, its recent alerts and its IT Glue configuration, as a draft internal note. Opens with a start-up note (version, expected wait). Drafts text from what was read; nothing is written until the technician approves the exact text and record. A bundled script does every count and ranking, and unknown values are reported as not known, never as zero. Every answer states its scope, time window and coverage. Use this whenever the user asks to enrich alert tickets, add device context to tickets, or prepare alert tickets for a technician. To find alerts without tickets, use drmm-alert-to-psa-delivery-health."
 metadata:
   version: "0.1.0"
   last_updated: "2026-11-23"

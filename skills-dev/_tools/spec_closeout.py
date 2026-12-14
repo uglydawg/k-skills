@@ -47,7 +47,7 @@ Reply "approve" (or use the card) to resolve the ticked alerts and add the notes
 ```
 
 Rules: action rows start with a verb; no IP or MAC addresses. When `html` is on, deliver the same content as a styled page.""",
-    handoffs=["Why one alert fired → `drmm-device-quick-look`.", "Alerts without a ticket → `alert-to-ticket-pipeline`.", "Alerts that keep firing → `drmm-alert-noise-review`.", "Drift between RMM, PSA and IT Glue → `weekly-system-alignment`."],
+    handoffs=["Why one alert fired → `drmm-device-quick-look`.", "Alerts without a ticket → `drmm-alert-to-psa-delivery-health`.", "Alerts that keep firing → `drmm-alert-noise-review`.", "Drift between RMM, PSA and IT Glue → `weekly-system-alignment`."],
     quit="a connector cannot be reached; the scope cannot be resolved; a tool times out twice on the same call; the user says no or does not answer; or any write fails.",
     changelog="Proof-backed alert list, approval by checkbox list, resolve plus ticket note.",
     version="0.1.1",

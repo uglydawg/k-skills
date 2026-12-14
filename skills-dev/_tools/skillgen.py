@@ -108,7 +108,7 @@ def common_rules(s):
         return COMMON_API_RULES
     if s["acts"]:
         return COMMON_ACT_RULES
-    return [r for r in COMMON_READ_RULES if s["product"] != "Autotask" or not r.startswith("**Offline devices")]
+    return [r for r in COMMON_READ_RULES if s.get("product") != "Autotask" or not r.startswith("**Offline devices")]
 
 
 def skill_md(s):

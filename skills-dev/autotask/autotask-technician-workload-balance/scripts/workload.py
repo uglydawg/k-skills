@@ -37,6 +37,9 @@ def verdict(any_work, heavy, ownerless):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(sys.stdin)
     p = dict({"heavy_factor": 1.5, "min_tickets": 5, "horizon_days": 14, "hours_per_day": 6, "workdays": [0, 1, 2, 3, 4], "timezone": "UTC", "top": 25}, **raw.get("params", {}))
     now = when(raw["now"]) if raw.get("now") else datetime.now(timezone.utc)

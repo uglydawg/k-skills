@@ -64,7 +64,7 @@ State every non-default value in the Coverage line.
 | Patch list | `list_patches` (`device_uid`) | Failed, pending and installed entries. Record every `installStatus` seen. |
 | Patch alerts | `list_alerts` (`device_uid`, open, then resolved max 50) | Result code (`0x` + 8 hex) and patch name are in `diagnostics` text. Use the alert `timestamp`. |
 | Hardware | `get_device_audit` | `logicalDisks`: size and free, system volume. Logged-on user. |
-| Components | `list_components` (50 per page) | Find the four Components by name; read `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (25 per page) | Find the four Components by name; read `variables`. Read only: running is Run Quick Job's. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 

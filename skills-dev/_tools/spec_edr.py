@@ -23,7 +23,7 @@ SPEC = dict(
         ["Filter IDs", "`list_device_filters` `filter_type: \"default\"`", "Resolve `Datto EDR`, `All Server O/S` and `ESXi` **by name**. `Antivirus Disabled` exists but is not used: on the test tenant it returned 0 devices while 3 devices reported `NotRunning`."],
         ["Devices", "`list_devices` with exactly one of `site_uid`, `filter_id`, `hostname`", "Rows carry `antivirus {product, status}` and nothing more about protection. `antivirus: {}` means no data, never no antivirus. `device_type` is chassis text: never use it for server or workstation. Max 100 per page; follow `nextCursor` with the same query and `max`. `filter_id` plus `site_uid` is refused: for a site, read the filter account-wide and intersect locally."],
         ["One device", "`get_device`", "Same fields, read again before a run request and to verify."],
-        ["Components", "`list_components` (50 per page)", "Find the maintenance Components by name; read their description and `variables`. Read only: running is Run Quick Job's."],
+        ["Components", "`list_components` (25 per page)", "Find the maintenance Components by name; read their description and `variables`. Read only: running is Run Quick Job's."],
     ],
     gather=[
         "**Resolve the scope.** One device, a site, or the account (list sites first). For the account, read the `Datto EDR` filter and, if the user asks for every device, sites one at a time. Page at 100 or fewer and record how many devices the filters or sites reported (`total`) against how many were read.",

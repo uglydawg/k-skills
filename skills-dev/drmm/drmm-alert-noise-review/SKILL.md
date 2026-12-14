@@ -64,7 +64,7 @@ All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and no
 
 | Purpose | Tool | Notes |
 |---|---|---|
-| Resolved alerts | `list_alerts` `status: "resolved"`, `account_wide: true` or `site_uid` | Newest first, **no date filter**. Max 50 per page (~35 KB). `count` is the page size here, not a total — follow `next_page`. |
+| Resolved alerts | `list_alerts` `status: "resolved"`, `account_wide: true` or `site_uid` | Newest first, **no date filter**. Max 50 per page (~35 KB). `count` is the page size here, not a total — pass `nextCursor` back as `cursor`. |
 | Open alerts | `list_alerts` `status: "open"`, same scope, max 50 per page | For muted and long-open alerts. A page of 100 is about 57 KB. |
 | Sites | `list_sites` | Names; per-site device totals for rates. |
 | Dead-gear check | `list_devices` with filter `Offline > 1 Week` | Resolve the filter by name with `list_device_filters`. Device set only. |
@@ -73,7 +73,7 @@ All calls go through the **Datto RMM connector** (drmm v0.4.0). Use these and no
 
 Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
 devices 100, open alerts 50, resolved alerts 50, sites 100, device software 250 (a Mac
-needs two or more pages), patches 100, components 50. If the same page fails twice with
+needs two or more pages), patches 100, components 25. If the same page fails twice with
 HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
 around it, and report the range. Measured sizes: `references/connector-notes.md`.
 
@@ -114,7 +114,7 @@ belong to two values, ask once before reading data. Coverage echoes what was und
 | In scope | Out of scope |
 |---|---|
 | Alert behaviour patterns and tuning | Fixing the underlying problem → `drmm-device-quick-look` |
-| Tickets raised by noise | Alerts that should have a ticket and don't → `alert-to-ticket-pipeline` |
+| Tickets raised by noise | Alerts that should have a ticket and don't → `drmm-alert-to-psa-delivery-health` |
 | Alerts on long-offline gear | Removing that gear → `drmm-stale-and-ghost-devices` |
 
 ---
@@ -380,7 +380,7 @@ See `references/example-output.md` for the shape.
 |---|---|
 | Noisy but real on a device | `drmm-device-quick-look` |
 | Noise from retired gear | `drmm-stale-and-ghost-devices` |
-| Real alerts with no ticket | `alert-to-ticket-pipeline` |
+| Real alerts with no ticket | `drmm-alert-to-psa-delivery-health` |
 | When did a pattern start? | `drmm-device-timeline` |
 | A noisy-but-real pattern on one device needs a fix | `drmm-device-troubleshooter` (diagnose, then fix through Run Quick Job) |
 | The technician already knows the Component to run on one device | `drmm-run-quick-job` |

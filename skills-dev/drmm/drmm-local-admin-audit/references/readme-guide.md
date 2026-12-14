@@ -23,7 +23,7 @@ Audits local administrator accounts on Datto RMM devices against an allowed list
 | Parameter | Default |
 |---|---|
 | `scope` | the whole account, or the sites the user names |
-| `allowed_admins` | Administrator, the MSP's admin account |
+| `allowed_admins` | `Administrator` |
 | `max_admins` | 2 |
 | `admins_udf` | none |
 | `top` | 25 |

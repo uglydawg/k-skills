@@ -42,6 +42,9 @@ def iso(ms):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"agents": AGENTS, "ignore": [], **raw.get("params", {})}
     agents = {k.lower(): v for k, v in p["agents"].items()}

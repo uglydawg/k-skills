@@ -55,7 +55,7 @@ State every non-default value in the Coverage line.
 
 | Purpose | Tool | Notes |
 |---|---|---|
-| Alerts | `list_alerts` (open, then resolved in the window) | Pages of 100 open, 50 resolved; record the cap per device. |
+| Alerts | `list_alerts` (open, then resolved in the window) | `max` 25 per page, open and resolved (a page of 100 open alerts is about 57 KB and fails). Use `account_wide: true` for the whole account. Rows are nested: `source.device_uid`, `source.device_name`, `source.site_uid`, `source.site_name`, `monitor_type`, `priority`, `resolved`, `timestamp` (epoch ms). Record the cap per device. |
 | Device | `get_device` | Only for the top devices. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
@@ -65,7 +65,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 1. **Read open alerts** account-wide, then resolved alerts in `window`.
 2. **Mark devices at the read cap** (50 per device): their counts are at least, not exact.
 3. **Read the top devices** for online state.
-4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
+4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value] [--now 2026-12-14T09:00:00Z]` (`--now` is an ISO time, not epoch). Rows are flat: `id` (from `alertUid`), `device_uid` (from `source.device_uid`), `device` (from `source.device_name`), `site_uid` (from `source.site_uid`), `site` (from `source.site_name`), `monitor` (from `monitor_type`), `priority`, `resolved` (true or false), `timestamp`. Rows with the same `id` are counted once and the last one read wins, so an alert read open and then resolved counts as resolved; `rows_deduped` says how many were dropped. Read storms from `extra_groups.devices` (alerts per `device_uid` inside the window, carrying `device` and `site`, `at_or_over` the storm count, `null` when capped below `storm_count`, `driver` monitor, `at_cap`) and sites from `extra_groups.sites` (alerts per `site_uid`, carrying `site`; `distinct_at_or_over`, the devices in a storm, and `distinct_unknown`, devices at the cap that may be in one). `site` is the name when the alert was raised, so a renamed site shows its old name. `unknown_rows` counts alerts with no `device_uid` or `site_uid`, or no readable `timestamp`. Use its counts, groups, unknowns and top list as written; never recount.
 
 ## Reasoning
 

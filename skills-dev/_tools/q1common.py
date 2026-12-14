@@ -33,7 +33,7 @@ SCOPE_DEFAULT = {
 def mk(sid, name, title, product, phase, kind, question, what, use, other, starting, tools, gather, reasoning,
        rules_json, sections, verdict, handoffs, never, gaps, example_lines, tool_status=None, params=None,
        scope=None, rules=None, entity="item", window=True, quit_extra="", does=None, ask=None, mode=None,
-       rows_kind=None, rows_lists="", rev=None, live_note=None, scope_default=None):
+       rows_kind=None, rows_lists="", rev=None, live_note=None, scope_default=None, count_line=None):
     """kind: 'find' (read only), 'run' (fixes handed to drmm-run-quick-job), 'ticket' (drafts; writes through guarded paths).
     rows_kind: autotask_rows.py builds the rows from the raw lists named in rows_lists. rev: (version, date, human date, changelog lines, newest first) after 0.1.0."""
     v, date, date_h = rev[:3] if rev else ("0.1.0", DATE, DATE_H)
@@ -53,7 +53,7 @@ def mk(sid, name, title, product, phase, kind, question, what, use, other, start
         at = gather.index(None) if None in gather else len(gather)  # None marks where the script steps go
         gather = gather[:at] + steps + gather[at + 1:]
     else:
-        gather = list(gather) + ["**Count in code:** write the rows as JSON and run %s. Use its counts, groups, unknowns and top list as written; never recount." % run_line]
+        gather = list(gather) + [count_line or "**Count in code:** write the rows as JSON and run %s. Use its counts, groups, unknowns and top list as written; never recount." % run_line]
     out = ["```markdown", "# %s: [scope]" % title,
            "**[date time tz]** · %s[n of n %s read]" % ("window [window] · " if window else "", many), "",
            "## [🔴|🟠|🟢] [Verdict: %s]" % verdict, "[One or two sentences, numbers in **bold**, all from the script.]", ""]
@@ -108,7 +108,7 @@ def flag_all(fid, label, sev, *conds):
     return {"id": fid, "label": label, "severity": sev, "when": {"all": [dict(field=f, op=o, **({"value": v} if v is not None else {})) for f, o, v in conds]}}
 
 
-def rules(entity, flags, group_by=None, carry=None, key="id", label="name", rank=None, defaults=None, total=None):
+def rules(entity, flags, group_by=None, carry=None, key="id", label="name", rank=None, defaults=None, total=None, extra=None):
     r = {"entity": entity, "key": key, "label": label, "flags": flags, "top": "$top", "defaults": dict({"top": 25}, **(defaults or {}))}
     if group_by:
         r["group_by"] = group_by
@@ -117,4 +117,5 @@ def rules(entity, flags, group_by=None, carry=None, key="id", label="name", rank
     if total:
         r["sum"] = total
     r["rank"] = rank or [{"field": "flag_score", "dir": "desc"}, {"field": "label", "dir": "asc"}]
+    r.update(extra or {})
     return r

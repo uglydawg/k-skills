@@ -91,7 +91,7 @@ sites for that slice.
 
 Claude Desktop rejects a tool result over about 50 KB. Per call, never request more than:
 devices 100, open alerts 50, resolved alerts 50, sites 100, device software 250 (a Mac
-needs two or more pages), patches 100, components 50. If the same page fails twice with
+needs two or more pages), patches 100, components 25. If the same page fails twice with
 HTTP 500, one record in that range is unreadable: retry the range in smaller pages to read
 around it, and report the range. Measured sizes: `references/connector-notes.md`.
 

@@ -12,6 +12,9 @@ from datetime import datetime, timezone
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"stale_months": 12, **raw.get("params", {})}
     now = p.get("now_ms") or int(datetime.now(tz=timezone.utc).timestamp() * 1000)

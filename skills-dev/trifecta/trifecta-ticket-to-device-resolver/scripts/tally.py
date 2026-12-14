@@ -21,7 +21,21 @@ The Skill gathers rows with its connectors, writes them as JSON, and runs:
     }
 
 Operators: eq, ne, lt, lte, gt, gte, in, not_in, contains, not_contains, missing, present,
-older_than_days, newer_than_days, version_lt, version_gte, all (list of conditions), any (list of conditions).
+older_than_days, newer_than_days, version_lt, version_gte, all (list of conditions), any (list of conditions),
+any_not_in (the row's list has an item that is not in the value list; the row output lists those items
+under `not_allowed.<flag id>`), in_field (the row's value is in the list held by the row field named in `value`).
+Both compare account names: case is ignored, and a DOMAIN\\ or PC\\ prefix is ignored unless both sides have one.
+len_gt (the row's list has more items than `value`).
+
+Optional `extra_groups`: a list of {"name", "by" (field or list of fields), "min_rows", "cap", "driver" (field),
+"of" (field), "of_cap", "carry" (fields), "where" (a condition rows must pass)}. Each gives rows per group, `at_or_over`
+min_rows (null when capped below min_rows), `at_cap`, the most common `driver` value, and, with `of`, how many distinct
+`of` values there are, how many of them reach min_rows (`distinct_at_or_over`) and how many are at `of_cap` below
+min_rows (`distinct_unknown`). Rows missing a `by` field, or whose `where` cannot be decided (for example no
+timestamp), are counted in `unknown_rows`. Output: `extra_groups.<name>`.
+
+Rows with the same key are counted once; the last one read wins (an alert read open, then resolved, is resolved).
+`rows_deduped` says how many rows were dropped.
 
 Run parameters: a value written as "$name" is filled from `--set name=value` (comma-separated values
 become a list; numbers and true/false are converted), else from the rules file's "defaults". A "$name"
@@ -35,6 +49,7 @@ Rules the script keeps, so the model never has to:
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 
 WEIGHT = {"high": 3, "medium": 2, "low": 1}
@@ -100,6 +115,19 @@ def get(row, field):
     return cur
 
 
+def same_account(a, b):
+    a, b = str(a).casefold(), str(b).casefold()
+    if "\\" in a and "\\" in b:
+        return a == b
+    return a.rsplit("\\", 1)[-1] == b.rsplit("\\", 1)[-1]
+
+
+def not_allowed(v, allowed):
+    items = v if isinstance(v, list) else [v]
+    allowed = allowed if isinstance(allowed, list) else [allowed]
+    return [x for x in items if not any(same_account(x, a) for a in allowed)]
+
+
 def test(row, cond, now):
     """True, False or UNKNOWN."""
     if "all" in cond or "any" in cond:
@@ -144,6 +172,21 @@ def test(row, cond, now):
         return v in val
     if op == "not_in":
         return v not in val
+    if op == "any_not_in":
+        return bool(not_allowed(v, val))
+    if op == "in_field":
+        pool = get(row, val)
+        if pool is None:
+            return UNKNOWN
+        pool = pool if isinstance(pool, list) else [pool]
+        return any(same_account(v, x) for x in pool)
+    if op == "len_gt":
+        if not isinstance(v, list):
+            return UNKNOWN
+        try:
+            return len(v) > float(val)
+        except (TypeError, ValueError):
+            return UNKNOWN
     if op in ("contains", "not_contains"):
         hay = " ".join(map(str, v)) if isinstance(v, list) else str(v)
         hit = any(str(x).casefold() in hay.casefold() for x in (val if isinstance(val, list) else [val]))
@@ -151,14 +194,31 @@ def test(row, cond, now):
     raise ValueError("unknown op %r" % op)
 
 
+def dedupe(rows, key):
+    """Keep one row per key, in first-seen order, holding the last row read."""
+    at, out = {}, []
+    for r in rows:
+        k = get(r, key)
+        k = json.dumps(k, sort_keys=True) if isinstance(k, (list, dict)) else k
+        if k in at:
+            out[at[k]] = r
+            continue
+        if k is not None:
+            at[k] = len(out)
+        out.append(r)
+    return out
+
+
 def run(rules, rows, now):
     key, label = rules.get("key", "id"), rules.get("label", "name")
+    read = len(rows)
+    rows = dedupe(rows, key)
     flags = rules.get("flags", [])
     group_by = rules.get("group_by")
     out_rows, totals = [], {f["id"]: {"label": f["label"], "severity": f.get("severity", "medium"), "flagged": 0, "unknown": 0, "clear": 0} for f in flags}
     groups = {}
     for r in rows:
-        hit, unk = [], []
+        hit, unk, extra = [], [], {}
         for f in flags:
             res = test(r, f["when"], now)
             t = totals[f["id"]]
@@ -168,10 +228,14 @@ def run(rules, rows, now):
             elif res:
                 t["flagged"] += 1
                 hit.append(f["id"])
+                if f["when"].get("op") == "any_not_in":
+                    extra.setdefault(f["id"], not_allowed(get(r, f["when"]["field"]), f["when"].get("value")))
             else:
                 t["clear"] += 1
         score = sum(WEIGHT.get(totals[h]["severity"], 1) for h in hit)
         rec = {"key": get(r, key), "label": get(r, label), "flags": hit, "unknown": unk, "flag_score": score}
+        if extra:
+            rec["not_allowed"] = extra
         if group_by:
             g = get(r, group_by)
             rec["group"] = g if g is not None else "(not known)"
@@ -193,6 +257,7 @@ def run(rules, rows, now):
     out = {
         "entity": rules.get("entity", "row"),
         "rows_read": len(rows),
+        "rows_deduped": read - len(rows),
         "rows_flagged": len(flagged),
         "rows_clean": sum(1 for x in out_rows if not x["flags"] and not x["unknown"]),
         "rows_with_unknowns": sum(1 for x in out_rows if x["unknown"]),
@@ -208,6 +273,68 @@ def run(rules, rows, now):
         vals = [(get(r, key), get(r, f)) for r in rows]
         out["sum"] = {"field": f, "all": round(sum(v or 0 for _, v in vals), 2), "flagged": round(sum(v or 0 for k, v in vals if k in flagged_keys), 2),
                       "unknown": sum(v is None for _, v in vals)}
+    if rules.get("extra_groups"):
+        out["extra_groups"] = extra_groups(rules, rows, now)
+    return out
+
+
+def extra_groups(rules, rows, now):
+    out = {}
+    top = rules.get("top", 25)
+    for s in rules.get("extra_groups", []):
+        by = s["by"] if isinstance(s["by"], list) else [s["by"]]
+        floor, cap = s.get("min_rows"), s.get("cap")
+        groups, unknown_rows = {}, 0
+        for r in rows:
+            if "where" in s:
+                res = test(r, s["where"], now)
+                if res is UNKNOWN:
+                    unknown_rows += 1
+                if res is not True:
+                    continue
+            parts = [get(r, f) for f in by]
+            if any(p is None for p in parts):
+                unknown_rows += 1
+                continue
+            key = " | ".join(str(p) for p in parts)
+            g = groups.setdefault(key, {"rows": 0, "driver": Counter(), "of": Counter(), "carry": {}})
+            g["rows"] += 1
+            for src in ("driver", "of"):
+                if s.get(src) and get(r, s[src]) is not None:
+                    g[src][str(get(r, s[src]))] += 1
+            for c in s.get("carry", []):
+                g["carry"].setdefault(c, get(r, c))
+        listed = []
+        for key, g in groups.items():
+            rec = {"group": key, "rows": g["rows"]}
+            at_cap = cap is not None and g["rows"] >= cap
+            if floor is not None:
+                if g["rows"] >= floor:
+                    rec["at_or_over"] = True
+                elif at_cap:
+                    rec["at_or_over"] = None
+                else:
+                    rec["at_or_over"] = False
+            if cap is not None:
+                rec["at_cap"] = at_cap
+            if g["driver"]:
+                name, n = sorted(g["driver"].items(), key=lambda kv: (-kv[1], kv[0]))[0]
+                rec["driver"] = {"value": name, "rows": n}
+            if g["of"]:
+                rec["distinct"] = len(g["of"])
+                if floor is not None:
+                    rec["distinct_at_or_over"] = sum(1 for c in g["of"].values() if c >= floor)
+                    of_cap = s.get("of_cap")
+                    if of_cap is not None:
+                        rec["distinct_unknown"] = sum(1 for c in g["of"].values() if of_cap <= c < floor)
+            rec.update(g["carry"])
+            listed.append(rec)
+        listed.sort(key=lambda x: (-x["rows"], x["group"]))
+        out[s["name"]] = {"groups_total": len(listed),
+                          "groups_at_or_over": sum(1 for x in listed if x.get("at_or_over") is True),
+                          "groups_unknown": sum(1 for x in listed if "at_or_over" in x and x["at_or_over"] is None),
+                          "unknown_rows": unknown_rows,
+                          "groups_cut": max(0, len(listed) - top), "groups": listed[:top]}
     return out
 
 
@@ -229,6 +356,8 @@ def main(argv=None):
     if not isinstance(rows, list):
         sys.exit("data must be a list of rows or {\"rows\": [...]}")
     now = parse_time(a.now) if a.now else datetime.now(timezone.utc)
+    if now is None:
+        sys.exit("--now must be an ISO time such as 2026-12-14T09:00:00-05:00, got %r" % a.now)
     json.dump(run(rules, rows, now), sys.stdout, indent=1, default=str)
     print()
 

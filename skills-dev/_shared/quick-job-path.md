@@ -27,7 +27,7 @@ Autonomy: this path is tier 4, "act with approval". Nothing is run without the y
 
 | Purpose | Tool | Notes |
 |---|---|---|
-| Component library | `list_components` | 50 per page at most. No search: page through, or match by name. |
+| Component library | `list_components` | `max` 25 per page, at most 16 pages. No search: page through, or match by name. |
 | Device state | `get_device`, `get_device_audit` | `online`, operating system, logged-on user (`systemInfo.username`), type (server or not). |
 | Preview | `create_job` without `confirm` | Returns what would run. Never set `confirm` on your own initiative. |
 | Run | `create_job` with `confirm: true` and a fresh `request_id` | Only after the yes in step 4. |

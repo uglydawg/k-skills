@@ -40,6 +40,9 @@ def matches(entry, name):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     cpath = raw.get("catalogue_path") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue.json")
     cat = json.load(open(cpath))

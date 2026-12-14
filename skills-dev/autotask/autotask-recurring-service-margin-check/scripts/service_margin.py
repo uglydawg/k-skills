@@ -49,6 +49,9 @@ def verdict(lines, flagged, no_cost):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(sys.stdin)
     p = dict({"margin_floor": 20, "top": 25}, **raw.get("params", {}))
     contracts = {c["id"]: c for c in raw["contracts"]}

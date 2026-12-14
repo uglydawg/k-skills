@@ -84,6 +84,9 @@ def classify(job_status, deployment, comp_statuses):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"bad_component_min_devices": 3, "bad_component_min_rate": 0.5, "repeat_min": 2,
          "stale_hours": 24, "match_seconds": 120, "now_ms": int(time.time() * 1000), **raw.get("params", {})}

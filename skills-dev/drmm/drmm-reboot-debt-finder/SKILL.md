@@ -61,7 +61,7 @@ State every non-default value in the Coverage line.
 | Devices | `list_devices` with exactly one of `site_uid`, `filter_id` | Includes patch fields and `rebootRequired`. Max 100 per page. Filter-based reads narrow the account scope. `filter_id` plus `site_uid` returns a 400: for a site, read the filter set account-wide and intersect locally. |
 | One device | `get_device`, `get_device_audit` | Online, type, logged-on user (`systemInfo.username`), OS. |
 | Patch alerts | `list_alerts` (open; max 50 per page) | Patch alerts that mention a restart; use the alert `timestamp`. |
-| Components | `list_components` (50 per page) | Find the restart Components by name; read their `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (25 per page) | Find the restart Components by name; read their `variables`. Read only: running is Run Quick Job's. |
 
 A tool result over about 50 KB fails in Claude Desktop. Page at 100 devices or fewer, 50 alerts or fewer (a page of 100 alerts is about 57 KB), and report a call that times out as a gap instead of retrying in a loop.
 

@@ -6,7 +6,7 @@ Version 0.1.0
 - **Approval goes through the chat.** The yes (typed, or from the confirmation card) reaches the connector through Claude. Server-team ask: MCP elicitation on `create_job`, so the host asks the user directly and the approval never depends on the model. This Skill is the single place where approval is built, so the ask is made once. Open in the Epic: where each run is recorded, who is named as the actor, and what happens on a failed run.
 - **No approval record of its own.** The activity log shows the job and the API user, not the person who approved or the Skill that asked. "Approved by" in "Jobs run" is the name the host knows, or "the user in chat".
 - **Component Level and Security Level are not checked.** The public API has no endpoint that resolves what the signed-in user may run. The connector's own key limits apply. Open ask: a Security Level resolution endpoint and a filtered Component catalogue with variable metadata.
-- **`list_components` has no search.** A large catalogue costs several pages (50 each); the Skill reads at most 8 and says when it stopped.
+- **`list_components` has no search.** A large catalogue costs several pages (25 each); the Skill reads at most 16 and says when it stopped.
 - **Job output can arrive cut off, or not at all.** Output arrives when the job finishes. Production gap: job stdout and stderr retrieval. The Skill says where output stops and never reports "no output" for a running job.
 - **Old Components can succeed without a result.** The Skill reads stderr and says "ran, no result".
 - **Restart jobs end with the device going offline.** The Skill reports "job sent, device restarting" and checks later. It does not call that a failure.
