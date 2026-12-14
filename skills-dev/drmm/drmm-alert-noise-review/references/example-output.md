@@ -41,7 +41,7 @@ Two patterns make up **99.7 % of all alerts**: the **CPU monitor (56 %)** and **
 ## Ask next
 - Why is NWL-APP01 short on disk? (`drmm-device-troubleshooter`)
 - Which devices can we remove from RMM? (`drmm-stale-and-ghost-devices`)
-- Which real alerts have no ticket? (`alert-to-ticket-pipeline`)
+- Which real alerts have no ticket? (`drmm-alert-to-psa-delivery-health`)
 
 ---
 

@@ -37,7 +37,8 @@
  "top": "$top",
  "defaults": {
   "top": 25,
-  "window_days": 1
+  "window_days": 7,
+  "storm_count": 20
  },
  "group_by": "device",
  "carry": [
@@ -53,6 +54,34 @@
   {
    "field": "label",
    "dir": "asc"
+  }
+ ],
+ "extra_groups": [
+  {
+   "name": "devices",
+   "by": "device",
+   "min_rows": "$storm_count",
+   "cap": 50,
+   "driver": "monitor",
+   "carry": [
+    "site"
+   ],
+   "where": {
+    "field": "timestamp",
+    "op": "newer_than_days",
+    "value": "$window_days"
+   }
+  },
+  {
+   "name": "sites",
+   "by": "site",
+   "min_rows": "$storm_count",
+   "of": "device",
+   "where": {
+    "field": "timestamp",
+    "op": "newer_than_days",
+    "value": "$window_days"
+   }
   }
  ]
 }

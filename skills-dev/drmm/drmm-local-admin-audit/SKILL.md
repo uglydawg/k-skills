@@ -43,7 +43,7 @@ When the message contains the word `readme`, read `references/readme-guide.md`, 
 | Parameter | Default | Effect |
 |---|---|---|
 | `scope` | the whole account, or the sites the user names | What the Skill reads. Ask if a required scope is missing. |
-| `allowed_admins` | Administrator, the MSP's admin account | Accounts that may be local admins. |
+| `allowed_admins` | `Administrator` | Accounts that may be local admins. Pass the user's list as `--set allowed_admins=name1,name2`. |
 | `max_admins` | 2 | More admins than this is flagged. |
 | `admins_udf` | none | UDF a Component fills with the admin list. |
 | `top` | 25 | Rows shown per table; the script says how many were left out. |
@@ -57,8 +57,8 @@ State every non-default value in the Coverage line.
 | Purpose | Tool | Notes |
 |---|---|---|
 | Devices | `list_devices` | Pages of 100. |
-| Local admins | requested read-local-admins tool, else `get_device` UDFs | The UDF is a parameter. |
-| Logged-on user | `get_device_audit` | `systemInfo.username`. |
+| Local admins | requested read-local-admins tool, else `get_device` UDFs | The UDF is a parameter. On the test tenant `get_device` returned no `udfs` field; a device with no readable list is "not known", never "no admins". |
+| Logged-on user | `get_device_audit` | `systemInfo.username`; the test tenant's audit had none, so leave `logged_on_user` out of the row. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 
@@ -66,7 +66,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 1. **List devices** in scope.
 2. **Read local admins** with the requested tool, or the UDF in `admins_udf`.
-3. **Compare** each account with `allowed_admins`.
+3. **Build one row per device:** `id`, `name`, `site`, `admins` (the account names read, as a list; leave it out when the list could not be read), `admin_count`, `logged_on_user` (leave it out when not read). The script compares `admins` with `allowed_admins` and checks `logged_on_user` against `admins`; do not compare in your head.
 4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
 
 ## Reasoning

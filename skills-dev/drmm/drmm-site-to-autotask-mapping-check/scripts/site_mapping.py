@@ -32,6 +32,9 @@ def row(s):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"similar": 0.85, **raw.get("params", {})}
     pages, companies = raw.get("pages") or {}, raw.get("companies") or {}

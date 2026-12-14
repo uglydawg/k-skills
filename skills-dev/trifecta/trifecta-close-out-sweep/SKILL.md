@@ -122,7 +122,7 @@ Rules: action rows start with a verb; no IP or MAC addresses. When `html` is on,
 ## Handoffs
 
 - Why one alert fired → `drmm-device-quick-look`.
-- Alerts without a ticket → `alert-to-ticket-pipeline`.
+- Alerts without a ticket → `drmm-alert-to-psa-delivery-health`.
 - Alerts that keep firing → `drmm-alert-noise-review`.
 - Drift between RMM, PSA and IT Glue → `weekly-system-alignment`.
 

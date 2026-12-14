@@ -111,6 +111,9 @@ def map_uninstallers(components, entries, extra):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = raw.get("params", {})
     now = p.get("now_ms") or int(time.time() * 1000)

@@ -112,10 +112,10 @@ All calls go through the **Datto RMM connector** (drmm v0.4.0). This skill uses 
 | Patches | `list_patches` `device_uid` | Pending and failed updates. |
 | Software | `list_device_software` | What is installed (sync clients, agents, heavy apps). |
 | Activity | `list_activity_logs` `device_uid`, `time_from`, `time_to` | Jobs and changes in the last `hours`; may be unavailable. |
-| Components | `list_components` (max 50 per page) | Find the playbook's Components by name; read their `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (max 25 per page) | Find the playbook's Components by name; read their `variables`. Read only: running is Run Quick Job's. |
 
 **Page sizes.** A tool result larger than about 50 KB fails in Claude Desktop: `list_alerts`
-open at most 100, resolved at most 50; `list_components` at most 50 per page (the catalogue can
+open at most 100, resolved at most 50; `list_components` at most 25 per page (the catalogue can
 pass 250 entries).
 
 ---
@@ -141,7 +141,7 @@ parameter word is the question. Coverage echoes what was understood.
 
 | Budget | Default | Effect |
 |---|---|---|
-| `component_pages` | 8 | `list_components` pages (at 50) read to find the playbook's Components. |
+| `component_pages` | 16 | `list_components` pages (at 25) read to find the playbook's Components. |
 
 Polling, rechecks and the approval window belong to Run Quick Job.
 
@@ -168,7 +168,7 @@ Polling, rechecks and the approval window belong to Run Quick Job.
    `hours`); `list_patches`; `list_device_software`; `list_activity_logs` for `hours` (if it
    fails, carry on and say so).
 3. **Choose the playbook** from the question (`references/playbooks.md`).
-4. **Find Components.** Page `list_components` (max 50) until every Component the playbook names
+4. **Find Components.** Page `list_components` (max 25) until every Component the playbook names
    is found or the catalogue ends, within `component_pages`. Match the ComStore name
    case-insensitively, ignoring build numbers in brackets; an account copy with a changed name
    counts only when the name clearly matches — show it and let the user confirm. Keep each found

@@ -18,9 +18,9 @@
    "label": "Admin not in the allowed list",
    "severity": "high",
    "when": {
-    "field": "unexpected_admins",
-    "op": "gt",
-    "value": 0
+    "field": "admins",
+    "op": "any_not_in",
+    "value": "$allowed_admins"
    }
   },
   {
@@ -28,21 +28,25 @@
    "label": "Logged-on user is a local admin",
    "severity": "high",
    "when": {
-    "field": "logged_on_user_is_admin",
-    "op": "eq",
-    "value": true
+    "field": "logged_on_user",
+    "op": "in_field",
+    "value": "admins"
    }
   }
  ],
  "top": "$top",
  "defaults": {
   "top": 25,
-  "max_admins": 2
+  "max_admins": 2,
+  "allowed_admins": [
+   "Administrator"
+  ]
  },
  "group_by": "site",
  "carry": [
   "site",
-  "admin_count"
+  "admin_count",
+  "admins"
  ],
  "rank": [
   {

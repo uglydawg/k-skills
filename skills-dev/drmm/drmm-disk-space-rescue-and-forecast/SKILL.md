@@ -68,7 +68,7 @@ State every non-default value in the Coverage line.
 | Filter IDs | `list_device_filters` `filter_type: "default"`, then `"custom"` | Resolve filters such as `All Devices` and `All Server O/S` **by name**. |
 | Disks | `get_device_audit` | `logicalDisks`: size and free space in bytes. Fixed volumes say `Local Fixed Disk`. One call per device. |
 | Alerts | `list_alerts` (open, then resolved; max 50 per page for both) | Disk alerts carry no level in `diagnostics`; they give when. |
-| Components | `list_components` (50 per page) | Find the two Components by name. Read their `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (25 per page) | Find the two Components by name. Read their `variables`. Read only: running is Run Quick Job's. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages at 100 devices or fewer and 50 alerts or fewer (a page of 100 alerts is about 57 KB), and report a call that times out as a gap instead of retrying in a loop.
 

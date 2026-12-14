@@ -67,7 +67,7 @@ State every non-default value in the Coverage line.
 | Filters | `list_device_filters` (`filter_type` default) | Default filters 13 All Server O/S and 10 All Desktop O/S tell servers from workstations when the account scope is large. 8 Online and 9 Offline are also defaults. |
 | Devices | `list_devices` with exactly one of `site_uid`, `filter_id`, `hostname`, `device_id`, `mac_address`; `max` 1–250 | Gives `hostname`, `device_uid`, `siteUid`, `operatingSystem`, `online`, `lastSeen` (ms, UTC). `device_type` is chassis text ("Main System Chassis", "Notebook", "Datto Continuity"): never use it for server or workstation. Reuse `nextCursor` with the identical query. |
 | Software | `list_device_software` (`device_uid`, `max` 50) | Rows are `{name, version}` only: no publisher, no install date, no install path. The response has no total. Page until there is no `nextCursor`, passing the identical query. A device whose pages stopped early is partial, never clean. |
-| Components | `list_components` (`max` 50 per page) | Read every page until there is no `nextCursor` and pass the rows to the script, which picks uninstallers by name. A page of 50 is about 30–40 KB. |
+| Components | `list_components` (`max` 25 per page) | Read every page until there is no `nextCursor` and pass the rows to the script, which picks uninstallers by name. A page of 50 is about 30–40 KB. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 

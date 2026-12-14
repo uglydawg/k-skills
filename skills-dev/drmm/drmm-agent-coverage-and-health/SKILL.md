@@ -67,7 +67,7 @@ State every non-default value in the Coverage line.
 | Devices | `list_devices` with exactly one of `site_uid`, `filter_id`, `hostname` | Hostname, `operatingSystem`, `online`, `lastSeen` (epoch ms), `device_uid`, `siteUid`. No agent version. Max 100 per page; read `total` and follow `nextCursor`. |
 | Agent version | `list_device_software` (`device_uid`, max 50) | The row named exactly `Datto RMM` carries the agent version. One call per device. Rows have no `total`; follow `nextCursor`. |
 | Filters | `list_device_filters` `filter_type: "default"` | Resolve `Online Server O/S`, `Offline Server O/S`, `Last Seen > 30 days`, `Offline > 1 Week` **by name**. IDs differ between accounts. |
-| Components | `list_components` (50 per page) | Find the Component whose name starts with `Agent Health Direct-Check`; read its `uid` and `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (25 per page) | Find the Component whose name starts with `Agent Health Direct-Check`; read its `component_uid` and `variables`. Read only: running is Run Quick Job's. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 
@@ -91,7 +91,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 The user picks a row ("check 1"). Only online Windows devices; the Component is Windows only.
 
-1. **Find the Component.** The account's **Agent Health Direct-Check** (the name may carry a suffix such as `[WIN]`). Use its `uid` and variables exactly. If `usrUDF` is a variable, set it to `0` (no UDF written) unless the user names a free UDF number. Never pick a UDF.
+1. **Find the Component.** The account's **Agent Health Direct-Check** (the name may carry a suffix such as `[WIN]`). Use its `component_uid` and variables exactly. If `usrUDF` is a variable, set it to `0` (no UDF written) unless the user names a free UDF number. Never pick a UDF.
 2. **Write the run request** in the block from `references/run-request.md`: the device (hostname, UID, site), the Component (name and UID), the variables, the **finding** (for example "online, last check-in 6.2 days ago" or "agent 4.4.2249, 1 version behind the newest seen"), **Verify with** (the `Datto RMM` row of `list_device_software` and `online` and `lastSeen` on `get_device`), a Why line with the tier reason, and when the device was read. Mark it small-impact: the check reads services and connectivity, contacts the RMM servers and writes a UDF only if one was named.
 3. **Hand over.** Open `drmm-run-quick-job` with the block. If the host cannot open another Skill, show the block, say "open drmm-run-quick-job and paste this", and stop.
 4. **Read the result block** as data. State what the check found. If it shows a service stopped or a connectivity failure, say what that means in plain words and hand to a technician. This Skill does not repair agents.

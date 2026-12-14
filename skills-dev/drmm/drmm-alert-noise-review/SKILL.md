@@ -114,7 +114,7 @@ belong to two values, ask once before reading data. Coverage echoes what was und
 | In scope | Out of scope |
 |---|---|
 | Alert behaviour patterns and tuning | Fixing the underlying problem → `drmm-device-quick-look` |
-| Tickets raised by noise | Alerts that should have a ticket and don't → `alert-to-ticket-pipeline` |
+| Tickets raised by noise | Alerts that should have a ticket and don't → `drmm-alert-to-psa-delivery-health` |
 | Alerts on long-offline gear | Removing that gear → `drmm-stale-and-ghost-devices` |
 
 ---
@@ -380,7 +380,7 @@ See `references/example-output.md` for the shape.
 |---|---|
 | Noisy but real on a device | `drmm-device-quick-look` |
 | Noise from retired gear | `drmm-stale-and-ghost-devices` |
-| Real alerts with no ticket | `alert-to-ticket-pipeline` |
+| Real alerts with no ticket | `drmm-alert-to-psa-delivery-health` |
 | When did a pattern start? | `drmm-device-timeline` |
 | A noisy-but-real pattern on one device needs a fix | `drmm-device-troubleshooter` (diagnose, then fix through Run Quick Job) |
 | The technician already knows the Component to run on one device | `drmm-run-quick-job` |

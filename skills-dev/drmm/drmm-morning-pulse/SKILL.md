@@ -222,7 +222,7 @@ Confirmed against a live drmm v0.4.0 connector. The full field list for each too
   the alert cleared itself). `ticketNumber` is null **or** an empty string when there is
   no ticket.
 - Alerts carry no structured context; read the `diagnostics` text (see below).
-- For account-wide alerts, `count` is the page size, not a total. Follow `next_page`.
+- For account-wide alerts, `count` is the page size, not a total. Follow `nextCursor`.
 - Not returned at all: `deviceType.category`, `softwareStatus`, `lastReboot`, IP
   addresses, UDFs.
 
@@ -491,7 +491,7 @@ the first run of a session and match its shape.
 | Long-term offline gear, or names behind a count | `drmm-stale-and-ghost-devices` |
 | Patch state of specific devices or sites | `drmm-patch-posture` |
 | Recurring alert that may be noise | `drmm-alert-noise-review` |
-| Tier 2 match or monitoring gap with no ticket | `alert-to-ticket-pipeline` |
+| Tier 2 match or monitoring gap with no ticket | `drmm-alert-to-psa-delivery-health` |
 | Who on the team takes which item | `morning-standup` |
 | A device in the plan needs a fix | `drmm-device-troubleshooter` (diagnose, then fix through Run Quick Job) |
 | The technician already knows the Component to run on one device | `drmm-run-quick-job` |

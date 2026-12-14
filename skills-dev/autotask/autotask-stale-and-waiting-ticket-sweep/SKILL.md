@@ -131,7 +131,7 @@ Rules: action rows start with a verb; no draft longer than four sentences. When 
 - Team load, unowned urgent tickets and SLA now → `morning-standup`.
 - Everything about one ticket → `autotask-briefing`.
 - Change an owner or status → `autotask-guarded-changes`.
-- Alerts with no ticket → `alert-to-ticket-pipeline`.
+- Alerts with no ticket → `drmm-alert-to-psa-delivery-health`.
 
 ## Quit conditions
 

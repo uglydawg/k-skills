@@ -69,19 +69,19 @@ A run request can arrive as a **handover** from another Skill in the block forma
 |---|---|---|
 | Find the device | `list_devices` (`hostname` partial, or `mac_address`), `get_device` | Several matches: ask. None: say so and stop. |
 | Device state | `get_device`, `get_device_audit` | Right now, not a list read earlier: `online`, operating system, type (server or not), logged-on user (`systemInfo.username`), site. |
-| Component library | `list_components` (max 50 per page) | No search: page through, or match by name. Read the Component's `variables`. |
+| Component library | `list_components` (max 25 per page) | No search: page through, or match by name. Read the Component's `variables`. |
 | Preview | `create_job` without `confirm` | Returns what would run. Never set `confirm` on your own initiative. |
 | Run | `create_job` with `confirm: true` and a fresh `request_id` | Only after the yes in step 4. |
 | Poll | `get_job_status` | Pass `job_uid` and `device_uid`. Output arrives when the job finishes. |
 
-A tool result over about 50 KB fails in Claude Desktop: page `list_components` at 50 or fewer. Report a call that times out as a gap instead of retrying in a loop. Some servers name these actions `create_quick_job`, `get_job`, `get_job_results` and `get_job_stdout`: use the names the connector lists. If the connector has no preview mode, build the preview from the Component and its variables and still wait for the yes.
+A tool result over about 50 KB fails in Claude Desktop: page `list_components` at 25 or fewer. Report a call that times out as a gap instead of retrying in a loop. Some servers name these actions `create_quick_job`, `get_job`, `get_job_results` and `get_job_stdout`: use the names the connector lists. If the connector has no preview mode, build the preview from the Component and its variables and still wait for the yes.
 
 ## Data gathering (the read phase — no approval needed)
 
 0. **Post the start-up note** as a chat message before the first Datto RMM call. Then continue; do not wait for a reply.
 1. **Resolve the request.** Read the parameters or the handover. Missing device or Component: ask for it, once, and stop until it comes.
 2. **Find the device** and read `get_device` and `get_device_audit`. Keep the `device_uid`: every call from here targets that UID and nothing else.
-3. **Find the Component.** Page `list_components` (max 50) until the name is found or the catalogue ends (at most 8 pages). Match case-insensitively, ignoring build numbers in brackets. An account copy with a changed name counts only when it clearly matches: show it and let the user confirm. Keep its UID, category, OS tag and `variables`.
+3. **Find the Component.** Page `list_components` (max 25) until the name is found or the catalogue ends (at most 16 pages). Match case-insensitively, ignoring build numbers in brackets. An account copy with a changed name counts only when it clearly matches: show it and let the user confirm. Keep its UID, category, OS tag and `variables`.
 4. **Read the finding** to verify against: the field and its value now. If it needs a read the connector has (a disk figure, a service state, a patch status), read it now and keep the value. This is the "before" in step 6.
 
 Retry a failing read once. Never retry on `rate_limited`.

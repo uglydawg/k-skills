@@ -21,7 +21,14 @@ The Skill gathers rows with its connectors, writes them as JSON, and runs:
     }
 
 Operators: eq, ne, lt, lte, gt, gte, in, not_in, contains, not_contains, missing, present,
-older_than_days, newer_than_days, version_lt, version_gte, all (list of conditions), any (list of conditions).
+older_than_days, newer_than_days, version_lt, version_gte, all (list of conditions), any (list of conditions),
+any_not_in (the row's list has an item that is not in the value list, ignoring case),
+in_field (the row's value is in the list held by the row field named in `value`, ignoring case).
+
+Optional `extra_groups`: a list of {"name", "by" (field or list of fields), "min_rows", "cap", "driver" (field),
+"of" (field), "carry" (fields), "where" (a condition rows must pass)}. Each gives rows per group, `at_or_over` min_rows,
+`at_cap`, the most common `driver` value, and, with `of`, how many distinct `of` values there are and how many of them
+reach min_rows. Output: `extra_groups.<name>`.
 
 Run parameters: a value written as "$name" is filled from `--set name=value` (comma-separated values
 become a list; numbers and true/false are converted), else from the rules file's "defaults". A "$name"
@@ -35,6 +42,7 @@ Rules the script keeps, so the model never has to:
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 
 WEIGHT = {"high": 3, "medium": 2, "low": 1}
@@ -144,6 +152,16 @@ def test(row, cond, now):
         return v in val
     if op == "not_in":
         return v not in val
+    if op == "any_not_in":
+        items = v if isinstance(v, list) else [v]
+        allowed = {str(x).casefold() for x in (val if isinstance(val, list) else [val])}
+        return any(str(x).casefold() not in allowed for x in items)
+    if op == "in_field":
+        pool = get(row, val)
+        if pool is None:
+            return UNKNOWN
+        pool = pool if isinstance(pool, list) else [pool]
+        return str(v).casefold() in {str(x).casefold() for x in pool}
     if op in ("contains", "not_contains"):
         hay = " ".join(map(str, v)) if isinstance(v, list) else str(v)
         hit = any(str(x).casefold() in hay.casefold() for x in (val if isinstance(val, list) else [val]))
@@ -208,6 +226,48 @@ def run(rules, rows, now):
         vals = [(get(r, key), get(r, f)) for r in rows]
         out["sum"] = {"field": f, "all": round(sum(v or 0 for _, v in vals), 2), "flagged": round(sum(v or 0 for k, v in vals if k in flagged_keys), 2),
                       "unknown": sum(v is None for _, v in vals)}
+    if rules.get("extra_groups"):
+        out["extra_groups"] = extra_groups(rules, rows, now)
+    return out
+
+
+def extra_groups(rules, rows, now):
+    out = {}
+    top = rules.get("top", 25)
+    for s in rules.get("extra_groups", []):
+        by = s["by"] if isinstance(s["by"], list) else [s["by"]]
+        floor, cap = s.get("min_rows"), s.get("cap")
+        groups = {}
+        for r in rows:
+            if "where" in s and test(r, s["where"], now) is not True:
+                continue
+            key = " | ".join("(not known)" if get(r, f) is None else str(get(r, f)) for f in by)
+            g = groups.setdefault(key, {"rows": 0, "driver": Counter(), "of": Counter(), "carry": {}})
+            g["rows"] += 1
+            for src in ("driver", "of"):
+                if s.get(src) and get(r, s[src]) is not None:
+                    g[src][str(get(r, s[src]))] += 1
+            for c in s.get("carry", []):
+                g["carry"].setdefault(c, get(r, c))
+        listed = []
+        for key, g in groups.items():
+            rec = {"group": key, "rows": g["rows"]}
+            if floor is not None:
+                rec["at_or_over"] = g["rows"] >= floor
+            if cap is not None:
+                rec["at_cap"] = g["rows"] >= cap
+            if g["driver"]:
+                name, n = sorted(g["driver"].items(), key=lambda kv: (-kv[1], kv[0]))[0]
+                rec["driver"] = {"value": name, "rows": n}
+            if g["of"]:
+                rec["distinct"] = len(g["of"])
+                if floor is not None:
+                    rec["distinct_at_or_over"] = sum(1 for c in g["of"].values() if c >= floor)
+            rec.update(g["carry"])
+            listed.append(rec)
+        listed.sort(key=lambda x: (-x["rows"], x["group"]))
+        out[s["name"]] = {"groups_total": len(listed), "groups_at_or_over": sum(1 for x in listed if x.get("at_or_over")),
+                          "groups_cut": max(0, len(listed) - top), "groups": listed[:top]}
     return out
 
 
@@ -229,6 +289,8 @@ def main(argv=None):
     if not isinstance(rows, list):
         sys.exit("data must be a list of rows or {\"rows\": [...]}")
     now = parse_time(a.now) if a.now else datetime.now(timezone.utc)
+    if now is None:
+        sys.exit("--now must be an ISO time such as 2026-12-14T09:00:00-05:00, got %r" % a.now)
     json.dump(run(rules, rows, now), sys.stdout, indent=1, default=str)
     print()
 

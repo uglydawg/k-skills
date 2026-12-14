@@ -42,6 +42,9 @@ def webhook_state(acts):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"review_priorities": ["Critical", "High"], "top_sites": 20, **raw.get("params", {})}
     pages, alerts, names = raw.get("pages") or {}, raw.get("alerts") or [], raw.get("sites") or {}

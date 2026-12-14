@@ -55,7 +55,7 @@ State every non-default value in the Coverage line.
 |---|---|---|
 | Devices | `list_devices` | Antivirus product and status fields. |
 | Software | `list_device_software` | EDR agent present. |
-| Components | `list_components` | The account's AV and EDR repair Components. |
+| Components | `list_components` (`max` 25 per page, at most 16 pages) | The account's AV and EDR repair Components. A page of 100 is about 75 KB and fails. A Component not found in the pages read is "not found in the pages read", never "missing". |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 

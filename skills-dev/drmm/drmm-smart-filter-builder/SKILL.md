@@ -62,8 +62,8 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 1. **Map the words to fields** and show the criteria table before reading devices.
 2. **Check existing filters** for one with the same criteria.
-3. **Read devices** and write a per-run rules file from the criteria (each criterion is one flag with `all`).
-4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
+3. **Read devices** and write a per-run rules file. Copy `references/rules.json`, which is a template: its one flag tests `match_all`, a field no device row has. Replace that flag's `when` with `{"all": [one condition per criterion]}`, each on a field the rows carry (`os`, `device_type`, `last_seen`, `online`, `site`). Real `device_type` values on the test tenant are `Notebook`, `Desktop`, `Server`, `Datto Switch` and `Main System Chassis`; there is no `Laptop`.
+4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules <per-run rules>.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
 
 ## Reasoning
 

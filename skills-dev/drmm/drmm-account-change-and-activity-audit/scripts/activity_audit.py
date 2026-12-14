@@ -59,6 +59,9 @@ def clean(v):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     p = {"flag_terms": FLAG_TERMS, "top_devices": 10, **raw.get("params", {})}
     terms = [t.lower() for t in p["flag_terms"]]

@@ -63,7 +63,7 @@ State every non-default value in the Coverage line.
 | Filter IDs | `list_device_filters` `filter_type: "default"` | Resolve `Datto EDR`, `All Server O/S` and `ESXi` **by name**. `Antivirus Disabled` exists but is not used: on the test tenant it returned 0 devices while 3 devices reported `NotRunning`. |
 | Devices | `list_devices` with exactly one of `site_uid`, `filter_id`, `hostname` | Rows carry `antivirus {product, status}` and nothing more about protection. `antivirus: {}` means no data, never no antivirus. `device_type` is chassis text: never use it for server or workstation. Max 100 per page; follow `nextCursor` with the same query and `max`. `filter_id` plus `site_uid` is refused: for a site, read the filter account-wide and intersect locally. |
 | One device | `get_device` | Same fields, read again before a run request and to verify. |
-| Components | `list_components` (50 per page) | Find the maintenance Components by name; read their description and `variables`. Read only: running is Run Quick Job's. |
+| Components | `list_components` (25 per page) | Find the maintenance Components by name; read their description and `variables`. Read only: running is Run Quick Job's. |
 
 A tool result over about 50 KB fails in Claude Desktop. Keep pages small and report a call that times out as a gap instead of retrying in a loop.
 

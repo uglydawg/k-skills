@@ -89,6 +89,9 @@ def diagnose(raw):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     raw = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin)
     out = listing(raw) if raw.get("mode") == "list" else diagnose(raw)
     json.dump(out, sys.stdout, indent=2)

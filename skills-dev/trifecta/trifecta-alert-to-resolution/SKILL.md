@@ -74,7 +74,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 - Order: fix the device (run request), verify with the alert's own field, then propose the ticket note, then resolve the alert. Each write is its own approval.
 - If the device is offline, stop after the diagnosis.
-- If no ticket is found, say so; never create one here (alert-to-ticket-pipeline does).
+- If no ticket is found, say so; never create one here.
 
 ## Tool status
 
@@ -133,7 +133,7 @@ Rules: numbers only from the script; unknown is "not known", never zero; no secr
 - Run the fix → `drmm-run-quick-job`.
 - Ticket note and status → `autotask-guarded-changes`.
 - Many alerts → `trifecta-close-out-sweep`.
-- No ticket → `alert-to-ticket-pipeline`.
+- No ticket → `drmm-alert-to-psa-delivery-health`.
 
 ## Quit conditions
 
