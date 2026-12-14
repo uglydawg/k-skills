@@ -75,9 +75,13 @@
   },
   {
    "name": "sites",
-   "by": "site",
+   "by": "site_uid",
    "min_rows": "$storm_count",
    "of": "device_uid",
+   "of_cap": 50,
+   "carry": [
+    "site"
+   ],
    "where": {
     "field": "timestamp",
     "op": "newer_than_days",

@@ -66,7 +66,7 @@ A tool result over about 50 KB fails in Claude Desktop. Keep pages small and rep
 
 1. **List devices** in scope.
 2. **Read local admins** with the requested tool, or the UDF in `admins_udf`.
-3. **Build one row per device:** `id`, `name`, `site`, `admins` (the account names read, as a list; leave it out when the list could not be read), `logged_on_user` (leave it out when not read). The script counts `admins`, compares `admins` with `allowed_admins`, and checks `logged_on_user` against `admins`; do not count or compare in your head.
+3. **Build one row per device:** `id`, `name`, `site`, `admins` (the account names read, as a list; leave it out when the list could not be read), `logged_on_user` (leave it out when not read). The script counts `admins`, compares `admins` with `allowed_admins`, and checks `logged_on_user` against `admins`; do not count or compare in your head. Names are compared ignoring case and any `DOMAIN\\` or `PC\\` prefix unless both names have one. For the "Accounts not allowed" column use the row's `not_allowed.unexpected_admin` in the script's top list.
 4. **Count in code:** write the rows as JSON and run `python3 scripts/tally.py --rules references/rules.json --data <rows>.json [--set name=value]`. Use its counts, groups, unknowns and top list as written; never recount.
 
 ## Reasoning
