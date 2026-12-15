@@ -57,6 +57,17 @@ Write-tool previews (9 Dec, user-approved, no `confirm`): `create_job` and `upda
 | 12 | Sub-issue values on tickets missing from picklist, and filters reject them | 4 Dec: tickets reference sub-issue ids 223, 225, 226, 229. 9 Dec: `describe_entity` lists exactly 40 values (105–176). `count_entities` with `subIssueType in [223,225,226,229]` fails `INVALID_FILTER_VALUE … must be one of the field's active picklist values`. Either the ids are inactive or the list is capped at 40; not known which. Inactive values still sit on tickets, so the MCP cannot filter or label them. | 9 Dec, confirmed |
 | 13 | Picklist output cut at 95 fields | 9 Dec: `fieldCount` 95 is the entity's total field count, `truncated:false`. Not a cut. | Closed, not a bug |
 | 14 | Connector fails to start in Claude Code | 9 Dec: "Dynamic Client Registration rejected (HTTP 404)". Cause is local: `.mcp.json` reads `${AUTOTASK_USERNAME}`/`${AUTOTASK_SECRET}`, both unset. A request with no creds gets 401 with no `WWW-Authenticate`; Claude Code then tries OAuth registration, which 404s. | Local. Drop from report, or file only "401 should not lead clients to OAuth". |
+| 31 | `TicketHistory` schema lists filters that Autotask refuses | 14 Dec: `describe_entity` gives `ticketID` the operators `eq, ne, in, notIn, exist, notExist`. `query_entity` with `ticketID in [two ids]` fails: `UPSTREAM_ERROR: Autotask returned 500 … you are required to supply one and only one ticketID equals filter.` Only `eq` with one id works. | 14 Dec, confirmed |
+
+## Autotask MCP: requests, not bugs
+
+Found on 14 Dec 2026 while running the nine Autotask Skills on the demo tenant.
+
+| # | Request | Detail |
+|---|---|---|
+| 32 | Expose the hours bought on block hour contracts | `describe_entity` on `ContractBlocks` returns `UNKNOWN_ENTITY`, and no field on `Contracts` holds the hours bought. `estimatedHours` is 0 on all 7 block contracts. Hours left cannot be worked out. The REST API has a `ContractBlocks` entity (from memory, needs checking). |
+| 33 | Read ticket history for several tickets in one call | Autotask takes one ticket per query (see 31), so 1,803 tickets with a missed SLA target need 1,803 calls. There is also no next page: a ticket with more than 500 history rows shows only its newest 500. |
+| 34 | Keep a page of results to a size the client can take | 30 of 31 `Tickets` pages with `limit` 100 were over 50 KB, up to 68.8 KB, with only the needed fields asked for. The Skills now use `limit` 70. A size limit on the server, with `hasMore` set, would remove the guess. 50 KB is the limit our Skills work to, not one the connector states. |
 
 ## Not MCP issues (left out of the report)
 
