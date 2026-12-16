@@ -54,14 +54,14 @@ Write-tool previews (9 Dec, user-approved, no `confirm`): `create_job` and `upda
 
 | # | Issue | Evidence | Status |
 |---|---|---|---|
-| 12 | Sub-issue values on tickets missing from picklist, and filters reject them | 4 Dec: tickets reference sub-issue ids 223, 225, 226, 229. 9 Dec: `describe_entity` lists exactly 40 values (105–176). `count_entities` with `subIssueType in [223,225,226,229]` fails `INVALID_FILTER_VALUE … must be one of the field's active picklist values`. Either the ids are inactive or the list is capped at 40; not known which. Inactive values still sit on tickets, so the MCP cannot filter or label them. | 9 Dec, confirmed |
+| 12 | Sub-issue values on tickets missing from picklist, and filters reject them | 4 Dec: tickets reference sub-issue ids 223, 225, 226, 229. 9 Dec: `describe_entity` lists exactly 40 values (105–176). `count_entities` with `subIssueType in [223,225,226,229]` fails `INVALID_FILTER_VALUE … must be one of the field's active picklist values`. Either the ids are inactive or the list is capped at 40; not known which. Inactive values still sit on tickets, so the MCP cannot filter or label them. 16 Dec: 12,434 of the 16,098 tickets with a sub-issue hold an unlisted id, and rows return `label: null`. RMM Alert tickets created 1 to 11 Dec 2026 carry ids 222, 223, 225, 226 and 229. | 16 Dec, confirmed |
 | 13 | Picklist output cut at 95 fields | 9 Dec: `fieldCount` 95 is the entity's total field count, `truncated:false`. Not a cut. | Closed, not a bug |
 | 14 | Connector fails to start in Claude Code | 9 Dec: "Dynamic Client Registration rejected (HTTP 404)". Cause is local: `.mcp.json` reads `${AUTOTASK_USERNAME}`/`${AUTOTASK_SECRET}`, both unset. A request with no creds gets 401 with no `WWW-Authenticate`; Claude Code then tries OAuth registration, which 404s. | Local. Drop from report, or file only "401 should not lead clients to OAuth". |
-| 31 | `TicketHistory` schema lists filters that Autotask refuses | 14 Dec: `describe_entity` gives `ticketID` the operators `eq, ne, in, notIn, exist, notExist`. `query_entity` with `ticketID in [two ids]` fails: `UPSTREAM_ERROR: Autotask returned 500 … you are required to supply one and only one ticketID equals filter.` Only `eq` with one id works. | 14 Dec, confirmed |
+| 31 | `TicketHistory` schema lists filters that Autotask refuses | 14 Dec: `describe_entity` gives `ticketID` the operators `eq, ne, in, notIn, exist, notExist`. `query_entity` with `ticketID in [two ids]` fails: `UPSTREAM_ERROR: Autotask returned 500 … you are required to supply one and only one ticketID equals filter.` Only `eq` with one id works. | 16 Dec, confirmed |
 
 ## Autotask MCP: requests, not bugs
 
-Found on 14 Dec 2026 while running the nine Autotask Skills on the demo tenant.
+Found on 14 Dec 2026 while running the nine Autotask Skills on the demo tenant. Re-checked 16 Dec: 32 and 34 still reproduce; for 33, the entity description states the 500-row limit.
 
 | # | Request | Detail |
 |---|---|---|
